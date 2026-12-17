@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Collision Closer 2027</title>
+<meta name="theme-color" content="#090A0D">
+<meta name="description" content="Angel's 2027 auto body sales master class. One scenario a day, 5 minutes, ranked from most money to least.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Closer 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/nec-fonts.css" as="style">
+<style>@import url("styles.css");</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="brandBtn" type="button" aria-label="The Collision Closer 2027, go to title page"><span>New England Collision</span><b>The Collision Closer <i>2027</i></b></button>
+  <div class="hacts">
+    <button id="voiceHdrBtn" class="chip vchip" type="button" aria-label="Voice Capture">&#127908; Voice</button>
+    <button id="installBtn" class="chip" type="button">Add</button>
+  </div>
+</header>
+<main id="app" aria-live="polite"><div class="loading">Loading your lesson...</div></main>
+<nav class="tabs tabs5" aria-label="Main">
+  <button data-view="today" class="tab on" type="button"><span class="ti">&#9733;</span>Today</button>
+  <button data-view="search" class="tab" type="button"><span class="ti">&#8981;</span>Search</button>
+  <button data-view="glossary" class="tab" type="button"><span class="ti">&#10077;</span>Glossary</button>
+  <button data-view="help" class="tab" type="button"><span class="ti">&#9889;</span>Help</button>
+  <button data-view="progress" class="tab" type="button"><span class="ti">&#9650;</span>Progress</button>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">Put Closer 2027 on your home screen</h2>
+    <button id="oneTap" class="btn gold big" type="button" hidden>Install now (1 tap)</button>
+    <div class="howto">
+      <h3>iPhone (Safari)</h3>
+      <ol><li>Tap the <b>Share</b> button (square with an arrow) at the bottom.</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Closer 2027 icon appears on your home screen.</li></ol>
+      <h3>Android (Chrome)</h3>
+      <ol><li>Tap the <b>three dots menu</b> at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>
+      <p class="muted">After that, tap the icon every morning. It opens fast, even on weak shop Wi-Fi.</p>
+    </div>
+    <button id="mClose" class="btn ghost big" type="button">Close</button>
+  </div>
+</div>
+
+<div id="winModal" class="modal" hidden>
+  <div class="panelbox" role="dialog" aria-modal="true">
+    <div class="eyebrow">Real-World Floor Win &middot; Zero PII</div>
+    <h2 class="wtitle">I Used This Today</h2>
+    <h3>1. Outcome</h3>
+    <div id="wOut" class="wgrid"></div>
+    <h3>2. Dollar Bucket</h3>
+    <div id="wBuck" class="wgrid g2"></div>
+    <p class="muted">Strictly anonymous. No name, email, shop or customer info is ever sent.</p>
+    <div class="row" style="margin-top:12px">
+      <button id="wClose" class="btn ghost" type="button">Cancel</button>
+      <button id="wLog" class="btn green" type="button" disabled>Log Win</button>
+    </div>
+  </div>
+</div>
+
+<div id="proofModal" class="modal" hidden>
+  <div class="panelbox" role="dialog" aria-modal="true">
+    <div class="pbody"></div>
+    <button id="pClose" class="btn gold big" type="button" style="margin-top:14px">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
