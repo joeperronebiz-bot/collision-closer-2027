@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090A0D">
+<title>Dee's Collision Closer Sales Master Class</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="stylesheet" href="../fonts/closer-fonts.css">
+<style>
+:root{--ob:#090A0D;--c1:#111318;--c2:#161920;--bone:#F7F1EA;--muted:#A6AAB4;--body2:#D9D5CF;--cr:#B82929;--laser:#FF4A3D;--hair:rgba(247,241,234,.11);--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--quote:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ob);color:var(--bone);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--laser);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+img{max-width:100%}
+button{font-family:inherit}
+.topbar{background:linear-gradient(90deg,#1A0B0B,#2B0F0F,#1A0B0B);border-bottom:1px solid rgba(184,41,41,.5);padding:10px 16px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone)}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 18px 64px}
+.hero{background:linear-gradient(180deg,#14171F 0%,#0E1015 100%);border:1px solid rgba(247,241,234,.14);border-top:3px solid var(--cr);border-radius:16px;padding:28px 24px;margin-bottom:22px}
+.logo{width:64px;height:64px;border-radius:12px;border:1px solid rgba(184,41,41,.45);margin-bottom:14px;display:block}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--laser);margin-bottom:6px}
+.eyebrow.part{margin:24px 0 10px}
+h1{margin:0 0 12px;font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+h1 span{font-family:var(--quote);font-style:italic;font-weight:400;color:var(--laser)}
+h2{margin:0 0 10px;font-size:clamp(22px,3.4vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero-p{margin:0 0 14px;font-size:16px;color:var(--muted);max-width:780px;line-height:1.6}
+.lead{margin:0 0 18px;font-size:15px;color:var(--muted);line-height:1.6}
+.grid{display:grid;gap:12px}
+.g290{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}
+.g260{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.g250{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.g220{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin-top:10px}
+.g200{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.g180{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));margin-top:10px}
+.g170{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.card{background:var(--c1);border:1px solid var(--hair);border-radius:12px;padding:20px;margin-bottom:16px}
+.mini{background:var(--c2);border:1px solid rgba(247,241,234,.09);border-radius:10px;padding:14px;min-width:0}
+.mini.dark{background:#0E1015;border-color:rgba(247,241,234,.1)}
+.mini.stat{background:#0B0D11;border-color:rgba(247,241,234,.1);padding:12px 14px}
+.mini-h{font-weight:700;font-size:15px;color:var(--bone);margin-bottom:4px}
+.mini-p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.mini-w{font-size:14px;color:var(--bone)}
+.mini-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.mini-v{font-size:19px;font-weight:800;color:var(--bone);margin:4px 0;overflow-wrap:anywhere}
+.mini-v.small{font-size:15px}
+.mini.stat .mini-v.small a{overflow-wrap:normal;word-break:normal}
+.mini-s{font-size:12.5px;color:var(--laser);margin-top:2px}
+.term{font-family:var(--mono);font-size:12px;color:var(--laser);margin-bottom:6px;font-weight:500}
+.plain{margin:0 0 10px;font-size:14px;color:var(--bone);line-height:1.55}
+.edge{font-size:13px;color:var(--muted);border-top:1px solid rgba(247,241,234,.08);padding-top:8px}
+.edge strong,.note strong{color:var(--bone)}
+.callout{background:linear-gradient(135deg,#1E0D0F 0%,#13151B 100%);border:1px solid rgba(255,74,61,.45);border-radius:12px;padding:20px;margin-bottom:18px}
+.callout.soft{background:var(--c2);border-color:rgba(255,74,61,.35)}
+.callout.lead-magnet{background:linear-gradient(135deg,#1E0D0F 0%,#13151B 100%)}
+.callout-title{font-size:20px;font-weight:800;margin-bottom:8px;line-height:1.25}
+.callout-title.sm{font-size:18px}
+.callout p{margin:0 0 12px;font-size:14.5px;color:var(--body2);line-height:1.6}
+.callout p:last-child{margin-bottom:0}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--laser);margin-bottom:4px}
+.modnav{background:var(--c1);border:1px solid rgba(247,241,234,.12);border-radius:12px;padding:12px;margin-bottom:24px;position:sticky;top:0;z-index:20}
+.modnav-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.modnav-top span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.allbtn{background:var(--c2);color:var(--bone);border:1px solid rgba(247,241,234,.16);border-radius:6px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.allbtn.on{background:var(--cr);border-color:var(--laser)}
+.modbtns{display:flex;flex-wrap:wrap;gap:8px}
+.modbtn{background:var(--c2);color:var(--muted);border:1px solid rgba(247,241,234,.1);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px}
+.modbtn .modnum{font-family:var(--mono);font-size:11px;color:var(--laser)}
+.modbtn.active{background:var(--cr);color:var(--bone);border-color:var(--laser);font-weight:700}
+.modbtn.active .modnum{color:var(--bone)}
+.module{margin-bottom:34px;scroll-margin-top:150px}
+.module[hidden]{display:none}
+.scard{background:var(--c1);border:1px solid var(--hair);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.scard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.scard-top>div{min-width:0}
+.stitle{font-size:17px;font-weight:700}
+.when{font-size:12.5px;color:var(--muted);margin-top:3px}
+.copy{background:var(--cr);color:var(--bone);border:1px solid var(--laser);border-radius:6px;padding:7px 13px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.copy.done{background:#1F3B2C;border-color:#2E6F4E}
+.subject{background:var(--c2);border:1px solid rgba(247,241,234,.08);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.subject span{color:var(--muted);margin-right:8px}
+pre.body{margin:0;background:#0C0E12;border:1px solid rgba(247,241,234,.08);border-left:3px solid var(--cr);border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:var(--sans);font-size:14.5px;line-height:1.6;color:var(--bone)}
+.note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5}
+.steps{display:grid;gap:14px;margin-bottom:18px}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:0}
+.step>div:last-child{min-width:0}
+.stepnum{font-family:var(--mono);font-size:11.5px;color:var(--laser);background:#1E0D0F;border:1px solid rgba(184,41,41,.55);border-radius:6px;padding:5px 9px;white-space:nowrap}
+.stepbody{font-size:14px;color:var(--muted);line-height:1.6}
+.finder{background:var(--c1);border:1px solid rgba(255,74,61,.4);border-radius:14px;padding:20px;margin-bottom:24px}
+.objbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.objbtn{background:var(--c2);color:var(--body2);border:1px solid rgba(247,241,234,.13);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.objbtn.sel{background:var(--cr);color:var(--bone);border-color:var(--laser);font-weight:700}
+.objpanel{background:#0C0E12;border:1px solid rgba(247,241,234,.1);border-left:3px solid var(--laser);border-radius:10px;padding:18px}
+.objpanel[hidden]{display:none}
+.objlabel{font-size:18px;font-weight:800}
+.means{font-size:13px;color:var(--muted);margin-top:3px}
+.means strong,.followq strong{color:var(--laser)}
+.reply{font-size:15px;line-height:1.65;margin-bottom:12px}
+.followq{background:var(--c2);border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--body2)}
+.rules{display:grid;gap:10px;margin-top:10px}
+.rule{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.rulenum{font-family:var(--mono);font-size:11px;color:var(--laser);background:#1E0D0F;border:1px solid rgba(184,41,41,.6);border-radius:4px;padding:2px 6px;margin-top:2px}
+.adminsteps{display:grid;gap:10px}
+.calc-grid{margin-top:12px;margin-bottom:16px}
+.calc-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:14px;font-weight:700}
+.calc-val{font-family:var(--mono);color:var(--laser);font-weight:700;white-space:nowrap}
+.calc-ctl{display:flex;align-items:center;gap:10px}
+.calc-ctl input,.split input{flex:1;width:100%;accent-color:var(--cr);cursor:pointer;min-width:0}
+.stepbtn{width:32px;height:32px;border-radius:8px;border:1px solid rgba(247,241,234,.16);background:#0C0E12;color:var(--bone);font-size:18px;cursor:pointer;flex:0 0 auto}
+.calc-each{font-size:13px;color:var(--muted);margin-top:6px}
+.calc-each strong{color:var(--bone)}
+.split{margin-bottom:16px}
+.split-title{font-size:14px;font-weight:700;margin-bottom:10px}
+.split input{width:100%;accent-color:var(--cr);cursor:pointer}
+.results{margin-bottom:14px}
+.res{background:#0C0E12;border:1px solid rgba(247,241,234,.12);border-radius:10px;padding:16px;min-width:0}
+.res.main{background:linear-gradient(135deg,#240D0E,#14171F);border-color:var(--cr)}
+.res-v{font-size:28px;font-weight:800;margin-top:4px}
+.res-v.red{color:var(--laser)}
+.splitrule{font-size:13.5px;color:var(--body2);line-height:1.55}
+.splitrule strong{color:var(--bone)}
+.routine{display:grid;gap:12px;margin-top:10px}
+.rblock{display:flex;gap:14px;align-items:flex-start;background:var(--c2);border:1px solid rgba(247,241,234,.09);border-radius:10px;padding:14px}
+.rblock>div:last-child{min-width:0}
+.rtime{font-family:var(--mono);font-size:11.5px;color:var(--laser);background:#1E0D0F;border:1px solid rgba(184,41,41,.55);border-radius:6px;padding:5px 9px;white-space:nowrap}
+.foot{border-top:1px solid rgba(247,241,234,.1);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.foot a{color:var(--muted)}
+@media(max-width:600px){
+ .wrap{padding:18px 12px 48px}.hero{padding:22px 16px}.card,.scard,.finder,.callout{padding:16px 14px}
+ .step,.rblock{flex-direction:column;gap:8px}
+ .modnav{position:static}
+ .scard-top .copy{margin-left:auto}
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">THE COLLISION CLOSER 2027 | INTERNAL SALES PLAYBOOK FOR DEE | 10% COMMISSION LOCKED IN</div>
+<main class="wrap">
+  <header class="hero">
+    <img class="logo" src="../assets/collision-closer-logo.png" alt="The Collision Closer 2027 logo">
+    <div class="eyebrow">DEE'S FIELD MANUAL | ZERO COLD CALLS REQUIRED</div>
+    <h1>The Collision Closer <span>Sales Master Class</span></h1>
+    <p class="hero-p">Everything you need to sound like a 20-year collision insider, find independent shop owners and estimators without ever picking up the phone, bypass front-desk gatekeepers by email, build trusted authority in Facebook groups without getting blocked, and turn every conversation into 10% commission.</p>
+    <p class="hero-p">Two links you will use every day: the sales page <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a> and the free lead magnet <a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">https://collisioncloser.com/free-scripts.html</a> (3 Free Counter Scripts). Lead with the free 3-script sheet in Facebook groups and cold emails to warm up skeptics without sounding salesy.</p>
+    <div class="grid g170 stats">
+      <div class="mini stat"><div class="mini-l">JOE'S TRACK RECORD</div><div class="mini-v">$35M+ Sold</div><div class="mini-s">30 years at the counter</div></div>
+      <div class="mini stat"><div class="mini-l">SOLO CLOSER PASS</div><div class="mini-v">$197</div><div class="mini-s">You earn $19.70 (10%)</div></div>
+      <div class="mini stat"><div class="mini-l">WHOLE-SHOP LICENSE</div><div class="mini-v">$497</div><div class="mini-s">You earn $49.70 (10%)</div></div>
+      <div class="mini stat"><div class="mini-l">LIVE SALES PAGE</div><div class="mini-v small"><a href="https://collisioncloser.com" target="_blank" rel="noopener">collisioncloser.com</a></div><div class="mini-s">5-min daily phone training</div></div>
+      <div class="mini stat"><div class="mini-l">FREE LEAD MAGNET</div><div class="mini-v small"><a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">3 Free Counter Scripts</a></div><div class="mini-s">Warm up skeptics, no sales pitch</div></div>
+    </div>
+  </header>
+
+  <nav class="modnav" aria-label="Modules">
+    <div class="modnav-top"><span>SELECT MODULE</span><button type="button" class="allbtn" id="showAll" aria-pressed="false">Show All Modules</button></div>
+    <div class="modbtns"><button type="button" class="modbtn active" data-target="insider"><span class="modnum">01</span><span>Insider Fluency</span></button><button type="button" class="modbtn" data-target="authority"><span class="modnum">02</span><span>Backstory &amp; Hats</span></button><button type="button" class="modbtn" data-target="prospecting"><span class="modnum">03</span><span>Zero-Call Finding</span></button><button type="button" class="modbtn" data-target="emails"><span class="modnum">04</span><span>Cold Emails &amp; Follow-Ups</span></button><button type="button" class="modbtn" data-target="objections"><span class="modnum">05</span><span>Closer Qs &amp; Pivots</span></button><button type="button" class="modbtn" data-target="facebook"><span class="modnum">06</span><span>FB Groups &amp; Page</span></button><button type="button" class="modbtn" data-target="commissions"><span class="modnum">07</span><span>10% Pay &amp; Routine</span></button></div>
+  </nav>
+
+<section class="module" id="insider" data-module="insider">
+<div class="eyebrow">MODULE 01 | INDUSTRY FLUENCY CRASH COURSE</div>
+<h2>Talk Like a 20-Year Collision Insider</h2>
+<p class="lead">Auto body shop owners can spot an outsider in three seconds. Learn these seven shop-floor terms and the 1-Car Math below, and every owner will assume you have lived behind a collision counter for years.</p>
+<div class="callout">
+  <div class="eyebrow">THE 10-SECOND CLOSE | THE 1-CAR MATH</div>
+  <div class="callout-title">One saved $3,500 to $4,500 repair pays for the $497 Whole-Shop License 7x to 9x over.</div>
+  <p>Never sell "training." Sell one saved walk-in repair. When an independent shop averages $3,500 to $4,500 per car, letting even ONE drive-in estimate walk out the door saying "I'll think about it" costs them more than seven Whole-Shop Licenses. On the Solo Closer Pass ($197), one saved car returns 18x to 23x.</p>
+</div>
+<div class="grid g290">
+<div class="card"><div class="term">ARO (Average Repair Order)</div><p class="plain">The average dollar size of a collision repair job in a shop. Most independent shops average $3,500 to $4,500 per vehicle.</p><div class="edge"><strong>Sales edge:</strong> When you know ARO, you speak the owner&#x27;s language. Saving one lost walk-in pays for the entire shop license seven to nine times over.</div></div>
+<div class="card"><div class="term">Capture Rate</div><p class="plain">The percentage of walk-in or drive-in estimates that actually leave their keys and book the repair instead of walking out to shop around.</p><div class="edge"><strong>Sales edge:</strong> Most shops lose 30% to 50% of drive-in estimates not because of bad bodywork, but because the counter conversation stalls at the end.</div></div>
+<div class="card"><div class="term">DRP vs. Independent Shop</div><p class="plain">DRP (Direct Repair Program) shops get fed work by insurance carriers in exchange for strict pricing and cycle-time rules. Independent shops rely heavily on walk-ins, referrals, and reputation.</p><div class="edge"><strong>Sales edge:</strong> Independent shops are your prime buyers. Every walk-in customer they close at the counter is higher-margin work they control.</div></div>
+<div class="card"><div class="term">Deductible Friction</div><p class="plain">The moment a customer hesitates because they have a $500 or $1,000 deductible and start wondering if another shop will cut corners or waive it.</p><div class="edge"><strong>Sales edge:</strong> Untrained writers panic and discount or go silent. Trained closers reframe safety, factory procedures, and peace of mind so the customer books.</div></div>
+<div class="card"><div class="term">Total-Loss Fear</div><p class="plain">When a customer worries their car will be totaled out or that filing a claim will wreck their insurance rates, so they delay leaving the keys.</p><div class="edge"><strong>Sales edge:</strong> Calm counter leadership turns fear into trust. The first shop that makes the process clear usually wins the repair.</div></div>
+<div class="card"><div class="term">Supplement Friction</div><p class="plain">Hidden damage found after teardown that requires an updated estimate (a supplement) and a call to the insurer or customer.</p><div class="edge"><strong>Sales edge:</strong> Shops that set expectations cleanly at intake avoid angry calls later and get paid faster.</div></div>
+<div class="card"><div class="term">Estimator vs. Service Writer vs. Owner</div><p class="plain">Estimators write the damage estimate and talk to adjusters. Service writers greet walk-ins and manage updates. In smaller independent shops, the owner does both.</p><div class="edge"><strong>Sales edge:</strong> Know who you are emailing. Owners care about lost revenue and team consistency. Writers care about fewer awkward walk-outs and smoother days.</div></div>
+</div>
+</section>
+<section class="module" id="authority" data-module="authority">
+<div class="eyebrow">MODULE 02 | VERIFIED BACKSTORY &amp;amp; AUTHORITY FRAME</div>
+<h2>Joe's Story &amp; Your Two Clean Hats</h2>
+<p class="lead">Shop owners hate corporate consultants and generic marketers. They respect working shop owners who have actually written estimates and closed keys at the counter. Here are the exact verified facts you stand on.</p>
+<div class="card">
+  <div class="eyebrow">JOE PERRONE&#x27;S VERIFIED FACTS (USE THESE ONLY)</div>
+  <div class="grid g220">
+    <div class="mini"><div class="mini-h">$35M+ in Real Sales</div><div class="mini-p">Over $35 million in real auto body repair sold over his career at the counter.</div></div>
+    <div class="mini"><div class="mini-h">30 Years at the Counter</div><div class="mini-p">30 years working in the collision industry at the real counter, talking to customers about their repairs.</div></div>
+    <div class="mini"><div class="mini-h">Perrone Strategic Systems</div><div class="mini-p">Founded August 2020 to package the exact operating and sales systems built inside his own shop.</div></div>
+    <div class="mini"><div class="mini-h">Built Inside His Own Shop</div><div class="mini-p">The Collision Closer 2027 is the exact 5-minute daily phone training Joe built inside his own shop for his own team.</div></div>
+  </div>
+</div>
+<div class="callout soft">
+  <div class="eyebrow">MINDSET RULE | NEVER A &quot;VA HANDICAP&quot;</div>
+  <div class="callout-title sm">Being Joe's assistant is an asset, never a handicap.</div>
+  <p>Busy, high-earning owners have assistants. When you reach out cleanly as Joe's assistant, it signals that Joe is actually in the trenches running a real collision shop instead of sitting around cold-spamming strangers. Never apologize, never say "sorry to bother you," and never sound like a scripted telemarketer.</p>
+  <div class="grid g260">
+    <div class="mini dark"><div class="tag">HAT A | PERSONAL OUTREACH &amp; GROUPS</div><div class="mini-w">Introduce yourself warmly as Joe Perrone's assistant who works beside him every day and watches these counter plays turn walk-in estimates into booked keys. Honest, warm, and respected.</div></div>
+    <div class="mini dark"><div class="tag">HAT B | OFFICIAL PAGE VOICE (FB &amp; IG)</div><div class="mini-w">When replying as The Collision Closer Page, write in Joe's crisp, direct voice using "We" and "Here is how Joe handles that moment..." Zero deception, zero pretending to be Joe personally, full brand authority.</div></div>
+  </div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">HAT A | PERSONAL OUTREACH</div>
+<div class="stitle">Warm Assistant Intro (Email or DM)</div>
+</div><button type="button" class="copy" data-copy="Hi [First Name],
+
+I am Dee. I work alongside Joe Perrone every day. Joe has spent 30 years at the collision counter and has sold over $35 million in auto body repair.
+
+I watch his team use a 5-minute daily counter routine that turns walk-in &quot;I need to think about it&quot; estimates into booked keys without pushy tactics. Joe finally put the exact training he uses in his own shop online at collisioncloser.com.
+
+Quick question for you: when a drive-in customer asks for an estimate and says they want to get two more quotes, what does your front counter usually say next?
+
+Best,
+Dee
+Assistant to Joe Perrone | The Collision Closer
+sales@collisioncloser.com">Copy Script</button></div>
+<pre class="body">Hi [First Name],
+
+I am Dee. I work alongside Joe Perrone every day. Joe has spent 30 years at the collision counter and has sold over $35 million in auto body repair.
+
+I watch his team use a 5-minute daily counter routine that turns walk-in &quot;I need to think about it&quot; estimates into booked keys without pushy tactics. Joe finally put the exact training he uses in his own shop online at <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>.
+
+Quick question for you: when a drive-in customer asks for an estimate and says they want to get two more quotes, what does your front counter usually say next?
+
+Best,
+Dee
+Assistant to Joe Perrone | The Collision Closer
+sales@collisioncloser.com</pre>
+<div class="note"><strong>Why it works:</strong> Zero apology, zero VA insecurity. You lead with proximity to real shop-floor results and end with one sharp insider question.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">HAT A | FACEBOOK GROUP INTRO</div>
+<div class="stitle">Warm Group Introduction (No Link)</div>
+</div><button type="button" class="copy" data-copy="Hey everyone, Dee here. I work with Joe Perrone, an independent collision shop owner who has sold $35M+ in auto body repair at the counter. I help organize his daily counter training and shop systems, and I love reading how other independent shops handle walk-in estimates, deductibles, and customer trust. Looking forward to learning from the group and sharing what we see working on the counter every week.">Copy Script</button></div>
+<pre class="body">Hey everyone, Dee here. I work with Joe Perrone, an independent collision shop owner who has sold $35M+ in auto body repair at the counter. I help organize his daily counter training and shop systems, and I love reading how other independent shops handle walk-in estimates, deductibles, and customer trust. Looking forward to learning from the group and sharing what we see working on the counter every week.</pre>
+<div class="note"><strong>Why it works:</strong> No pitch, no link, no spam. Positions you immediately as connected to a real working shop owner.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">HAT B | OFFICIAL PAGE VOICE (FB / IG)</div>
+<div class="stitle">Brand Authority Comment Reply</div>
+</div><button type="button" class="copy" data-copy="We see this exact moment at the counter every single week. Most customers who say &quot;I am going to shop around&quot; are not hunting for the cheapest bumper job. They are uncertain about what happens next with their car and their claim. Here is how Joe handles it in his own shop: slow the conversation down for 30 seconds, explain the teardown and safety steps before handing over the paper, and give them a clear next step right then. Drop a comment or message the page if you want the 5-minute counter breakdown.">Copy Script</button></div>
+<pre class="body">We see this exact moment at the counter every single week. Most customers who say &quot;I am going to shop around&quot; are not hunting for the cheapest bumper job. They are uncertain about what happens next with their car and their claim. Here is how Joe handles it in his own shop: slow the conversation down for 30 seconds, explain the teardown and safety steps before handing over the paper, and give them a clear next step right then. Drop a comment or message the page if you want the 5-minute counter breakdown.</pre>
+<div class="note"><strong>Why it works:</strong> Written cleanly as The Collision Closer brand (&#x27;We see this...&#x27;, &#x27;Here is how Joe handles it...&#x27;). 100% honest, zero impersonation, full authority.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">HAT B | OFFICIAL PAGE VOICE (FB / IG)</div>
+<div class="stitle">Page Inbox Reply to Inbound Interest</div>
+</div><button type="button" class="copy" data-copy="Thanks for reaching out. This is Dee on Joe&#x27;s team at The Collision Closer. Joe built this directly from the 5-minute daily training he runs in his own shop for his own team after $35M+ in counter sales. Every play is built for phone audio so a writer or owner can listen in 5 minutes before the doors open and use it on the very next walk-in. You can see the full breakdown here: https://collisioncloser.com. Are you looking at it for yourself at the counter or for a whole shop team?">Copy Script</button></div>
+<pre class="body">Thanks for reaching out. This is Dee on Joe&#x27;s team at The Collision Closer. Joe built this directly from the 5-minute daily training he runs in his own shop for his own team after $35M+ in counter sales. Every play is built for phone audio so a writer or owner can listen in 5 minutes before the doors open and use it on the very next walk-in. You can see the full breakdown here: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>. Are you looking at it for yourself at the counter or for a whole shop team?</pre>
+<div class="note"><strong>Why it works:</strong> Transparent, crisp, and immediately qualifies Solo Closer Pass ($197) vs. Whole-Shop License ($497).</div>
+</div>
+</section>
+<section class="module" id="prospecting" data-module="prospecting">
+<div class="eyebrow">MODULE 03 | ZERO-PHONE-CALL PROSPECTING ENGINE</div>
+<h2>Find Owners &amp; Estimators Without Ever Cold Calling</h2>
+<p class="lead">You never need to pick up a phone. Follow this 4-step online hunt to pull 20 clean independent shop contacts per day (100 per week) and land directly in front of decision-makers.</p>
+<div class="steps">
+<div class="card step"><div class="stepnum">STEP 01</div><div><div class="mini-h">Google Maps Filter (Independent Shops Only)</div><div class="stepbody">Search &quot;independent collision repair [City/County]&quot; or &quot;auto body shop [County]&quot;. Skip national MSO chains (Caliber Collision, Gerber, Service King, Crash Champions, Classic Collision). Look for family names, 3.8 to 5.0 star ratings, and 20+ reviews. Independent shops decide fast and keep every extra dollar they close.</div></div></div>
+<div class="card step"><div class="stepnum">STEP 02</div><div><div class="mini-h">Website About/Team Page + Facebook Business About Tab</div><div class="stepbody">Open the shop website and check About, Team, and Contact pages for the owner&#x27;s first name and email. Then check their Facebook Business Page -&gt; About tab. Surprisingly often, independent shop owners put their personal Gmail or direct shop email right on their Facebook About page.</div></div></div>
+<div class="card step"><div class="stepnum">STEP 03</div><div><div class="mini-h">Email Pattern Discovery + LinkedIn Lookup</div><div class="stepbody">If you have the owner&#x27;s or lead estimator&#x27;s name (say, Tony Russo at russocollision.com), test clean patterns: tony@russocollision.com, trusso@russocollision.com, estimates@russocollision.com, or info@russocollision.com. Search LinkedIn for the shop name + titles: Owner, Estimator, Collision Manager, or Service Writer.</div></div></div>
+<div class="card step"><div class="stepnum">STEP 04</div><div><div class="mini-h">Bypass Front-Desk Gatekeepers by Email</div><div class="stepbody">When only info@ or estimates@ is listed, never send a flashy brochure or marketing blast. Front-desk staff delete sales blasts instantly. Instead, send a 4-line peer-to-peer note with a subject like &quot;For [Owner Name] | quick collision question&quot; (Opener 03 in Module 04). Short, shop-to-shop questions get forwarded straight to the owner.</div></div></div>
+</div>
+<div class="card">
+  <div class="eyebrow">DAILY PIPELINE RHYTHM | 20 SHOPS PER DAY = 100 PER WEEK</div>
+  <div class="grid g180">
+    <div class="mini"><div class="mini-l">Daily New Shops</div><div class="mini-v">20 / day</div><div class="mini-p">100 fresh independent shops/week</div></div>
+    <div class="mini"><div class="mini-l">Track 6 Columns</div><div class="mini-v">Simple Log</div><div class="mini-p">Shop, City, Contact, Email, Touch #, Status</div></div>
+    <div class="mini"><div class="mini-l">Best Send Windows</div><div class="mini-v">7:15 AM or 4:30 PM</div><div class="mini-p">Shop's local time, before rush or at wrap-up</div></div>
+    <div class="mini"><div class="mini-l">Send-From Address</div><div class="mini-v small">sales@collisioncloser.com</div><div class="mini-p">Clean branded sender builds instant trust</div></div>
+  </div>
+</div>
+</section>
+<section class="module" id="emails" data-module="emails">
+<div class="eyebrow">MODULE 04 | COLD EMAILS &amp;amp; TIME-SENSITIVE FOLLOW-UPS</div>
+<h2>Copy-Ready Email Openers &amp; 5-Touch Sequence</h2>
+<p class="lead">Every script uses subject lines under 5 words, enters the shop owner's existing conversation, and uses real urgency (every week of lost walk-ins costs more than a full year of training) with zero fake timers.</p>
+<div class="callout lead-magnet">
+  <div class="eyebrow">NEW THIS WEEK | LEAD WITH THE FREE 3-SCRIPT SHEET</div>
+  <div class="callout-title">Warm up skeptics with the 3 Free Counter Scripts, without sounding salesy.</div>
+  <p>The free sheet at <a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">https://collisioncloser.com/free-scripts.html</a> gives three real word-for-word plays from the course: Lesson T4-01 ("I need to get 3 estimates."), Lesson T4-08 ("That's too much."), and Lesson T1-04 (turning "I'm still thinking" into a booked drop-off). Each one shows how you used to talk to a customer vs. how a trained Collision Closer does it. When an owner or writer is curious but not ready to buy, offer the free sheet instead of the sales page. It proves the training is real counter language, and the bottom of the sheet points them to the Solo Closer Pass ($197) and Whole-Shop License ($497).</p>
+  <p><strong>Where to use it:</strong> in a warm DM after someone engages with your Facebook group post, and in Day 3 or Day 6 follow-up emails to anyone who has not replied. In Facebook groups, never drop the link in a cold post. Offer it in public ("happy to send it over in a message") and share the link only in the DM.</p>
+  <div class="scard" style="margin:12px 0 0">
+    <div class="scard-top"><div><div class="tag">FREE SHEET OFFER | WARM DM OR FOLLOW-UP EMAIL</div><div class="stitle">The No-Pressure Free Scripts Offer</div></div><button type="button" class="copy" data-copy="Hey [First Name], no pitch here. Joe put together a free 3-script counter sheet from his own shop training. It shows how you used to talk to a customer vs. how a trained Collision Closer does it, for &quot;I need to get 3 estimates,&quot; &quot;That&#x27;s too much,&quot; and &quot;I&#x27;m still thinking.&quot; Here it is if you want to try one on your next walk-in: https://collisioncloser.com/free-scripts.html
+
+If it helps, tell me which one worked at your counter.">Copy Script</button></div>
+    <pre class="body">Hey [First Name], no pitch here. Joe put together a free 3-script counter sheet from his own shop training. It shows how you used to talk to a customer vs. how a trained Collision Closer does it, for &quot;I need to get 3 estimates,&quot; &quot;That&#x27;s too much,&quot; and &quot;I&#x27;m still thinking.&quot; Here it is if you want to try one on your next walk-in: <a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">https://collisioncloser.com/free-scripts.html</a>
+
+If it helps, tell me which one worked at your counter.</pre>
+  </div>
+</div>
+<div class="eyebrow part">PART A | 3 COLD EMAIL OPENERS (DAY 1)</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">OPENER 01 | OWNER DIRECT</div>
+<div class="stitle">Shop Owner Direct (Curiosity + 1-Car Math)</div>
+</div><button type="button" class="copy" data-copy="Subject: Quick question about walk-in estimates
+
+Hi [Owner First Name],
+
+Saw [Shop Name] is an independent shop in [City] and wanted to ask you a quick shop-floor question.
+
+How many drive-in estimates walk out your door each week saying &quot;I&#x27;ll call you back&quot; and never return?
+
+I work with Joe Perrone. He has spent 30 years at the collision counter and has sold over $35M in auto body repair. He built a 5-minute daily phone audio training for his own writers so they close more of those exact walk-ins without sounding pushy.
+
+One saved $4,000 repair pays for the whole-shop license eight times over.
+
+Would it be crazy to send you the 2-minute overview link so you can see if it fits your counter?
+
+Best,
+Dee
+Assistant to Joe Perrone | The Collision Closer
+sales@collisioncloser.com">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>Quick question about walk-in estimates</div>
+<pre class="body">Hi [Owner First Name],
+
+Saw [Shop Name] is an independent shop in [City] and wanted to ask you a quick shop-floor question.
+
+How many drive-in estimates walk out your door each week saying &quot;I&#x27;ll call you back&quot; and never return?
+
+I work with Joe Perrone. He has spent 30 years at the collision counter and has sold over $35M in auto body repair. He built a 5-minute daily phone audio training for his own writers so they close more of those exact walk-ins without sounding pushy.
+
+One saved $4,000 repair pays for the whole-shop license eight times over.
+
+Would it be crazy to send you the 2-minute overview link so you can see if it fits your counter?
+
+Best,
+Dee
+Assistant to Joe Perrone | The Collision Closer
+sales@collisioncloser.com</pre>
+<div class="note"><strong>Why it works:</strong> Short, peer-to-peer subject line. Enters the owner&#x27;s mind where they already feel pain (walk-outs) and asks for a low-friction yes.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">OPENER 02 | LEAD ESTIMATOR / WRITER</div>
+<div class="stitle">Estimator or Service Writer Direct</div>
+</div><button type="button" class="copy" data-copy="Subject: The &#x27;two more quotes&#x27; line
+
+Hi [Writer First Name],
+
+Quick question from one collision team to another.
+
+When a walk-in customer takes your estimate, looks at the bottom line, and says &quot;Thanks, I&#x27;m going to grab two more quotes,&quot; do you have a clean 20-second response that keeps them at your counter without arguing price?
+
+I work with Joe Perrone, a 28-year independent collision shop owner who has sold $35M+ in repairs. He recorded the exact 5-minute daily counter plays his own team listens to each morning before opening the doors. No corporate fluff, just real words that work when someone is holding their keys.
+
+Want me to send over the link so you can take a quick look?
+
+Best,
+Dee
+The Collision Closer
+sales@collisioncloser.com">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>The &#x27;two more quotes&#x27; line</div>
+<pre class="body">Hi [Writer First Name],
+
+Quick question from one collision team to another.
+
+When a walk-in customer takes your estimate, looks at the bottom line, and says &quot;Thanks, I&#x27;m going to grab two more quotes,&quot; do you have a clean 20-second response that keeps them at your counter without arguing price?
+
+I work with Joe Perrone, a 28-year independent collision shop owner who has sold $35M+ in repairs. He recorded the exact 5-minute daily counter plays his own team listens to each morning before opening the doors. No corporate fluff, just real words that work when someone is holding their keys.
+
+Want me to send over the link so you can take a quick look?
+
+Best,
+Dee
+The Collision Closer
+sales@collisioncloser.com</pre>
+<div class="note"><strong>Why it works:</strong> Speaks directly to the daily stress an estimator feels at the desk. High reply rate because it respects their craft.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">OPENER 03 | GATEKEEPER BYPASS</div>
+<div class="stitle">Front-Desk / General Inbox Forwarder</div>
+</div><button type="button" class="copy" data-copy="Subject: For [Owner Name] | quick collision question
+
+Hi team at [Shop Name],
+
+Could you pass this quick note to [Owner Name / your lead estimator]?
+
+Joe Perrone (independent collision shop owner, $35M+ in counter sales) just released the 5-minute daily estimator training he uses with his own front counter to capture more walk-in estimates.
+
+If [Owner Name] wants a quick look at how we handle the &quot;I need to think about it&quot; walk-outs without discounting, just reply &quot;send it&quot; and I will shoot the link right over.
+
+Thank you!
+Dee
+Assistant to Joe Perrone
+sales@collisioncloser.com">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>For [Owner Name] | quick collision question</div>
+<pre class="body">Hi team at [Shop Name],
+
+Could you pass this quick note to [Owner Name / your lead estimator]?
+
+Joe Perrone (independent collision shop owner, $35M+ in counter sales) just released the 5-minute daily estimator training he uses with his own front counter to capture more walk-in estimates.
+
+If [Owner Name] wants a quick look at how we handle the &quot;I need to think about it&quot; walk-outs without discounting, just reply &quot;send it&quot; and I will shoot the link right over.
+
+Thank you!
+Dee
+Assistant to Joe Perrone
+sales@collisioncloser.com</pre>
+<div class="note"><strong>Why it works:</strong> Reads like a quick peer referral from another shop. Front-desk staff forward short, respectful notes like this straight to the owner.</div>
+</div>
+<div class="eyebrow part">PART B | 5-TOUCH TIME-SENSITIVE FOLLOW-UP SEQUENCE (DAYS 3, 6, 10, 14)</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">DAY 3 | FOLLOW-UP 01</div>
+<div class="stitle">The 1-Car Math Bump</div>
+<div class="when">Send 2 days after initial email (reply in the same thread)</div>
+</div><button type="button" class="copy" data-copy="Subject: Re: Quick question about walk-in estimates
+
+Hi [First Name],
+
+Bumping this to the top of your inbox in case the shop floor was slammed.
+
+The simple math Joe always points out: if your counter saves just ONE $3,800 drive-in estimate this month that normally walks out the door, a $497 whole-shop license pays for itself nearly eight times over on a single car.
+
+Here is the direct page if you want to scan it in 60 seconds: https://collisioncloser.com
+
+Worth a look for your team this week?
+
+Best,
+Dee">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>Re: Quick question about walk-in estimates</div>
+<pre class="body">Hi [First Name],
+
+Bumping this to the top of your inbox in case the shop floor was slammed.
+
+The simple math Joe always points out: if your counter saves just ONE $3,800 drive-in estimate this month that normally walks out the door, a $497 whole-shop license pays for itself nearly eight times over on a single car.
+
+Here is the direct page if you want to scan it in 60 seconds: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>
+
+Worth a look for your team this week?
+
+Best,
+Dee</pre>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">DAY 6 | FOLLOW-UP 02</div>
+<div class="stitle">The &#x27;I&#x27;ll Think About It&#x27; Cost</div>
+<div class="when">Send 3 days after Follow-Up 01</div>
+</div><button type="button" class="copy" data-copy="Subject: Re: Quick question about walk-in estimates
+
+Hi [First Name],
+
+Quick thought before the week wraps up.
+
+Every time a walk-in says &quot;I&#x27;ll think about it&quot; and drives down the street, your shop already paid for the writer&#x27;s time, the inspection, and the estimate, and another shop gets the repair order.
+
+Joe&#x27;s training takes 5 minutes a day on a phone. No pulling writers off the floor for a two-hour seminar.
+
+You can check out the Solo Closer Pass ($197) or Whole-Shop License ($497) here: https://collisioncloser.com
+
+Any questions I can answer for you?
+
+Best,
+Dee">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>Re: Quick question about walk-in estimates</div>
+<pre class="body">Hi [First Name],
+
+Quick thought before the week wraps up.
+
+Every time a walk-in says &quot;I&#x27;ll think about it&quot; and drives down the street, your shop already paid for the writer&#x27;s time, the inspection, and the estimate, and another shop gets the repair order.
+
+Joe&#x27;s training takes 5 minutes a day on a phone. No pulling writers off the floor for a two-hour seminar.
+
+You can check out the Solo Closer Pass ($197) or Whole-Shop License ($497) here: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>
+
+Any questions I can answer for you?
+
+Best,
+Dee</pre>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">DAY 10 | FOLLOW-UP 03</div>
+<div class="stitle">Monday Morning Counter Reset (Natural Urgency)</div>
+<div class="when">Send 4 days after Follow-Up 02 (best sent Thursday or Friday)</div>
+</div><button type="button" class="copy" data-copy="Subject: Ready for Monday&#x27;s walk-ins?
+
+Hi [First Name],
+
+Most shop owners tell us the best time to start a new counter habit is Monday morning before the first drive-in pulls into the parking lot.
+
+Because The Collision Closer is instant phone access, your writer can listen to Play 1 in 5 minutes Monday at 7:50 AM and use it on the first walk-in at 8:15 AM. Waiting another week just means another batch of walk-in estimates leaving without booking.
+
+Here is the link if you want it live before Monday: https://collisioncloser.com
+
+Best,
+Dee">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>Ready for Monday&#x27;s walk-ins?</div>
+<pre class="body">Hi [First Name],
+
+Most shop owners tell us the best time to start a new counter habit is Monday morning before the first drive-in pulls into the parking lot.
+
+Because The Collision Closer is instant phone access, your writer can listen to Play 1 in 5 minutes Monday at 7:50 AM and use it on the first walk-in at 8:15 AM. Waiting another week just means another batch of walk-in estimates leaving without booking.
+
+Here is the link if you want it live before Monday: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>
+
+Best,
+Dee</pre>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">DAY 14 | BREAKUP EMAIL</div>
+<div class="stitle">Clean Breakup (Zero Pressure, High Replies)</div>
+<div class="when">Send 4 days after Follow-Up 03</div>
+</div><button type="button" class="copy" data-copy="Subject: Closing the loop for [Shop Name]
+
+Hi [First Name],
+
+I do not want to crowd your inbox if tightening up walk-in capture rate is not a priority for [Shop Name] right now.
+
+I will stop following up after this note. If you ever want the 5-minute daily training Joe uses in his own shop, it lives right here: https://collisioncloser.com.
+
+Wishing you and the crew a packed, profitable month ahead.
+
+Best,
+Dee
+Assistant to Joe Perrone">Copy Script</button></div>
+<div class="subject"><span>SUBJECT:</span>Closing the loop for [Shop Name]</div>
+<pre class="body">Hi [First Name],
+
+I do not want to crowd your inbox if tightening up walk-in capture rate is not a priority for [Shop Name] right now.
+
+I will stop following up after this note. If you ever want the 5-minute daily training Joe uses in his own shop, it lives right here: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>.
+
+Wishing you and the crew a packed, profitable month ahead.
+
+Best,
+Dee
+Assistant to Joe Perrone</pre>
+<div class="note"><strong>Why it works:</strong> Breakup emails routinely pull the highest reply rate in a sequence because busy owners realize you are respectful and not a pushy pest.</div>
+</div>
+</section>
+<section class="module" id="objections" data-module="objections">
+<div class="eyebrow">MODULE 05 | PRO CLOSER QUESTIONS &amp;amp; OBJECTION PIVOTS</div>
+<h2>Let Them Sell Themselves &amp; Pivot Every Pushback</h2>
+<p class="lead">Amateurs argue with prospects. Pros ask one sharp question that makes the shop owner calculate the cost of doing nothing. Click any objection below to pull up the exact word-for-word email or DM reply.</p>
+<div class="finder">
+  <div class="eyebrow">INTERACTIVE OBJECTION PIVOT FINDER | TAP ANY PUSHBACK</div>
+  <div class="objbtns">
+<button type="button" class="objbtn sel" data-obj="busy" aria-pressed="true">&quot;We&#x27;re slammed / too busy right now&quot;</button>
+<button type="button" class="objbtn" data-obj="experience" aria-pressed="false">&quot;My estimator has 15 years of experience&quot;</button>
+<button type="button" class="objbtn" data-obj="honest" aria-pressed="false">&quot;We don&#x27;t do sales training, we just write honest estimates&quot;</button>
+<button type="button" class="objbtn" data-obj="info" aria-pressed="false">&quot;Send me more info&quot;</button>
+<button type="button" class="objbtn" data-obj="cost" aria-pressed="false">&quot;How much does it cost?&quot;</button>
+<button type="button" class="objbtn" data-obj="guru" aria-pressed="false">&quot;Is this generic AI or corporate guru stuff?&quot;</button>
+<button type="button" class="objbtn" data-obj="think" aria-pressed="false">&quot;I need to think about it / talk to my partner&quot;</button>
+</div>
+<div class="objpanel" data-objpanel="busy">
+  <div class="scard-top"><div><div class="objlabel">&quot;We&#x27;re slammed / too busy right now&quot;</div><div class="means"><strong>What they really mean:</strong> I do not have hours to sit in a seminar or pull my writers off the floor.</div></div><button type="button" class="copy" data-copy="Totally hear you, and honestly being busy is the exact reason Joe built this as 5-minute phone audio instead of a long course. Nobody has time for 2-hour Zooms when cars are sitting in the lot. Your writer listens in 5 minutes while drinking coffee before opening, then uses one play on the next walk-in. Plus, when you are slammed is when the highest-margin walk-ins slip through the cracks if the counter rushes them. Want to peek at how short the daily plays are at collisioncloser.com?
+
+Does your team usually have 5 quiet minutes right before the doors open?">Copy Full Pivot</button></div>
+  <div class="reply">Totally hear you, and honestly being busy is the exact reason Joe built this as 5-minute phone audio instead of a long course. Nobody has time for 2-hour Zooms when cars are sitting in the lot. Your writer listens in 5 minutes while drinking coffee before opening, then uses one play on the next walk-in. Plus, when you are slammed is when the highest-margin walk-ins slip through the cracks if the counter rushes them. Want to peek at how short the daily plays are at <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>?</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> Does your team usually have 5 quiet minutes right before the doors open?</div>
+</div>
+<div class="objpanel" data-objpanel="experience" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;My estimator has 15 years of experience&quot;</div><div class="means"><strong>What they really mean:</strong> My writer already knows how to write damage estimates and might resent basic training.</div></div><button type="button" class="copy" data-copy="That is actually who gets the biggest lift from this. Experienced estimators know how to write a thorough estimate, but nobody ever taught them the exact counter psychology for today&#x27;s skeptical customer who is holding three quotes on their phone. Joe has 30 years at the counter and $35M+ in sales, and his own experienced team still runs these 5-minute sharpeners every day, just like pro athletes still run drills. One extra saved car a month from a 15-year vet is pure gravy.
+
+Even with 15 years in the game, which objection still makes walk-ins leave without booking: deductibles or getting extra quotes?">Copy Full Pivot</button></div>
+  <div class="reply">That is actually who gets the biggest lift from this. Experienced estimators know how to write a thorough estimate, but nobody ever taught them the exact counter psychology for today&#x27;s skeptical customer who is holding three quotes on their phone. Joe has 30 years at the counter and $35M+ in sales, and his own experienced team still runs these 5-minute sharpeners every day, just like pro athletes still run drills. One extra saved car a month from a 15-year vet is pure gravy.</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> Even with 15 years in the game, which objection still makes walk-ins leave without booking: deductibles or getting extra quotes?</div>
+</div>
+<div class="objpanel" data-objpanel="honest" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;We don&#x27;t do sales training, we just write honest estimates&quot;</div><div class="means"><strong>What they really mean:</strong> I hate sleazy car-salesman tactics and I will not pressure my customers.</div></div><button type="button" class="copy" data-copy="Joe is 100% with you on that. He runs an independent family shop and despises pushy sales tricks. This is not about talking anyone into work they do not need. It is about helping an honest shop communicate clearly so a nervous customer trusts you with their family&#x27;s car instead of driving down the street to a cheaper shop that cuts safety corners. Clarity at the counter is service, not pressure.
+
+Have you ever watched a good customer leave for a cut-rate shop just because they did not understand why your honest estimate was higher?">Copy Full Pivot</button></div>
+  <div class="reply">Joe is 100% with you on that. He runs an independent family shop and despises pushy sales tricks. This is not about talking anyone into work they do not need. It is about helping an honest shop communicate clearly so a nervous customer trusts you with their family&#x27;s car instead of driving down the street to a cheaper shop that cuts safety corners. Clarity at the counter is service, not pressure.</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> Have you ever watched a good customer leave for a cut-rate shop just because they did not understand why your honest estimate was higher?</div>
+</div>
+<div class="objpanel" data-objpanel="info" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;Send me more info&quot;</div><div class="means"><strong>What they really mean:</strong> Either I am genuinely curious and busy, or I am brushing you off politely.</div></div><button type="button" class="copy" data-copy="Happy to. Everything is laid out cleanly on one page with zero fluff: https://collisioncloser.com. You will see Joe&#x27;s background ($35M+ sold in his own independent shop), how the 5-minute daily phone format works, and the two options: $197 Solo Closer Pass or $497 Whole-Shop License. So I do not bug you with the wrong stuff, are you mostly looking to sharpen your own counter game or train a team of writers?
+
+Want me to check back Thursday once you have had 2 minutes to glance at it?">Copy Full Pivot</button></div>
+  <div class="reply">Happy to. Everything is laid out cleanly on one page with zero fluff: <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>. You will see Joe&#x27;s background ($35M+ sold in his own independent shop), how the 5-minute daily phone format works, and the two options: $197 Solo Closer Pass or $497 Whole-Shop License. So I do not bug you with the wrong stuff, are you mostly looking to sharpen your own counter game or train a team of writers?</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> Want me to check back Thursday once you have had 2 minutes to glance at it?</div>
+</div>
+<div class="objpanel" data-objpanel="cost" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;How much does it cost?&quot;</div><div class="means"><strong>What they really mean:</strong> Give me the straight number and show me why it is worth it.</div></div><button type="button" class="copy" data-copy="Straight numbers: $197 for the Solo Closer Pass (one person) or $497 for the Whole-Shop License (your whole counter team). No monthly retainer or long contract. The way Joe looks at it, one saved $4,000 collision job pays for the Whole-Shop License eight times over on day one. Everything is right at https://collisioncloser.com.
+
+How many people handle walk-in estimates at your front counter right now?">Copy Full Pivot</button></div>
+  <div class="reply">Straight numbers: $197 for the Solo Closer Pass (one person) or $497 for the Whole-Shop License (your whole counter team). No monthly retainer or long contract. The way Joe looks at it, one saved $4,000 collision job pays for the Whole-Shop License eight times over on day one. Everything is right at <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>.</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> How many people handle walk-in estimates at your front counter right now?</div>
+</div>
+<div class="objpanel" data-objpanel="guru" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;Is this generic AI or corporate guru stuff?&quot;</div><div class="means"><strong>What they really mean:</strong> I have been burned by consultants who have never written a real estimate in their life.</div></div><button type="button" class="copy" data-copy="Fair question, and zero corporate guru fluff here. Joe Perrone is a working independent collision shop owner with 30 years at the counter and over $35 million in real auto body repairs sold. The Collision Closer 2027 is literally the exact daily training he uses with his own shop team. Nothing theoretical, just real counter moments.
+
+If you look at collisioncloser.com for 60 seconds, you will tell right away it was written by a shop owner, not an agency. Want the link?">Copy Full Pivot</button></div>
+  <div class="reply">Fair question, and zero corporate guru fluff here. Joe Perrone is a working independent collision shop owner with 30 years at the counter and over $35 million in real auto body repairs sold. The Collision Closer 2027 is literally the exact daily training he uses with his own shop team. Nothing theoretical, just real counter moments.</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> If you look at collisioncloser.com for 60 seconds, you will tell right away it was written by a shop owner, not an agency. Want the link?</div>
+</div>
+<div class="objpanel" data-objpanel="think" hidden>
+  <div class="scard-top"><div><div class="objlabel">&quot;I need to think about it / talk to my partner&quot;</div><div class="means"><strong>What they really mean:</strong> I am interested, or I have one unspoken hesitation holding me back.</div></div><button type="button" class="copy" data-copy="Makes total sense. When you talk it over with your partner, the only real number to weigh is this: what does it cost your shop if even two walk-in estimates walk out the door this week without booking? At $497 for the whole shop, one single saved repair covers it many times over. What is the main question your partner will ask so I can give you a straight answer right now?
+
+Would it help if I check back in two days after you two have a chance to talk?">Copy Full Pivot</button></div>
+  <div class="reply">Makes total sense. When you talk it over with your partner, the only real number to weigh is this: what does it cost your shop if even two walk-in estimates walk out the door this week without booking? At $497 for the whole shop, one single saved repair covers it many times over. What is the main question your partner will ask so I can give you a straight answer right now?</div>
+  <div class="followq"><strong>Follow-up question to keep momentum:</strong> Would it help if I check back in two days after you two have a chance to talk?</div>
+</div>
+</div>
+<div class="eyebrow part">7 PRO CLOSER QUESTIONS (EMAIL, DM, OR COMMENTS)</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 01 | PAIN DISCOVERY</div>
+<div class="stitle">The Walk-Out Mirror</div>
+</div><button type="button" class="copy" data-copy="Out of the last 10 walk-in estimates your counter wrote, how many actually left their keys before walking out the door?">Copy Script</button></div>
+<pre class="body">Out of the last 10 walk-in estimates your counter wrote, how many actually left their keys before walking out the door?</pre>
+<div class="note"><strong>Why it works:</strong> Forces the owner to count real lost cars in their head. Even 2 or 3 lost cars equals $8,000 to $12,000 gone.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 02 | MARGIN AWARENESS</div>
+<div class="stitle">The Discount Trap</div>
+</div><button type="button" class="copy" data-copy="When a customer brings up their deductible or says another shop quoted less, does your writer hold the line on proper repair procedures or start shaving the estimate?">Copy Script</button></div>
+<pre class="body">When a customer brings up their deductible or says another shop quoted less, does your writer hold the line on proper repair procedures or start shaving the estimate?</pre>
+<div class="note"><strong>Why it works:</strong> Every shop owner hates unnecessary discounting. This positions training as margin protection.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 03 | OWNER DEPENDENCY</div>
+<div class="stitle">The Owner Bottleneck</div>
+</div><button type="button" class="copy" data-copy="If you step away from the front counter for three days, does your capture rate stay the same or drop until you get back?">Copy Script</button></div>
+<pre class="body">If you step away from the front counter for three days, does your capture rate stay the same or drop until you get back?</pre>
+<div class="note"><strong>Why it works:</strong> Hits the exact nerve of owners who close great themselves but cannot clone their voice onto their writers.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 04 | COST OF INACTION</div>
+<div class="stitle">The Single-Car Benchmark</div>
+</div><button type="button" class="copy" data-copy="What is your average repair order right now? If one writer saved just one extra car a month, what would that add to your year?">Copy Script</button></div>
+<pre class="body">What is your average repair order right now? If one writer saved just one extra car a month, what would that add to your year?</pre>
+<div class="note"><strong>Why it works:</strong> Makes $197 or $497 look tiny next to $40,000+ in annual rescued work.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 05 | TIME OBJECTION PRE-EMPT</div>
+<div class="stitle">The 5-Minute Filter</div>
+</div><button type="button" class="copy" data-copy="If a training took two hours out of your writers&#x27; week, you would never use it. What if it took 5 minutes on their phone before the doors open?">Copy Script</button></div>
+<pre class="body">If a training took two hours out of your writers&#x27; week, you would never use it. What if it took 5 minutes on their phone before the doors open?</pre>
+<div class="note"><strong>Why it works:</strong> Removes the &#x27;too busy&#x27; excuse before they even voice it.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 06 | TEAM FIT</div>
+<div class="stitle">Solo vs. Whole-Shop Qualifier</div>
+</div><button type="button" class="copy" data-copy="Is it just you writing estimates at the counter, or do you have writers and office staff talking to walk-ins too?">Copy Script</button></div>
+<pre class="body">Is it just you writing estimates at the counter, or do you have writers and office staff talking to walk-ins too?</pre>
+<div class="note"><strong>Why it works:</strong> Naturally guides the conversation toward the $497 Whole-Shop License ($49.70 commission) when there is a team.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">QUESTION 07 | LOW-FRICTION CLOSE</div>
+<div class="stitle">The Clean Next-Step Ask</div>
+</div><button type="button" class="copy" data-copy="If we get this set up before Monday morning so your team has Play 1 ready for the first walk-in, would the Solo Pass ($197) or the Whole-Shop License ($497) make more sense for your counter?">Copy Script</button></div>
+<pre class="body">If we get this set up before Monday morning so your team has Play 1 ready for the first walk-in, would the Solo Pass ($197) or the Whole-Shop License ($497) make more sense for your counter?</pre>
+<div class="note"><strong>Why it works:</strong> Assumptive, calm, two-option close with zero high-pressure hype.</div>
+</div>
+</section>
+<section class="module" id="facebook" data-module="facebook">
+<div class="eyebrow">MODULE 06 | FACEBOOK GROUPS &amp;amp; PAGE AUTHORITY PLAYBOOK</div>
+<h2>Become a Trusted Group Authority Without Ever Getting Blocked</h2>
+<p class="lead">Auto body Facebook groups are prime hubs of independent shop owners and estimators, if you play by the unwritten rules. Give value first, ask sharp counter questions, and let owners invite you into their DMs.</p>
+<div class="callout soft">
+  <div class="eyebrow">ANTI-BAN &amp; ANTI-BLOCK CORE RULES</div>
+  <div class="rules">
+<div class="rule"><span class="rulenum">01</span><span>Never drop collisioncloser.com or any sales link inside a cold Facebook group post.</span></div>
+<div class="rule"><span class="rulenum">02</span><span>Read every group&#x27;s pinned rules before posting. Respect &#x27;no self-promotion&#x27; rules 100%.</span></div>
+<div class="rule"><span class="rulenum">03</span><span>Follow the 80/20 Give-First Rule: 80% sharp questions and helpful replies, 20% warm DM follow-ups with people who engage.</span></div>
+<div class="rule"><span class="rulenum">04</span><span>Warm up any new group for 3 to 5 days by leaving 2 to 3 genuinely helpful comments per day before making your first post.</span></div>
+<div class="rule"><span class="rulenum">05</span><span>Never copy-paste the exact same comment or DM across multiple people. Personalize the first line with their name and what they said.</span></div>
+<div class="rule"><span class="rulenum">06</span><span>Never send more than 10 to 15 cold/warm DMs per day from one personal Facebook profile so Meta never flags your account.</span></div>
+<div class="rule"><span class="rulenum">07</span><span>Always move to DM only after someone comments on your post, replies to your comment, or asks for details.</span></div>
+</div></div>
+<div class="callout lead-magnet" id="fb-lead-magnet">
+  <div class="eyebrow">NEW THIS WEEK | LEAD WITH THE FREE 3-SCRIPT SHEET</div>
+  <div class="callout-title">Warm up skeptics with the 3 Free Counter Scripts, without sounding salesy.</div>
+  <p>The free sheet at <a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">https://collisioncloser.com/free-scripts.html</a> gives three real word-for-word plays from the course: Lesson T4-01 ("I need to get 3 estimates."), Lesson T4-08 ("That's too much."), and Lesson T1-04 (turning "I'm still thinking" into a booked drop-off). Each one shows how you used to talk to a customer vs. how a trained Collision Closer does it. When an owner or writer is curious but not ready to buy, offer the free sheet instead of the sales page. It proves the training is real counter language, and the bottom of the sheet points them to the Solo Closer Pass ($197) and Whole-Shop License ($497).</p>
+  <p><strong>Where to use it:</strong> in a warm DM after someone engages with your Facebook group post, and in Day 3 or Day 6 follow-up emails to anyone who has not replied. In Facebook groups, never drop the link in a cold post. Offer it in public ("happy to send it over in a message") and share the link only in the DM.</p>
+  <div class="scard" style="margin:12px 0 0">
+    <div class="scard-top"><div><div class="tag">FREE SHEET OFFER | WARM DM OR FOLLOW-UP EMAIL</div><div class="stitle">The No-Pressure Free Scripts Offer</div></div><button type="button" class="copy" data-copy="Hey [First Name], no pitch here. Joe put together a free 3-script counter sheet from his own shop training. It shows how you used to talk to a customer vs. how a trained Collision Closer does it, for &quot;I need to get 3 estimates,&quot; &quot;That&#x27;s too much,&quot; and &quot;I&#x27;m still thinking.&quot; Here it is if you want to try one on your next walk-in: https://collisioncloser.com/free-scripts.html
+
+If it helps, tell me which one worked at your counter.">Copy Script</button></div>
+    <pre class="body">Hey [First Name], no pitch here. Joe put together a free 3-script counter sheet from his own shop training. It shows how you used to talk to a customer vs. how a trained Collision Closer does it, for &quot;I need to get 3 estimates,&quot; &quot;That&#x27;s too much,&quot; and &quot;I&#x27;m still thinking.&quot; Here it is if you want to try one on your next walk-in: <a href="https://collisioncloser.com/free-scripts.html" target="_blank" rel="noopener">https://collisioncloser.com/free-scripts.html</a>
+
+If it helps, tell me which one worked at your counter.</pre>
+  </div>
+</div>
+<div class="eyebrow part">5 THOUGHT-LEADER QUESTION POSTS (ZERO LINKS)</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">GROUP POST 01 | HIGH ENGAGEMENT</div>
+<div class="stitle">The &#x27;Two More Quotes&#x27; Debate</div>
+</div><button type="button" class="copy" data-copy="Genuine question for the independent shop owners and estimators in here:
+
+When a walk-in customer looks at your estimate and says, &quot;Thanks, I am going to grab two more quotes,&quot; what is the ONE line you or your writer say before they walk out the door?
+
+We have been tracking this at our shop and noticed a huge difference between handing over the paper quietly vs. asking one calm clarifying question first. Curious what actually works on your counter.">Copy Script</button></div>
+<pre class="body">Genuine question for the independent shop owners and estimators in here:
+
+When a walk-in customer looks at your estimate and says, &quot;Thanks, I am going to grab two more quotes,&quot; what is the ONE line you or your writer say before they walk out the door?
+
+We have been tracking this at our shop and noticed a huge difference between handing over the paper quietly vs. asking one calm clarifying question first. Curious what actually works on your counter.</pre>
+<div class="note"><strong>Why it works:</strong> Zero link. Sparks 20 to 60 comments from proud shop owners and estimators. Reply thoughtfully to every comment.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">GROUP POST 02 | DEDUCTIBLE FRICTION</div>
+<div class="stitle">The Deductible Question</div>
+</div><button type="button" class="copy" data-copy="How are you guys handling customers who ask right at the counter, &quot;Can you work with my $1,000 deductible?&quot;
+
+I work with a 28-year independent shop owner who refuses to cut safety corners or play games with estimates, and it is wild how much simply changing the wording at the counter calms that conversation down.
+
+What is your go-to response when a customer brings that up?">Copy Script</button></div>
+<pre class="body">How are you guys handling customers who ask right at the counter, &quot;Can you work with my $1,000 deductible?&quot;
+
+I work with a 28-year independent shop owner who refuses to cut safety corners or play games with estimates, and it is wild how much simply changing the wording at the counter calms that conversation down.
+
+What is your go-to response when a customer brings that up?</pre>
+<div class="note"><strong>Why it works:</strong> Hits a universal nerve in auto body groups. Builds immediate credibility because you stand against corner-cutting.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">GROUP POST 03 | OWNER PAIN</div>
+<div class="stitle">Training Writers Without Pulling Them Off the Floor</div>
+</div><button type="button" class="copy" data-copy="Shop owners: how do you train a newer estimator or service writer on the customer conversation side without pulling them off the desk for hours every week?
+
+Most writers learn estimating software fast, yet nobody teaches them what to say when a customer freezes up on price or total-loss fear. We started doing 5-minute daily drills before the doors open and it changed the whole vibe at the counter. Anyone else doing quick morning huddles?">Copy Script</button></div>
+<pre class="body">Shop owners: how do you train a newer estimator or service writer on the customer conversation side without pulling them off the desk for hours every week?
+
+Most writers learn estimating software fast, yet nobody teaches them what to say when a customer freezes up on price or total-loss fear. We started doing 5-minute daily drills before the doors open and it changed the whole vibe at the counter. Anyone else doing quick morning huddles?</pre>
+<div class="note"><strong>Why it works:</strong> Plants the 5-minute daily drill concept naturally. Owners who reply &#x27;tell me more&#x27; are warm DM prospects.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">GROUP POST 04 | HONEST COMPARISON</div>
+<div class="stitle">Independent Shop vs. Cheap Quote Down the Street</div>
+</div><button type="button" class="copy" data-copy="When a customer says, &quot;The shop down the road is $600 cheaper,&quot; do you walk them through OEM procedures and teardown differences, or let them walk?
+
+Always amazed at how many customers actually want the safer repair once someone explains it calmly without bashing the other shop. Where do you draw the line?">Copy Script</button></div>
+<pre class="body">When a customer says, &quot;The shop down the road is $600 cheaper,&quot; do you walk them through OEM procedures and teardown differences, or let them walk?
+
+Always amazed at how many customers actually want the safer repair once someone explains it calmly without bashing the other shop. Where do you draw the line?</pre>
+<div class="note"><strong>Why it works:</strong> Attracts quality-focused independent owners who are your exact ideal buyers.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">GROUP POST 05 | CAPTURE RATE BENCHMARK</div>
+<div class="stitle">Walk-In Capture Rate Reality Check</div>
+</div><button type="button" class="copy" data-copy="Curious what everyone considers a strong walk-in capture rate for an independent collision shop in 2026.
+
+I see some shops thrilled with 40% and others pushing 70%+ just by tightening up the first 3 minutes of the estimate handoff. Do you track walk-in close rate weekly, or mostly go by feel?">Copy Script</button></div>
+<pre class="body">Curious what everyone considers a strong walk-in capture rate for an independent collision shop in 2026.
+
+I see some shops thrilled with 40% and others pushing 70%+ just by tightening up the first 3 minutes of the estimate handoff. Do you track walk-in close rate weekly, or mostly go by feel?</pre>
+<div class="note"><strong>Why it works:</strong> Positions you as a data-minded insider. Anyone who admits &#x27;we do not track it&#x27; or &#x27;ours is too low&#x27; is an easy warm DM.</div>
+</div>
+<div class="eyebrow part">WARM COMMENT-TO-DM TRANSITIONS</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">COMMENT REPLY | PUBLIC</div>
+<div class="stitle">Public Reply to an Engaged Commenter</div>
+</div><button type="button" class="copy" data-copy="Spot on, [First Name]. That exact point about explaining the teardown upfront saves so many headaches later. Joe (the shop owner I work with, 30 years at the counter) actually wrote a 5-minute counter breakdown on that exact moment. Happy to shoot it over in a message if you want to compare notes.">Copy Script</button></div>
+<pre class="body">Spot on, [First Name]. That exact point about explaining the teardown upfront saves so many headaches later. Joe (the shop owner I work with, 30 years at the counter) actually wrote a 5-minute counter breakdown on that exact moment. Happy to shoot it over in a message if you want to compare notes.</pre>
+<div class="note"><strong>Why it works:</strong> Ask permission in public before DMing. Zero spam risk, high acceptance.</div>
+</div>
+<div class="scard">
+<div class="scard-top"><div>
+<div class="tag">WARM DM | PRIVATE</div>
+<div class="stitle">Warm DM After Someone Comments or Asks</div>
+</div><button type="button" class="copy" data-copy="Hey [First Name], appreciated your comment in [Group Name] today. You can tell you actually live at the counter.
+
+Here is the training Joe put together from his own shop ($35M+ in auto body sales): https://collisioncloser.com. It is built as 5-minute daily phone audio so owners and writers can sharpen up without losing floor time.
+
+Zero pressure at all, just thought you might dig how straight-to-the-point it is. Are you running your own shop or writing estimates?">Copy Script</button></div>
+<pre class="body">Hey [First Name], appreciated your comment in [Group Name] today. You can tell you actually live at the counter.
+
+Here is the training Joe put together from his own shop ($35M+ in auto body sales): <a href="https://collisioncloser.com" target="_blank" rel="noopener">https://collisioncloser.com</a>. It is built as 5-minute daily phone audio so owners and writers can sharpen up without losing floor time.
+
+Zero pressure at all, just thought you might dig how straight-to-the-point it is. Are you running your own shop or writing estimates?</pre>
+<div class="note"><strong>Why it works:</strong> Personal, complimentary, low-pressure, and ends with an easy question.</div>
+</div>
+<div class="card">
+  <div class="eyebrow">PAGE ADMIN SETUP | ADDING DEE TO THE COLLISION CLOSER PAGE</div>
+  <div class="callout-title sm">4-Step Checklist for Joe (Dee's Email: Matalang2001@gmail.com)</div>
+  <div class="adminsteps">
+<div class="mini"><div class="tag">Step 1</div><div class="mini-h">Open Meta Business Suite or Page Settings</div><div class="mini-p">Joe opens Facebook on desktop or phone, switches into The Collision Closer Page profile, and taps Settings -&gt; Page Setup -&gt; Page Access.</div></div>
+<div class="mini"><div class="tag">Step 2</div><div class="mini-h">Add Dee Under &#x27;People with Facebook Access&#x27;</div><div class="mini-p">Tap &#x27;Add New&#x27; next to People with Facebook Access (or Task Access if limiting to content, messages, and community activity) and search for Dee by her Facebook name or Matalang2001@gmail.com.</div></div>
+<div class="mini"><div class="tag">Step 3</div><div class="mini-h">Grant Content, Messages &amp; Community Control</div><div class="mini-p">Enable Content, Messages, Comments, and Insights (or Full Control if Joe wants her managing everything on the Page). Confirm with Joe&#x27;s Facebook password.</div></div>
+<div class="mini"><div class="tag">Step 4</div><div class="mini-h">Dee Accepts Invite &amp; Switches Into Page Voice</div><div class="mini-p">Dee checks her Facebook notifications or Matalang2001@gmail.com, accepts the invite, and can now post and reply directly as The Collision Closer (Hat B) while keeping her personal profile clean for Hat A group networking.</div></div>
+</div></div>
+</section>
+<section class="module" id="commissions" data-module="commissions">
+<div class="eyebrow">MODULE 07 | 10% COMMISSION TRACKER &amp; DAILY OPERATING RHYTHM</div>
+<h2>Your 10% Pay Math &amp; 60-Minute Daily Routine</h2>
+<p class="lead">You earn 10% on every sale you close: $19.70 on every $197 Solo Closer Pass and $49.70 on every $497 Whole-Shop License. That 10% is the most paid out on any one sale. Slide the numbers below to map your monthly target.</p>
+<div class="finder">
+  <div class="eyebrow">INTERACTIVE MONTHLY COMMISSION CALCULATOR</div>
+  <div class="grid g250 calc-grid">
+    <div class="mini">
+      <div class="calc-row"><label for="soloRange">Solo Closer Passes ($197)</label><span class="calc-val" id="soloVal">10 / mo</span></div>
+      <div class="calc-ctl"><button type="button" class="stepbtn" id="soloMinus" aria-label="Fewer Solo passes">-</button><input type="range" id="soloRange" min="0" max="60" value="10"><button type="button" class="stepbtn" id="soloPlus" aria-label="More Solo passes">+</button></div>
+      <div class="calc-each">$19.70 each = <strong id="soloEach">$197.00</strong></div>
+    </div>
+    <div class="mini">
+      <div class="calc-row"><label for="shopRange">Whole-Shop Licenses ($497)</label><span class="calc-val" id="shopVal">8 / mo</span></div>
+      <div class="calc-ctl"><button type="button" class="stepbtn" id="shopMinus" aria-label="Fewer Whole-Shop licenses">-</button><input type="range" id="shopRange" min="0" max="60" value="8"><button type="button" class="stepbtn" id="shopPlus" aria-label="More Whole-Shop licenses">+</button></div>
+      <div class="calc-each">$49.70 each = <strong id="shopEach">$397.60</strong></div>
+    </div>
+  </div>
+  <div class="mini split">
+    <div class="split-title">Sales closed by a seller you onboarded (split 50/50)</div>
+    <div class="grid g250">
+      <div>
+        <div class="calc-row"><label for="splitSoloRange">Their Solo Closer Passes ($197)</label><span class="calc-val" id="splitSoloVal">0</span></div>
+        <input type="range" id="splitSoloRange" min="0" max="10" value="0">
+        <div class="calc-each">You keep $9.85 each (half of $19.70)</div>
+      </div>
+      <div>
+        <div class="calc-row"><label for="splitShopRange">Their Whole-Shop Licenses ($497)</label><span class="calc-val" id="splitShopVal">0</span></div>
+        <input type="range" id="splitShopRange" min="0" max="8" value="0">
+        <div class="calc-each">You keep $24.85 each (half of $49.70)</div>
+      </div>
+    </div>
+    <div class="calc-each">These sales are part of the totals above. Leave both at 0 if every sale is your own.</div>
+  </div>
+  <div class="grid g200 results">
+    <div class="res main"><div class="mini-l">YOUR MONTHLY COMMISSION</div><div class="res-v" id="monthOut">$594.60</div><div class="mini-p" id="monthNote">10% on all 18 sales</div></div>
+    <div class="res"><div class="mini-l">ANNUALIZED RUN-RATE</div><div class="res-v red" id="yearOut">$7,135.20</div></div>
+    <div class="res"><div class="mini-l">FULL 10% BEFORE ANY SPLIT</div><div class="res-v" id="grossOut">$594.60</div><div class="mini-p" id="splitNote">No split applied</div></div>
+  </div>
+  <div class="splitrule"><strong>How the split works:</strong> A sale pays 10% total, never more. On a sale you close yourself, you keep the full 10% ($19.70 Solo, $49.70 Whole-Shop). On a sale closed by a seller you onboarded, that 10% is split 50/50, so you receive 5% ($9.85 Solo, $24.85 Whole-Shop) and your seller receives 5%.</div>
+</div>
+<div class="card">
+  <div class="eyebrow">60-MINUTE DAILY EXECUTION CHECKLIST</div>
+  <div class="routine">
+<div class="rblock"><div class="rtime">00 to 15 Min</div><div><div class="mini-h">Zero-Call Prospecting &amp; Fresh Emails</div><div class="mini-p">Find 20 independent collision shops via Google Maps + shop websites/FB About tabs. Send 20 personalized openers (Owner Direct, Writer Direct, or Gatekeeper Forwarder).</div></div></div>
+<div class="rblock"><div class="rtime">15 to 30 Min</div><div><div class="mini-h">Time-Sensitive Follow-Ups</div><div class="mini-p">Send Day 3, Day 6, Day 10, and Day 14 replies in existing threads. Most sales happen between Touch 2 and Touch 5, not Touch 1.</div></div></div>
+<div class="rblock"><div class="rtime">30 to 50 Min</div><div><div class="mini-h">Facebook Group Authority (Zero Links)</div><div class="mini-p">Leave 5 to 8 sharp, helpful comments on shop owner and estimator threads. Post 1 Thought-Leader Question across 1 to 2 warmed-up groups.</div></div></div>
+<div class="rblock"><div class="rtime">50 to 60 Min</div><div><div class="mini-h">Warm DMs, Page Inbox &amp; Pipeline Check</div><div class="mini-p">Reply to every comment on your posts, send warm DMs to engaged owners/writers, answer The Collision Closer Page inbox, and log new leads.</div></div></div>
+</div></div>
+</section>
+
+  <footer class="foot">
+    <span>THE COLLISION CLOSER 2027 | PERRONE STRATEGIC SYSTEMS</span>
+    <span>LIVE SITE: <a href="https://collisioncloser.com">HTTPS://COLLISIONCLOSER.COM</a> | FREE SCRIPTS: <a href="https://collisioncloser.com/free-scripts.html">HTTPS://COLLISIONCLOSER.COM/FREE-SCRIPTS.HTML</a> | SHARED SALES INBOX: SALES@COLLISIONCLOSER.COM</span>
+  </footer>
+</main>
+<script>
+(function(){
+  var modules = Array.prototype.slice.call(document.querySelectorAll('.module'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.modbtn'));
+  var allBtn = document.getElementById('showAll');
+  var viewAll = false, active = 'insider';
+  function render(){
+    modules.forEach(function(m){ m.hidden = !(viewAll || m.getAttribute('data-module') === active); });
+    btns.forEach(function(b){ b.classList.toggle('active', !viewAll && b.getAttribute('data-target') === active); });
+    allBtn.classList.toggle('on', viewAll);
+    allBtn.setAttribute('aria-pressed', viewAll ? 'true' : 'false');
+    allBtn.textContent = viewAll ? 'Showing All 7 Modules' : 'Show All Modules';
+  }
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    if (h === 'all') { viewAll = true; }
+    else if (modules.some(function(m){ return m.getAttribute('data-module') === h; })) { viewAll = false; active = h; }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){
+    viewAll = false; active = b.getAttribute('data-target'); render();
+    try { history.replaceState(null, '', '#' + active); } catch(e){}
+    var nav = document.querySelector('.modnav'); if (nav && nav.scrollIntoView) nav.scrollIntoView({block:'start'});
+  }); });
+  allBtn.addEventListener('click', function(){ viewAll = !viewAll; render(); });
+  window.addEventListener('hashchange', function(){ fromHash(); render(); });
+  fromHash(); render();
+
+  // Copy buttons
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.copy') : null; if (!b) return;
+    var text = b.getAttribute('data-copy') || '';
+    var label = b.getAttribute('data-label') || b.textContent;
+    b.setAttribute('data-label', label);
+    var done = function(){ b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function(){ b.textContent = label; b.classList.remove('done'); }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function(){ if (fallbackCopy(text)) done(); });
+    } else { if (fallbackCopy(text)) done(); }
+  });
+
+  // Objection finder
+  var objBtns = Array.prototype.slice.call(document.querySelectorAll('.objbtn'));
+  objBtns.forEach(function(b){ b.addEventListener('click', function(){
+    var id = b.getAttribute('data-obj');
+    objBtns.forEach(function(x){ var s = x === b; x.classList.toggle('sel', s); x.setAttribute('aria-pressed', s ? 'true' : 'false'); });
+    Array.prototype.slice.call(document.querySelectorAll('.objpanel')).forEach(function(p){ p.hidden = p.getAttribute('data-objpanel') !== id; });
+  }); });
+
+  // Commission calculator: 10% max per sale; sales from a seller Dee onboarded split 50/50.
+  var solo = document.getElementById('soloRange'), shop = document.getElementById('shopRange');
+  var spS = document.getElementById('splitSoloRange'), spW = document.getElementById('splitShopRange');
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function calc(){
+    var s = Number(solo.value), w = Number(shop.value);
+    spS.max = String(s); spW.max = String(w);
+    var ss = Math.min(Number(spS.value), s), sw = Math.min(Number(spW.value), w);
+    spS.value = String(ss); spW.value = String(sw);
+    var gross = s * 19.70 + w * 49.70;
+    var splitTotal = ss * 19.70 + sw * 49.70;
+    var mine = gross - splitTotal / 2;
+    var own = (s - ss) + (w - sw), sp = ss + sw;
+    document.getElementById('soloVal').textContent = s + ' / mo';
+    document.getElementById('shopVal').textContent = w + ' / mo';
+    document.getElementById('splitSoloVal').textContent = String(ss);
+    document.getElementById('splitShopVal').textContent = String(sw);
+    document.getElementById('soloEach').textContent = money(s * 19.70);
+    document.getElementById('shopEach').textContent = money(w * 49.70);
+    document.getElementById('monthOut').textContent = money(mine);
+    document.getElementById('yearOut').textContent = money(mine * 12);
+    document.getElementById('grossOut').textContent = money(gross);
+    document.getElementById('monthNote').textContent = sp ? ('Full 10% on ' + own + ' of your own ' + (own === 1 ? 'sale' : 'sales') + ', plus half of the 10% on ' + sp + ' onboarded-seller ' + (sp === 1 ? 'sale' : 'sales')) : ('10% on all ' + (s + w) + ' sales');
+    document.getElementById('splitNote').textContent = sp ? ('Half kept by your onboarded seller: ' + money(splitTotal / 2)) : 'No split applied';
+  }
+  function bump(el, d){ el.value = String(Math.max(Number(el.min), Math.min(Number(el.max), Number(el.value) + d))); calc(); }
+  document.getElementById('soloMinus').addEventListener('click', function(){ bump(solo, -1); });
+  document.getElementById('soloPlus').addEventListener('click', function(){ bump(solo, 1); });
+  document.getElementById('shopMinus').addEventListener('click', function(){ bump(shop, -1); });
+  document.getElementById('shopPlus').addEventListener('click', function(){ bump(shop, 1); });
+  [solo, shop, spS, spW].forEach(function(el){ el.addEventListener('input', calc); });
+  calc();
+})();
+
+</script>
+</body>
+</html>
