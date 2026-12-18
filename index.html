@@ -251,6 +251,62 @@ h3{letter-spacing:-.015em}
 .spaced .eyebrow{margin-bottom:8px}
 .spaced p{margin:0;font-size:16.5px;color:var(--body2)}
 .spaced strong{color:var(--bone)}
+
+/* Free scripts lead capture */
+.free-link-row{margin-top:14px}
+.free-link{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--body2);text-decoration:underline;text-decoration-color:rgba(255,74,61,.55);text-underline-offset:4px}
+.free-link:hover{color:var(--laser)}
+#free-scripts{background:radial-gradient(ellipse at top,rgba(201,42,42,.10),transparent 65%)}
+.fs-card{margin-top:26px;background:var(--c1);border:1px solid var(--hair2);border-radius:18px;padding:28px;box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fs-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fs-field.full{grid-column:1 / -1}
+.fs-field label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fs-field label span{text-transform:none;letter-spacing:0}
+.fs-field input{width:100%;background:var(--ob);border:1px solid var(--hair2);border-radius:10px;padding:14px 14px;color:var(--bone);font:inherit;font-size:16px}
+.fs-field input:focus{outline:none;border-color:var(--laser);box-shadow:0 0 0 3px rgba(255,74,61,.18)}
+.fs-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fs-actions .btn{border:0}
+.fs-actions .btn[disabled]{opacity:.7;cursor:progress}
+.fs-note{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.fs-err{display:none;margin:12px 0 0;font-size:14.5px;color:#FF8A80}
+.fs-err.show{display:block}
+.fs-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qs-unlocked{display:none;margin-top:26px}
+.qs-unlocked.show{display:block}
+.qs-thanks{margin:0 0 14px;padding:14px 16px;border-left:4px solid var(--green);background:var(--surface2);border-radius:0 12px 12px 0;font-size:16px;color:var(--bone)}
+.qs-sheet{background:var(--c1);border:1px solid rgba(184,41,41,.45);border-radius:18px;padding:26px}
+.qs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.qs-title{font-size:clamp(22px,3vw,30px);font-weight:900}
+.qs-sub{margin:8px 0 0;color:var(--muted);font-size:15.5px;max-width:640px}
+.qs-print{padding:12px 18px;font-size:14.5px;white-space:nowrap}
+.qs-play{padding:22px 0;border-bottom:1px solid var(--hair)}
+.qs-play:last-child{border-bottom:0;padding-bottom:4px}
+.qs-play-top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.qs-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(180deg,var(--cr3),var(--cr));color:#fff}
+.qs-lesson{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--laser)}
+.qs-play h4{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.2}
+.qs-scene{margin:0 0 14px;color:var(--body2);font-size:15.5px}
+.qs-scene b{color:var(--bone)}
+.qs-cols{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}
+.qs-block{border-radius:14px;padding:16px 18px;border:1px solid var(--hair2);background:var(--c2);min-width:0}
+.qs-old{border-left:3px solid #6B7280}
+.qs-new{border-left:3px solid var(--laser);background:linear-gradient(180deg,rgba(184,41,41,.10),rgba(184,41,41,.02)),var(--c2)}
+.qs-lbl{display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.qs-old .qs-lbl{color:var(--muted)}
+.qs-new .qs-lbl{color:var(--laser)}
+.qs-say{margin:0 0 10px;font-family:var(--quote);font-size:21px;line-height:1.3;color:var(--body2);text-decoration:line-through;text-decoration-color:rgba(255,74,61,.6)}
+.qs-lines{margin:0 0 12px;padding-left:22px;display:grid;gap:7px}
+.qs-lines li{font-size:16.5px;color:var(--bone)}
+.qs-lines li::marker{color:var(--laser);font-weight:800}
+.qs-why{margin:0;font-size:14.5px;color:var(--muted)}
+.qs-why b{color:var(--body2)}
+.qs-upgrade{margin-top:22px;padding:24px;border-radius:16px;background:var(--surface2);border:1px solid rgba(184,41,41,.5);text-align:center}
+.qs-upgrade h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:8px}
+.qs-upgrade p{margin:0 auto;max-width:680px;color:var(--body2);font-size:16px}
+.qs-upgrade .cta-row{justify-content:center}
+@media(max-width:760px){.fs-grid,.qs-cols{grid-template-columns:1fr}.fs-card,.qs-sheet{padding:20px 16px}.qs-print{width:100%}.fs-actions .btn{width:100%}.qs-upgrade{padding:20px 16px}.qs-upgrade .btn{width:100%}}
+#free-scripts,.qs-unlocked{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -290,6 +346,7 @@ h3{letter-spacing:-.015em}
           <a class="btn btn-primary" href="#offer">Choose Your 2027 License</a>
           <a class="btn btn-secondary" href="#calculator">Calculate Your Lost Revenue</a>
         </div>
+        <p class="free-link-row"><a class="free-link" href="#free-scripts">Not ready to buy yet? Grab 3 Free Counter Scripts first -&gt;</a></p>
 
         <div class="trust-pills">
           <span class="pill"><b>71</b> Money-Ladder Plays</span>
@@ -470,7 +527,7 @@ h3{letter-spacing:-.015em}
           <p>Every one of the 71 plays is narrated by Eric. Listen to the 5 to 7 minute Full Lesson on your drive in, or play the 60-Second Briefing at the counter before the doors open. Includes Back 30s, speed control, and call-safe auto-resume so incoming shop calls never lose your place.</p>
         </div>
         <div class="feat">
-          <h3>2. Average-Writer vs. Master-Closer Talk Tracks</h3>
+          <h3>2. How You Used to Talk to a Customer vs. How a Trained Collision Closer Does It</h3>
           <p>See the exact line that loses the job right next to the exact words that name the customer's worry, establish your authority, and end on two real drop-off times.</p>
         </div>
         <div class="feat">
@@ -600,7 +657,7 @@ h3{letter-spacing:-.015em}
         <div class="stack-left">
           <div class="stack-tag">Core System · Mobile Audio &amp; Counter App</div>
           <h3>The Collision Closer 2027 App (71 Plays · Full Audio + 60s Briefings)</h3>
-          <p>All 6 Money Ladder tiers, Eric-narrated full lessons, 60-second morning briefings, Back 30s and call-safe auto-resume, Average vs. Master scripts, Go One Better moves, searchable counter scripts, and Sell With a Story prompts.</p>
+          <p>All 6 Money Ladder tiers, Eric-narrated full lessons, 60-second morning briefings, Back 30s and call-safe auto-resume, scripts showing how you used to talk to a customer vs. how a trained Collision Closer does it, Go One Better moves, searchable counter scripts, and Sell With a Story prompts.</p>
         </div>
         <span class="pill"><b>Included</b></span>
       </div>
@@ -699,6 +756,79 @@ h3{letter-spacing:-.015em}
       <div>
         <h3>The 30-Day Shop-Floor Test Drive</h3>
         <p>Put The Collision Closer 2027 to work at your counter for 30 full days. Listen on your drive in, run the 10-minute morning huddle, and use the 24-hour follow-up plays on your real open estimates. If you do not love how it changes your conversations with customers and adjusters, email us within 30 days for a full refund. No hoops, no hard feelings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="free-scripts">
+  <div class="wrap">
+    <span class="eyebrow">Free Counter Scripts &middot; Lesson T1-04 in Action</span>
+    <h2>Still Thinking? Don&rsquo;t Walk Out Empty-Handed.</h2>
+    <p class="sublead">Lesson T1-04 teaches your writers that nobody leaves the counter without a clear next step. Same rule here. If you are still thinking about The Collision Closer 2027, take 3 real word-for-word counter scripts with you today and try them on your next customer.</p>
+
+    <div class="fs-card" id="fsCard">
+      <form id="freeScriptsForm" action="https://formsubmit.co/joeperronebiz@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New lead: 3 Free Counter Scripts (collisioncloser.com)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="source" value="collisioncloser.com #free-scripts">
+        <input type="text" name="_honey" class="fs-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fs-grid">
+          <div class="fs-field full">
+            <label for="fsEmail">Email <span>(required)</span></label>
+            <input type="email" id="fsEmail" name="email" required autocomplete="email" inputmode="email" placeholder="you@yourshop.com">
+          </div>
+          <div class="fs-field">
+            <label for="fsFirst">First Name <span>(optional)</span></label>
+            <input type="text" id="fsFirst" name="first_name" autocomplete="given-name" placeholder="First name">
+          </div>
+          <div class="fs-field">
+            <label for="fsShop">Shop Name <span>(optional)</span></label>
+            <input type="text" id="fsShop" name="shop_name" autocomplete="organization" placeholder="Your shop">
+          </div>
+        </div>
+        <div class="fs-actions">
+          <button type="submit" class="btn btn-primary" id="fsBtn">Send Me the 3 Free Scripts</button>
+        </div>
+        <p class="fs-err" id="fsErr" role="alert">Please enter a valid email so we know where to send your scripts.</p>
+        <p class="fs-note">Your 3 scripts unlock right here on this page the moment you click. We only use your email to send Collision Closer training. No spam.</p>
+      </form>
+    </div>
+
+    <div class="qs-unlocked" id="qsUnlocked" tabindex="-1">
+      <p class="qs-thanks" id="qsThanks">You&rsquo;re in. Here are your 3 free counter scripts. Open the printable sheet to print it or save it for the counter.</p>
+      <div class="qs-sheet" id="qsSheet">
+<div class="qs-head"><div><span class="eyebrow">The Collision Closer 2027</span><h3 class="qs-title">3-Script Counter Quick-Start Sheet</h3><p class="qs-sub">Three real word-for-word plays from the 71-play training Joe Perrone uses in his own shop for his own team. Print it and tape it where your writers can see it.</p></div><a class="btn btn-secondary qs-print" href="/free-scripts.html" target="_blank" rel="noopener">Open the Printable Sheet</a></div>
+<article class="qs-play">
+<div class="qs-play-top"><span class="qs-num">1</span><div><span class="qs-lesson">Lesson T4-01</span><h4>"I need to get 3 estimates."</h4></div></div>
+<p class="qs-scene"><b>At the counter:</b> Victor Alves says he needs 3 estimates on his 2019 Altima rear bumper, $2,300.</p>
+<div class="qs-cols">
+<div class="qs-block qs-old"><span class="qs-lbl">How you used to talk to a customer</span><p class="qs-say">&ldquo;OK, go get your quotes and come back.&rdquo;</p><p class="qs-why"><b>Why it loses the sale:</b> They go, get a lower number from a look, and pick it.</p></div>
+<div class="qs-block qs-new"><span class="qs-lbl">How a trained Collision Closer does it</span><ol class="qs-lines"><li>That&#x27;s fair. You don&#x27;t need five quotes.</li><li>Ask each shop one thing: is your number from a teardown or a look?</li><li>If you were my family, I&#x27;d tell you to get the teardown first so nothing&#x27;s hidden.</li><li>I&#x27;ll hold Thursday for you. Can I call you Wednesday at 4?</li></ol><p class="qs-why"><b>Why it wins the job:</b> &#x27;Three estimates&#x27; usually means &#x27;I&#x27;m afraid of getting ripped off.&#x27; Cut the research down to one question they can ask any shop. Then hold a day for them.</p></div>
+</div></article>
+<article class="qs-play">
+<div class="qs-play-top"><span class="qs-num">2</span><div><span class="qs-lesson">Lesson T4-08</span><h4>"That's too much."</h4></div></div>
+<p class="qs-scene"><b>At the counter:</b> Ken Matsuda says $2,600 is too much for his 2018 Prius bumper and fender.</p>
+<div class="qs-cols">
+<div class="qs-block qs-old"><span class="qs-lbl">How you used to talk to a customer</span><p class="qs-say">&ldquo;I can knock off a couple hundred.&rdquo;</p><p class="qs-why"><b>Why it loses the sale:</b> You just told them the first number was padded. Trust is gone.</p></div>
+<div class="qs-block qs-new"><span class="qs-lbl">How a trained Collision Closer does it</span><ol class="qs-lines"><li>I hear you. Too much compared to what?</li><li>Let me walk you through what each line does for your car.</li><li>Here&#x27;s an option that does the safe repair with fewer extras.</li><li>Which feels right?</li></ol><p class="qs-why"><b>Why it wins the job:</b> &#x27;That&#x27;s too much&#x27; is a feeling, not a fact. Find out compared to what. Then walk them through what each line does, and offer honest options. Never drop the price just to close.</p></div>
+</div></article>
+<article class="qs-play">
+<div class="qs-play-top"><span class="qs-num">3</span><div><span class="qs-lesson">Lesson T1-04</span><h4>Turning "I'm still thinking" into a booked drop-off</h4></div></div>
+<p class="qs-scene"><b>At the counter:</b> At the counter, Anthony Russo looks at the $8,700 estimate for his 2020 Acura MDX and says &#x27;I&#x27;m still thinking.&#x27; His hand is on the door.</p>
+<div class="qs-cols">
+<div class="qs-block qs-old"><span class="qs-lbl">How you used to talk to a customer</span><p class="qs-say">&ldquo;OK, take your time and call me when you&#x27;re ready.&rdquo;</p><p class="qs-why"><b>Why it loses the sale:</b> The customer leaves with no date. You never hear from them again, and you don&#x27;t know why.</p></div>
+<div class="qs-block qs-new"><span class="qs-lbl">How a trained Collision Closer does it</span><ol class="qs-lines"><li>Sure. What&#x27;s the one part you&#x27;re not sure about? I&#x27;ll answer it straight. Then, before you go, can we agree on what happens next?</li><li>Most people leave here saying &#x27;I&#x27;ll call you,&#x27; then life gets busy. I don&#x27;t want that for you.</li><li>Let&#x27;s lock your drop-off for Tuesday at 8, or if you need to think, lock a 5-minute decision call Tuesday at 10:15 on both our calendars.</li><li>If you decide to go another way, just tell me straight. Fair?</li></ol><p class="qs-why"><b>Why it wins the job:</b> &#x27;I&#x27;ll call you&#x27; is the biggest leak at any counter. It feels polite to let them go, but it hands the next step to the busiest person in the conversation. BAMFAM means every talk ends with the next talk booked. The permission to say no is what makes them agree.</p></div>
+</div></article>
+</div>
+      <div class="qs-upgrade">
+        <h3>That Is 3 of the 71 Plays. Want the Other 68?</h3>
+        <p>The full training has all 71 plays, each with the Full Narrated Lesson, the 60-Second Briefing, and the Go One Better move, built for your phone and your counter.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold buy-btn" href="https://buy.stripe.com/8x2aEPfCr4W5dLV65V2Fa00" data-plan="Solo Closer Pass ($197 one-time)">Get the Solo Closer Pass ($197)</a>
+          <a class="btn btn-secondary buy-btn" href="https://buy.stripe.com/cNi28j89Z0FP9vFbqf2Fa01" data-plan="Whole-Shop License ($497 one-time)">Get the Whole-Shop License ($497)</a>
+        </div>
       </div>
     </div>
   </div>
@@ -803,6 +933,41 @@ h3{letter-spacing:-.015em}
   jobsRange.addEventListener("input", updateCalc);
   updateCalc();
 
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById('freeScriptsForm'); if (!f) return;
+  var card = document.getElementById('fsCard');
+  var unlocked = document.getElementById('qsUnlocked');
+  var btn = document.getElementById('fsBtn');
+  var err = document.getElementById('fsErr');
+  var KEY = 'cc_free_scripts_unlocked';
+  function unlock(scroll){
+    card.style.display = 'none';
+    unlocked.className = 'qs-unlocked show';
+    if (scroll) { try { unlocked.focus({preventScroll:true}); } catch(e){} unlocked.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  try { if (localStorage.getItem(KEY) === '1') unlock(false); } catch(e){}
+  if (/[?&]unlocked=1/.test(location.search)) unlock(false);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = (f.elements.email.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.className = 'fs-err show'; f.elements.email.focus(); return; }
+    err.className = 'fs-err';
+    if (f.elements._honey && f.elements._honey.value) { unlock(true); return; }
+    var data = {}; new FormData(f).forEach(function(v,k){ if (k !== '_honey') data[k] = v; });
+    // Unlock the scripts right away, and send the lead in the background (FormSubmit can be slow to answer).
+    try { localStorage.setItem(KEY, '1'); } catch(e){}
+    unlock(true);
+    if (window.fetch) {
+      try {
+        fetch('https://formsubmit.co/ajax/joeperronebiz@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function(){});
+      } catch(e){}
+    } else {
+      try { navigator.sendBeacon && navigator.sendBeacon('https://formsubmit.co/ajax/joeperronebiz@gmail.com', new Blob([JSON.stringify(data)], {type:'application/json'})); } catch(e){}
+    }
+  });
 })();
 </script>
 </body>
