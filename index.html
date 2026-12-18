@@ -2,77 +2,808 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Collision Closer 2027</title>
-<meta name="theme-color" content="#090A0D">
-<meta name="description" content="The 2027 auto body sales master class. One scenario a day, 5 minutes, ranked from most money to least.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Closer 2027">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="preload" href="fonts/closer-fonts.css" as="style">
-<style>@import url("styles.css");</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090A0D">
+<link rel="stylesheet" href="fonts/closer-fonts.css">
+<title>The Collision Closer 2027 | Built by Joe Perrone ($35M Sold in Auto Body)</title>
+<meta name="description" content="The exact 71-play mobile audio and counter-practice collision sales training Joe Perrone uses in his own shop for his own team.">
+<style>
+:root{
+  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;
+  --hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
+  --bg:var(--ob);
+  --surface:var(--c1);
+  --surface2:var(--c2);
+  --border:var(--hair2);
+  --bone:#F7F1EA;
+  --muted:#A6AAB4;
+  --body2:#D9D5CF;
+  --cr:#9E2222;--cr2:#B82929;--cr3:#C23131;--glow:rgba(184,41,41,.38);--laser:#FF4A3D;
+  --gold:var(--laser);
+  --gold-soft:rgba(184,41,41,.14);
+  --red:var(--cr2);
+  --red-bright:var(--laser);
+  --green:#22c55e;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --quote:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* Top Announcement & Nav */
+.announce{background:linear-gradient(90deg,#1A0B0B,#2A0F0F,#1A0B0B);border-bottom:1px solid rgba(184,41,41,.45);text-align:center;padding:9px 16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(9,10,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase}.logo img{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid rgba(184,41,41,.45)}.footer-logo{width:118px;height:118px;border-radius:16px;margin:0 auto 14px;border:1px solid rgba(184,41,41,.35)}
+.logo span{color:var(--red-bright)}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--bone)}
+.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.nav-cta:hover{background:var(--red-bright)}
+@media(max-width:1360px){.nav-links{display:none}}
+
+/* Layout */
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+section{padding:58px 0;border-bottom:1px solid rgba(39,45,56,.65)}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(30px,5.5vw,54px);font-weight:900}
+h2{font-size:clamp(26px,4.2vw,40px);font-weight:900;margin-bottom:14px}
+h3{font-size:20px;font-weight:800}
+.sublead{font-size:clamp(16.5px,2.2vw,19.5px);color:var(--muted);max-width:740px;margin:16px 0 0}
+
+/* Hero */
+.hero{padding:44px 0 56px;background:radial-gradient(ellipse at top,rgba(201,42,42,.14),transparent 62%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+.hero-accent{color:var(--gold)}
+.audit-box{margin:20px 0 24px;padding:16px 18px;border-left:4px solid var(--gold);background:var(--surface);border-radius:0 12px 12px 0;font-size:16px;color:var(--bone)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 26px;border-radius:10px;font-size:16.5px;font-weight:800;cursor:pointer;border:0;transition:transform .12s ease,background .15s ease}
+.btn:active{transform:scale(.99)}
+.btn-primary{background:linear-gradient(180deg,var(--red-bright),var(--red));color:#fff;box-shadow:0 10px 28px rgba(201,42,42,.35)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{background:var(--surface2);color:var(--bone);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:linear-gradient(180deg,var(--cr3) 0%,var(--cr) 100%);color:#111;box-shadow:0 10px 28px rgba(184,41,41,.38)}
+.btn-gold:hover{filter:brightness(1.06)}
+.trust-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 11px;border-radius:999px}
+.pill b{color:var(--bone)}
+
+/* VSL Frame */
+.vsl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px;box-shadow:0 22px 60px rgba(0,0,0,.55);max-width:360px;margin:0 auto;width:100%}
+.vsl-label{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;padding:2px 4px 10px}
+.vsl-video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;object-fit:cover;display:block}
+.vsl-cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* Proof Stat Strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media(max-width:740px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.stat .num{font-size:clamp(24px,3.5vw,34px);font-weight:900;color:var(--gold);line-height:1.05}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Calculator */
+.calc-card{background:linear-gradient(180deg,var(--surface),#101319);border:1px solid rgba(184,41,41,.5);border-radius:18px;padding:28px;margin-top:24px}
+.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+@media(max-width:800px){.calc-grid{grid-template-columns:1fr}}
+.ctrl{margin-bottom:22px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:10px}
+.ctrl-head label{font-weight:700;font-size:15.5px}
+.ctrl-val{font-family:var(--mono);font-size:20px;font-weight:800;color:var(--gold)}
+.range-row{display:flex;align-items:center;gap:10px}
+.step-btn{width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--bone);font-size:20px;font-weight:800;cursor:pointer;flex-shrink:0}
+.step-btn:hover{border-color:var(--gold);color:var(--gold)}
+input[type=range]{flex:1;accent-color:var(--gold);height:8px;cursor:pointer}
+.calc-out{background:#0B0D11;border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center}
+.calc-out .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.calc-out .big-num{font-size:clamp(34px,5vw,48px);font-weight:900;color:var(--gold);line-height:1.05;margin:6px 0}
+.calc-out .sub-num{font-size:18px;font-weight:700;color:#7ef0aa;margin-bottom:14px}
+.calc-out .payback{font-size:14px;color:var(--bone);padding:12px;border-radius:10px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.35)}
+.calc-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* Epiphany Bridge */
+.bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+@media(max-width:780px){.bridge-grid{grid-template-columns:1fr}}
+.story-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.story-card p{margin:0 0 14px;color:var(--bone);font-size:16px}
+.story-card p:last-child{margin:0}
+.quote-pull{border-left:4px solid var(--red-bright);padding:14px 18px;background:var(--surface2);border-radius:0 12px 12px 0;font-size:17.5px;font-weight:700;margin:16px 0}
+
+/* Inside App & Tiers */
+.app-grid{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:start;margin-top:26px}
+@media(max-width:860px){.app-grid{grid-template-columns:1fr}}
+.phone-frame{background:#050608;border:2px solid #2C3340;border-radius:26px;padding:10px;max-width:300px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.phone-frame img{border-radius:18px;width:100%}
+.feat-list{display:grid;gap:14px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.feat h3{font-size:18px;color:var(--gold);margin-bottom:6px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.tier .tnum{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-bright);font-weight:800}
+.tier .tband{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:700;margin:6px 0 8px}
+.tier h3{font-size:17px;margin-bottom:6px}
+.tier p{margin:0;font-size:14px;color:var(--muted)}
+
+/* Value Stack */
+.stack{display:grid;gap:14px;margin-top:24px}
+.stack-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.stack-item.core{border-color:var(--gold);background:linear-gradient(90deg,rgba(184,41,41,.10),var(--surface))}
+.stack-tag{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.stack-left{flex:1;min-width:240px}
+.stack-left p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.stack-link{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}
+.stack-link:hover{background:var(--gold);color:#111}
+
+/* Offer Tiers */
+.pricing-banner{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(184,41,41,.45);border-radius:10px;padding:10px 14px;margin:18px 0 26px}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:780px){.offer-grid{grid-template-columns:1fr}}
+.tier-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column;position:relative}
+.tier-card.featured{border:2px solid var(--gold);background:linear-gradient(180deg,#1E1113,var(--surface));box-shadow:0 20px 55px rgba(184,41,41,.16)}
+.pop-badge{position:absolute;top:-13px;left:24px;background:var(--gold);color:#111;font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:14px 0 8px}
+.price{font-size:46px;font-weight:900;line-height:1;color:var(--bone)}
+.price-term{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-transform:uppercase}
+.tier-for{font-size:15px;color:var(--muted);margin:0 0 18px}
+.check-list{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.check-list li{padding:8px 0;border-bottom:1px solid rgba(39,45,56,.6);font-size:15px;display:flex;gap:10px}
+.check-list li:before{content:"+";color:var(--gold);font-weight:900}
+.tier-card .btn{width:100%}
+
+/* Risk Reversal */
+.guarantee{margin-top:26px;background:var(--surface2);border:1px solid rgba(184,41,41,.5);border-radius:16px;padding:24px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.g-seal{min-width:64px;height:64px;border-radius:14px;background:var(--gold);color:#111;font-family:var(--mono);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.guarantee h3{margin-bottom:6px;color:var(--gold)}
+.guarantee p{margin:0;color:var(--bone);font-size:15.5px}
+
+/* FAQ */
+.faq{display:grid;gap:12px;margin-top:22px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary:after{content:"-"}
+details p{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+
+/* Final Close & Footer */
+.final-close{text-align:center;background:radial-gradient(ellipse at bottom,rgba(184,41,41,.16),transparent 65%)}
+.final-close p{max-width:680px;margin:14px auto 26px;color:var(--muted);font-size:17px}
+footer{padding:28px 18px 44px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* Modal */
+dialog.modal{background:var(--surface);color:var(--bone);border:1px solid var(--gold);border-radius:16px;max-width:480px;width:calc(100% - 36px);padding:26px}
+dialog.modal::backdrop{background:rgba(0,0,0,.78)}
+dialog.modal h3{color:var(--gold);margin-bottom:10px}
+dialog.modal p{color:var(--bone);font-size:15px;margin:0 0 14px}
+dialog.modal .btn{width:100%}
+
+/* Book Lineage Spotlight */
+.books-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+@media(max-width:900px){.books-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.books-grid{grid-template-columns:1fr}}
+.book-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.book-card .author{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
+.book-card h3{font-size:16.5px;margin-bottom:8px;color:var(--bone)}
+.book-card p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.lineage-note{margin-top:18px;padding:14px 18px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:13.5px;color:var(--muted)}
+.disclaimer{max-width:860px;margin:16px auto 0;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:#87909E;line-height:1.55}
+
+/* Match the training app: Inter Tight UI, DM Mono labels, Instrument Serif quotes */
+h1,h2{font-weight:800;letter-spacing:-.035em}
+h3{letter-spacing:-.015em}
+.hero h1{font-size:clamp(38px,6.4vw,68px);line-height:.98;text-transform:none}
+.sublead{color:var(--body2)}
+.eyebrow{font-weight:500;color:var(--laser)}
+.announce{color:var(--bone);font-weight:500}
+.btn{border-radius:14px;font-weight:600;letter-spacing:.02em}
+.btn-primary,.btn-gold{background:linear-gradient(180deg,var(--cr3) 0%,var(--cr) 100%);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-gold:hover,.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{background:var(--c3);border:1px solid var(--hair2)}
+.nav-cta{background:linear-gradient(180deg,var(--cr3),var(--cr));border-radius:12px}
+.pill{font-family:var(--mono);background:rgba(255,255,255,.02);border:1px solid var(--hair2);color:var(--bone)}
+.pill b{color:var(--laser)}
+.card,.stat,.feat,.tier,.stack-item,.tier-card,.story-card,.book-card,details{border-color:var(--hair2)}
+.audit-box{border-left-color:var(--cr2)}
+.quote-pull{font-family:var(--quote);font-style:italic;font-weight:400;font-size:24px;line-height:1.25;border-left-color:var(--cr2)}
+.pop-badge{background:var(--cr2);color:#fff}
+.tier-card.featured{border-color:var(--cr2);box-shadow:0 20px 55px rgba(184,41,41,.18)}
+.g-seal{background:linear-gradient(180deg,var(--cr3),var(--cr));color:#fff}
+.stack-link:hover{background:var(--cr2);color:#fff}
+.logo{font-weight:800}
+.price{letter-spacing:-.03em}
+.calc-out .big-num,.stat .num{letter-spacing:-.03em}
+
+/* Pain, Gap, Cost of Inaction */
+.pain-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;counter-reset:pain}
+.pain-list li{counter-increment:pain;display:flex;gap:16px;align-items:flex-start;background:var(--c1);border:1px solid var(--hair2);border-left:3px solid var(--cr2);border-radius:14px;padding:18px 20px;font-size:17.5px;color:var(--bone)}
+.pain-list li:before{content:counter(pain,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--laser);padding-top:4px;flex-shrink:0}
+.pain-close{margin-top:22px;font-family:var(--quote);font-style:italic;font-size:clamp(22px,3vw,28px);line-height:1.3;color:var(--bone)}
+.gap-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:760px){.gap-grid{grid-template-columns:1fr}}
+.gap-col{background:var(--c1);border:1px solid var(--hair2);border-radius:18px;padding:22px}
+.gap-col.closer{background:var(--c2);border-color:var(--cr2);box-shadow:0 18px 50px rgba(184,41,41,.16)}
+.gap-col h3{font-size:22px;margin-bottom:14px}
+.gap-col.order h3{color:var(--muted)}
+.gap-col.closer h3{color:var(--laser)}
+.gap-row{padding:12px 0;border-top:1px solid var(--hair)}
+.gap-row .k{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.gap-row .v{font-size:16px;color:var(--bone)}
+.gap-arrow{margin-top:22px;text-align:center}
+.cost-card{margin-top:24px;background:var(--c1);border:1px solid var(--hair2);border-radius:18px;padding:26px}
+.cost-card ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.cost-card li{font-size:17px;color:var(--body2)}
+.cost-card .turn{margin:18px 0 0;font-family:var(--quote);font-style:italic;font-size:clamp(22px,3vw,28px);line-height:1.3;color:var(--bone)}
+.nav-links a{white-space:nowrap}
+.nav-links{gap:14px;font-size:13px}
+.per-day{margin:-2px 0 12px;font-family:var(--mono);font-size:13px;color:var(--laser);letter-spacing:.01em}
+.spaced{margin:22px 0 4px;padding:20px 22px;background:var(--c2);border:1px solid var(--hair2);border-left:3px solid var(--cr2);border-radius:14px}
+.spaced .eyebrow{margin-bottom:8px}
+.spaced p{margin:0;font-size:16.5px;color:var(--body2)}
+.spaced strong{color:var(--bone)}
+</style>
 </head>
 <body>
-<header class="top">
-  <button class="brand" id="brandBtn" type="button" aria-label="The Collision Closer 2027, go to title page"><img class="brandlogo" src="icons/icon-192.png" width="36" height="36" alt="" decoding="async"><div class="brandtext"><span>Your Shop</span><b>The Collision Closer <i>2027</i></b></div></button>
-  <div class="hacts">
-    <button id="voiceHdrBtn" class="chip vchip" type="button" aria-label="Voice Capture">&#127908; Voice</button>
-    <button id="installBtn" class="chip" type="button">Add</button>
+
+<div class="announce">BUILT INSIDE A REAL COLLISION SHOP · 30 YEARS AT THE COUNTER · $35 MILLION SOLD IN AUTO BODY</div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#"><img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 official coupe silhouette logo"><span>THE COLLISION <span style="color:var(--red-bright)">CLOSER 2027</span></span></a>
+    <div class="nav-links">
+      <a href="#pain">Questions</a>
+      <a href="#gap">The Gap</a>
+      <a href="#calculator">Profit Calculator</a>
+      <a href="#creator">Meet Joe Perrone</a>
+      <a href="#inside">Inside the App</a>
+      <a href="#lineage">Sales Lineage</a>
+      <a href="#bonuses">Bonus Stack</a>
+      <a href="#offer">Pricing</a>
+    </div>
+    <a class="nav-cta" href="#offer">Get Instant Access</a>
   </div>
-</header>
-<main id="app" aria-live="polite"><div class="loading">Loading your lesson...</div></main>
-<nav class="tabs tabs5" aria-label="Main">
-  <button data-view="today" class="tab on" type="button"><span class="ti">&#9733;</span>Today</button>
-  <button data-view="search" class="tab" type="button"><span class="ti">&#8981;</span>Search</button>
-  <button data-view="glossary" class="tab" type="button"><span class="ti">&#10077;</span>Glossary</button>
-  <button data-view="help" class="tab" type="button"><span class="ti">&#9889;</span>Help</button>
-  <button data-view="progress" class="tab" type="button"><span class="ti">&#9650;</span>Progress</button>
 </nav>
 
-<div id="modal" class="modal" hidden>
-  <div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <h2 id="mTitle">Put Closer 2027 on your home screen</h2>
-    <button id="oneTap" class="btn gold big" type="button" hidden>Install now (1 tap)</button>
-    <div class="howto">
-      <h3>iPhone (Safari)</h3>
-      <ol><li>Tap the <b>Share</b> button (square with an arrow) at the bottom.</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Closer 2027 icon appears on your home screen.</li></ol>
-      <h3>Android (Chrome)</h3>
-      <ol><li>Tap the <b>three dots menu</b> at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>
-      <p class="muted">After that, tap the icon every morning. It opens fast, even on weak shop Wi-Fi.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">For Estimators, Writers &amp; Technicians Investing in Themselves in 2027</span>
+        <h1>Want to Turn an Estimator <span class="hero-accent">Into a Closer?</span></h1>
+        <p class="sublead">Start with yourself. If you write estimates, work the counter, or turn wrenches and want to become a better salesperson in 2027, this is the exact 71-play training Joe Perrone uses in his own shop. And when a warm customer walks out saying "I'll call you," you will know exactly what to say next.</p>
+
+        <div class="audit-box">
+          <strong>Let us get the elephant out of the room first.</strong> You probably figured this is another slick sales course built by a guru who never wrote an estimate, never argued a P-page with an adjuster, and never stood in a cold shop bay. It is not. This is the exact 71-play training Joe Perrone uses in his own shop for his own team after selling $35 million in auto body repair.
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#offer">Choose Your 2027 License</a>
+          <a class="btn btn-secondary" href="#calculator">Calculate Your Lost Revenue</a>
+        </div>
+
+        <div class="trust-pills">
+          <span class="pill"><b>71</b> Money-Ladder Plays</span>
+          <span class="pill"><b>Hands-Free</b> Narrated Audio</span>
+          <span class="pill"><b>30-Day</b> Shop-Floor Test Drive</span>
+        </div>
+      </div>
+
+      <div class="vsl-wrap">
+        <div class="vsl-label">
+          <span>Watch: 90-Second Shop Brief</span>
+          <span>Narrated by Eric</span>
+        </div>
+        <video id="vslVideo" class="vsl-video" controls playsinline preload="metadata" poster="vsl-poster.png">
+          <source src="vsl-eric.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <div class="vsl-cap">Tap play for the question-based breakdown of The Collision Closer 2027.</div>
+      </div>
     </div>
-    <button id="mClose" class="btn ghost big" type="button">Close</button>
-  </div>
-</div>
 
-<div id="winModal" class="modal" hidden>
-  <div class="panelbox" role="dialog" aria-modal="true">
-    <div class="eyebrow">Real-World Floor Win &middot; Zero PII</div>
-    <h2 class="wtitle">I Used This Today</h2>
-    <h3>1. Outcome</h3>
-    <div id="wOut" class="wgrid"></div>
-    <h3>2. Dollar Bucket</h3>
-    <div id="wBuck" class="wgrid g2"></div>
-    <p class="muted">Strictly anonymous. No name, email, shop or customer info is ever sent.</p>
-    <div class="row" style="margin-top:12px">
-      <button id="wClose" class="btn ghost" type="button">Cancel</button>
-      <button id="wLog" class="btn green" type="button" disabled>Log Win</button>
+    <div class="stats">
+      <div class="stat"><div class="num">$35M</div><div class="lbl">Auto body repair sold by Joe Perrone over his career</div></div>
+      <div class="stat"><div class="num">30 Yrs</div><div class="lbl">Working in the collision industry at the real counter</div></div>
+      <div class="stat"><div class="num">71 Plays</div><div class="lbl">Ranked on the Money Ladder from fastest cash wins up</div></div>
+      <div class="stat"><div class="num">10 Min</div><div class="lbl">A day to sharpen your team before the phones ring</div></div>
     </div>
   </div>
-</div>
+</header>
 
-<div id="proofModal" class="modal" hidden>
-  <div class="panelbox" role="dialog" aria-modal="true">
-    <div class="pbody"></div>
-    <button id="pClose" class="btn gold big" type="button" style="margin-top:14px">Close</button>
+<section id="pain">
+  <div class="wrap">
+    <span class="eyebrow">Honest Questions From the Counter</span>
+    <h2>Before We Talk About Any Training, Answer These Honestly</h2>
+    <p class="sublead">No pitch yet. Just the questions a good coach would ask you at the counter, one at a time.</p>
+    <ol class="pain-list">
+      <li>When a customer says "let me think about it" or "my insurance told me to go to their shop," do you know the exact next question to ask, or do you hand over the estimate and hope they call back?</li>
+      <li>How many times this month did you spend half an hour writing an honest estimate, only to watch that $4,000 car go down the street to a cheaper shop on the insurer's list?</li>
+      <li>When an adjuster pushes back on OEM parts or calibration, do you feel in control of the conversation, or do you end up eating the pushback?</li>
+      <li>How does it feel to do the hard technical work every day while the closer across town earns more, simply because they know what to say at the counter?</li>
+      <li>If nothing changes in how you handle those moments, where will your career and your paycheck be at the end of 2027?</li>
+    </ol>
+    <p class="pain-close">If even one of those hit close to home, keep reading. The gap between writing an estimate and closing the job is a skill, and skills can be learned.</p>
   </div>
-</div>
+</section>
 
-<div id="toast" class="toast" hidden></div>
-<script src="config.js" defer></script>
-<script src="app.js" defer></script>
+<section id="gap">
+  <div class="wrap">
+    <span class="eyebrow">Exploring the Gap · The Estimator vs. The Closer</span>
+    <h2>Where You Are Today, and Where a Trained Collision Closer Stands</h2>
+    <p class="sublead">Same counter. Same customers. Same cars. The difference is what gets said, asked, and booked.</p>
+    <div class="gap-grid">
+      <div class="gap-col order">
+        <h3>The Order-Taking Estimator</h3>
+        <div class="gap-row"><span class="k">Control of the counter</span><span class="v">Hands over the printout and waits for the customer to decide.</span></div>
+        <div class="gap-row"><span class="k">Insurer steering</span><span class="v">Hears "my insurance told me to go to their shop" and lets the customer walk.</span></div>
+        <div class="gap-row"><span class="k">Follow-up</span><span class="v">Calls back with "just checking in" and ends on "let me know."</span></div>
+        <div class="gap-row"><span class="k">Closing the job</span><span class="v">Leaves with no date, no next step, and no idea why the car never came back.</span></div>
+        <div class="gap-row"><span class="k">Respect</span><span class="v">Seen as the person who writes the numbers.</span></div>
+        <div class="gap-row"><span class="k">Paycheck ceiling</span><span class="v">Paid for writing estimates, with little room to grow.</span></div>
+      </div>
+      <div class="gap-col closer">
+        <h3>The Trained Collision Closer</h3>
+        <div class="gap-row"><span class="k">Control of the counter</span><span class="v">Names the worry first, asks clear questions, and offers two real drop-off times.</span></div>
+        <div class="gap-row"><span class="k">Insurer steering</span><span class="v">Calmly reminds the driver the shop is their choice, and offers to call the insurer together right there.</span></div>
+        <div class="gap-row"><span class="k">Follow-up</span><span class="v">Calls within 24 hours with a real reason, like what may be hidden behind the bumper.</span></div>
+        <div class="gap-row"><span class="k">Closing the job</span><span class="v">Every conversation ends with a booked drop-off, a booked decision call, or a clean no.</span></div>
+        <div class="gap-row"><span class="k">Respect</span><span class="v">Seen by customers and owners as the person who protects the car and wins the job.</span></div>
+        <div class="gap-row"><span class="k">Paycheck ceiling</span><span class="v">Builds a selling skill that owners notice and reward, and that goes wherever your career goes.</span></div>
+      </div>
+    </div>
+    <div class="gap-arrow"><a class="btn btn-secondary" href="#cost">See What Doing Nothing Looks Like</a></div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <span class="eyebrow">The Cost of Doing Nothing</span>
+    <h2>What Do the Next 12 Months Look Like If Nothing Changes?</h2>
+    <div class="cost-card">
+      <ul>
+        <li>The same awkward silence when a customer says "I'll call you," and the same hope that they do.</li>
+        <li>The same warm estimates slipping away, month after month, to whoever calls with a real reason.</li>
+        <li>The same paycheck ceiling, because writing the estimate and closing the job are paid differently.</li>
+        <li>The same frustration of watching shops that do weaker work take customers you could have kept with the right words.</li>
+      </ul>
+      <p class="turn">Standing still has a price. Move the sliders below and see what it looks like in dollars for your own numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <span class="eyebrow">The Quiet Leak Sitting in Your Estimating System</span>
+    <h2>How Much Money Is Sitting Unbooked on Your Open-Estimate List Right Now?</h2>
+    <p class="sublead">Most independent shops do not have a lead problem. They have a counter-conversation and follow-up leak. Move the sliders below to see what happens when your team saves just one or two warm estimates a month.</p>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div>
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="aroRange">Your Average Repair Order (ARO)</label>
+              <span class="ctrl-val" id="aroVal">$4,000</span>
+            </div>
+            <div class="range-row">
+              <button type="button" class="step-btn" id="aroMinus" aria-label="Decrease ARO">-</button>
+              <input type="range" id="aroRange" min="2500" max="8000" step="250" value="4000">
+              <button type="button" class="step-btn" id="aroPlus" aria-label="Increase ARO">+</button>
+            </div>
+          </div>
+
+          <div class="ctrl" style="margin-bottom:0">
+            <div class="ctrl-head">
+              <label for="jobsRange">Open Estimates Saved Per Month</label>
+              <span class="ctrl-val" id="jobsVal">2 jobs / mo</span>
+            </div>
+            <div class="range-row">
+              <button type="button" class="step-btn" id="jobsMinus" aria-label="Decrease Saved Jobs">-</button>
+              <input type="range" id="jobsRange" min="1" max="6" step="1" value="2">
+              <button type="button" class="step-btn" id="jobsPlus" aria-label="Increase Saved Jobs">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-out">
+          <div class="kicker">Annual Revenue Recovered</div>
+          <div class="big-num" id="annualOut">$96,000 / yr</div>
+          <div class="sub-num" id="monthlyOut">$8,000 / month recovered</div>
+          <div class="payback" id="paybackNote">Saving even ONE $4,000 repair job pays for the $497 Whole-Shop License more than 8 times over.</div>
+          <div class="calc-note">Illustrative math based on the numbers you select above, not a promise of specific revenue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creator">
+  <div class="wrap">
+    <span class="eyebrow">Meet the Creator · Perrone Strategic Systems (Founded Aug 2020)</span>
+    <h2>Why Joe Perrone Built This Training Inside His Own Shop First</h2>
+    <div class="bridge-grid">
+      <div class="story-card">
+        <p><strong>Joe Perrone has spent 30 years in the collision industry and sold $35 million in auto body repair over his career.</strong></p>
+        <p>Like you, he has seen every kind of outside consultant walk through the door promising magic scripts. Most of those scripts sound fine in a hotel ballroom and fall flat the second a shaken driver stands at your counter after a crash.</p>
+        <div class="quote-pull">"If I wouldn't do it myself, I wouldn't do it for your business."</div>
+        <p>When Joe built <strong>The Collision Closer 2027</strong>, he did not build it as theory. He built it for his own front counter and his own team to use every single morning. Then he packaged that exact shop-floor system so independent shop owners, estimators, and ambitious technicians can run the same plays in 2027.</p>
+      </div>
+
+      <div class="story-card">
+        <p><strong>Ask yourself one honest question:</strong></p>
+        <div class="quote-pull">"When a customer leaves your counter saying 'I'll call you,' how would you want someone to speak to your own family?"</div>
+        <p>You would not want a pushy closer cornering them on price. And you would not want an order-taker handing them a printout and saying "let me know" while hidden bracket damage sits behind their bumper.</p>
+        <p>You would want a calm, straight-shooting pro who names the worry first, asks clear questions, explains teardown and factory repair steps in plain words, and offers two clear times to get their car taken care of. That is the exact selling inside every play of this course.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <span class="eyebrow">Show, Do Not Just Tell · Built for Busy Shop Floors</span>
+    <h2>What Happens Inside The Collision Closer 2027 App</h2>
+    <p class="sublead">No three-hour desktop webinars. Open it on your phone in the truck, at the counter, or during a 10-minute morning huddle.</p>
+    <div class="spaced">
+      <span class="eyebrow">How the Year Is Built · Spaced Repetition</span>
+      <p><strong>313 daily counter drills (Monday through Saturday, Sundays off) built around 71 core collision plays using spaced repetition.</strong> Nobody turns a talk track into counter instinct by hearing it once, so cycling through the 71 highest-value plays across the year is what makes them automatic when a customer pushes back.</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="phone-frame">
+        <img src="assets/app-preview.png" alt="The Collision Closer 2027 mobile app showing Full Lesson audio player, Back 30s, call-safe auto-resume, and Tier 1 Money Ladder play">
+      </div>
+
+      <div class="feat-list">
+        <div class="feat">
+          <h3>1. Full Narrated Mentoring + 60-Second Morning Briefings</h3>
+          <p>Every one of the 71 plays is narrated by Eric. Listen to the 5 to 7 minute Full Lesson on your drive in, or play the 60-Second Briefing at the counter before the doors open. Includes Back 30s, speed control, and call-safe auto-resume so incoming shop calls never lose your place.</p>
+        </div>
+        <div class="feat">
+          <h3>2. Average-Writer vs. Master-Closer Talk Tracks</h3>
+          <p>See the exact line that loses the job right next to the exact words that name the customer's worry, establish your authority, and end on two real drop-off times.</p>
+        </div>
+        <div class="feat">
+          <h3>3. Go One Better Moves</h3>
+          <p>Every play includes the extra move that separates good writers from great closers, like calling the insurer together on speaker or locking the calendar reminder before the customer walks out.</p>
+        </div>
+        <div class="feat">
+          <h3>4. "Sell With a Story" Daily 3-Prompt Brain Exercise</h3>
+          <p>Stories sell. Sell from experience. Every play trains your brain to recall a real car from your own shop, name the turning point, and say it out loud in two or three natural sentences.</p>
+        </div>
+        <div class="feat">
+          <h3>5. Searchable Counter Scripts for Live Moments</h3>
+          <p>Customer just said "I need three estimates" or "my insurer told me to go to their shop"? Search the exact objection on your phone in three seconds.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:42px">
+      <span class="eyebrow">The 6-Tier Money Ladder · Highest-Dollar Plays First</span>
+      <h2>71 Plays Ranked by the Money Sitting on Your Counter</h2>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tnum">Tier 1 · 17 Plays</div>
+        <div class="tband">$1,500 to $25,000+</div>
+        <h3>Fast Cash Wins</h3>
+        <p>24-hour warm estimate calls, 72-hour text + call combos, 7-day honest close-outs, opening workfiles on every walk-in, and working the open-job list.</p>
+      </div>
+      <div class="tier">
+        <div class="tnum">Tier 2 · 12 Plays</div>
+        <div class="tband">$3,000 to $50,000+</div>
+        <h3>Big Tickets &amp; Heavy Hits</h3>
+        <p>Calming shaken drivers after structural hits, luxury and EV conversations, ADAS camera calibration, multi-panel plans, tow-ins, and total-loss talks.</p>
+      </div>
+      <div class="tier">
+        <div class="tnum">Tier 3 · 14 Plays</div>
+        <div class="tband">$75 to $8,000+ / line</div>
+        <h3>Adjusters &amp; P-Pages</h3>
+        <p>Teardown first, P-pages as your outside standard, factory repair steps, blend, R&amp;I, pre- and post-scans, corrosion protection, and test welds.</p>
+      </div>
+      <div class="tier">
+        <div class="tnum">Tier 4 · 10 Plays</div>
+        <div class="tband">$800 to $8,000+</div>
+        <h3>Objection Mastery</h3>
+        <p>"I need 3 estimates," insurer steering, clear deductible conversations, out-of-pocket options, spouse alignment, rentals, and parts delays.</p>
+      </div>
+      <div class="tier">
+        <div class="tnum">Tier 5 · 12 Plays</div>
+        <div class="tband">$100 to $2,500</div>
+        <h3>Quick Turns &amp; Add-Ons</h3>
+        <p>Single dents, bumper repair vs. replace, fenders, doors, mirrors, headlamps, paint correction, and honest add-ons while the car is already in the bay.</p>
+      </div>
+      <div class="tier">
+        <div class="tnum">Tier 6 · 6 Plays</div>
+        <div class="tband">$100 to $5,000+ over time</div>
+        <h3>Referrals &amp; Lifetime Value</h3>
+        <p>Delivery walk-arounds that show the work, earning 5-star reviews at pickup, referral partners, and locking in winning habits all year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="lineage">
+  <div class="wrap">
+    <span class="eyebrow">Educational Inspiration &amp; Recommended Further Reading</span>
+    <h2>Inspired by the World's Best Sales Books, Translated for the Collision Counter</h2>
+    <p class="sublead">Most body shop owners and estimators do not have 200 spare hours to read classic sales and psychology books and figure out how to translate them to a bumper teardown or an adjuster call. Joe Perrone studied the masters over 30 years and translated timeless principles into 71 shop-floor plays. We recommend reading every one of these original works.</p>
+
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="author">Chris Voss</div>
+        <h3>Never Split the Difference</h3>
+        <p>Inspired our use of tactical empathy, labeling a shaken driver's worry up front, and accusation audits that disarm price resistance before it builds.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">David Sandler</div>
+        <h3>You Can't Teach a Kid to Ride a Bike at a Seminar</h3>
+        <p>Inspired our up-front agreements, making "no" a safe answer on open-estimate calls, and ending the "just checking in" chase for good.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Thomas Freese</div>
+        <h3>Secrets of Question Based Selling</h3>
+        <p>Inspired the conversational, question-led counter flow that lets the driver discover why a teardown and proper repair plan matter to their own family.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Paul Smith</div>
+        <h3>Sell with a Story</h3>
+        <p>Inspired our daily 3-prompt "Sell With a Story" brain exercise so writers recall real cars from their own bays instead of reciting robotic scripts.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Robert Cialdini</div>
+        <h3>Influence</h3>
+        <p>Inspired how the 71 plays apply core human decision principles such as reciprocity, authority, commitment and consistency, and loss aversion ethically at the counter.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Jeb Blount</div>
+        <h3>Fanatical Prospecting</h3>
+        <p>Inspired the disciplined morning rhythm of working the open-estimate list every day before 10 AM with clean logging and zero dropped follow-ups.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Alex Hormozi</div>
+        <h3>$100M Offers</h3>
+        <p>Inspired how we frame repair value around safety, certainty, and low customer effort instead of racing to the bottom on labor rates.</p>
+      </div>
+      <div class="book-card">
+        <div class="author">Classic Direct-Response Masters</div>
+        <h3>Collier, Schwartz &amp; Kennedy</h3>
+        <p>Inspired entering the conversation already happening in the customer's head, speaking in clear everyday words, and offering clear next choices.</p>
+      </div>
+    </div>
+
+    <div class="lineage-note">
+      <strong>Recommended Further Reading Note:</strong> Every author and book above is cited strictly as educational inspiration and recommended reading for collision pros who want to go deeper. All plays, shop scenarios, audio lessons, and counter scripts in The Collision Closer 2027 are original works built by Joe Perrone from 30 years at the collision counter.
+    </div>
+  </div>
+</section>
+
+<section id="bonuses">
+  <div class="wrap">
+    <span class="eyebrow">Everything Included · Zero Filler</span>
+    <h2>The Complete Collision Closer 2027 Value Stack</h2>
+    <p class="sublead">Every bonus below is already built, ready for your counter, and included free with either license. Tap any bonus to preview it right now.</p>
+
+    <div class="stack">
+      <div class="stack-item core">
+        <div class="stack-left">
+          <div class="stack-tag">Core System · Mobile Audio &amp; Counter App</div>
+          <h3>The Collision Closer 2027 App (71 Plays · Full Audio + 60s Briefings)</h3>
+          <p>All 6 Money Ladder tiers, Eric-narrated full lessons, 60-second morning briefings, Back 30s and call-safe auto-resume, Average vs. Master scripts, Go One Better moves, searchable counter scripts, and Sell With a Story prompts.</p>
+        </div>
+        <span class="pill"><b>Included</b></span>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-left">
+          <div class="stack-tag">Bonus 1 · Printable Counter Playbook</div>
+          <h3>The 24-Hour Open-Estimate Recovery Script Vault</h3>
+          <p>Word-for-word 24-hour, 72-hour, and 7-day follow-up calls and texts so your writers never dial another warm customer with "just checking in."</p>
+        </div>
+        <a class="stack-link" href="bonuses/recovery-vault.html">Preview Bonus 1</a>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-left">
+          <div class="stack-tag">Bonus 2 · Owner Playbook</div>
+          <h3>The Shop Owner's 10-Minute Morning Huddle Guide</h3>
+          <p>Exact 4-block morning huddle clock, question-based coaching prompts, and the 3-line 10 AM scoreboard so your team trains in 10 minutes flat.</p>
+        </div>
+        <a class="stack-link" href="bonuses/morning-huddle.html">Preview Bonus 2</a>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-left">
+          <div class="stack-tag">Bonus 3 · Interactive &amp; Printable Cards</div>
+          <h3>The Counter Story Builder Card Pack</h3>
+          <p>Interactive 3-prompt story builder plus four ready-to-practice counter story cards for three-estimate shoppers, steering, heavy hits, and ADAS safety.</p>
+        </div>
+        <a class="stack-link" href="bonuses/story-builder.html">Preview Bonus 3</a>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-left">
+          <div class="stack-tag">Bonus 4 · Built Right Here</div>
+          <h3>The Lost-Job Profit Calculator</h3>
+          <p>Use the interactive shop math calculator anytime with your writers to show what one saved estimate a week means to the shop and their paycheck.</p>
+        </div>
+        <a class="stack-link" href="#calculator">Open Calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <span class="eyebrow">Simple One-Time Licenses · No Monthly Subscription Traps</span>
+    <h2>Invest in Your Own Closing Skills, or Turn Every Estimator at Your Counter Into a Closer</h2>
+    <div class="pricing-banner">Launch Pricing Locked by Joe Perrone · One-Time Payment · Secure Checkout by Stripe</div>
+
+    <div class="offer-grid">
+      <div class="tier-card featured">
+        <div class="pop-badge">Most Popular for Estimators, Writers &amp; Techs</div>
+        <span class="eyebrow" style="margin-bottom:6px">For You, Investing in Your Own Career</span>
+        <h3>Solo Closer Pass</h3>
+        <div class="price-row">
+          <span class="price">$197</span>
+          <span class="price-term">One-Time Payment</span>
+        </div>
+        <p class="per-day">$0.63 per training day (313 days) · $2.77 per core play</p>
+        <p class="tier-for">Built for one estimator, writer, or technician who wants to become a better salesperson and a closer, on their own terms, for their own career and paycheck.</p>
+        <ul class="check-list">
+          <li>Full access to The Collision Closer 2027 mobile app (1 seat)</li>
+          <li>All 71 Full Narrated Lessons + 71 60-Second Briefings by Eric</li>
+          <li>Searchable Counter Scripts + Sell With a Story prompts</li>
+          <li>Bonus 1: 24-Hour Open-Estimate Recovery Script Vault</li>
+          <li>Bonus 3: Counter Story Builder Card Pack</li>
+          <li>30-Day Shop-Floor Test Drive</li>
+        </ul>
+        <a class="btn btn-gold buy-btn" href="https://buy.stripe.com/8x2aEPfCr4W5dLV65V2Fa00" data-plan="Solo Closer Pass ($197 one-time)">Get the Solo Closer Pass ($197)</a>
+      </div>
+
+      <div class="tier-card">
+        <span class="eyebrow" style="margin-bottom:6px">For Shop Owners &amp; Their Whole Counter</span>
+        <h3>Whole-Shop License</h3>
+        <div class="price-row">
+          <span class="price">$497</span>
+          <span class="price-term">One-Time Payment</span>
+        </div>
+        <p class="per-day">$1.59 per training day for the whole shop · $7.00 per play</p>
+        <p class="tier-for">For shop owners who want to turn every estimator at the counter, plus rising technicians, into closers with one clean shop license and zero per-seat monthly fees.</p>
+        <ul class="check-list">
+          <li>Whole-shop access for you and your entire shop team</li>
+          <li>All 71 Full Narrated Lessons + 71 60-Second Briefings by Eric</li>
+          <li>Searchable Counter Scripts + Sell With a Story daily practice</li>
+          <li>Bonus 1: 24-Hour Open-Estimate Recovery Script Vault</li>
+          <li>Bonus 2: Shop Owner's 10-Minute Morning Huddle Guide</li>
+          <li>Bonus 3: Counter Story Builder Card Pack + Profit Calculator</li>
+          <li>30-Day Shop-Floor Test Drive</li>
+        </ul>
+        <a class="btn btn-secondary buy-btn" href="https://buy.stripe.com/cNi28j89Z0FP9vFbqf2Fa01" data-plan="Whole-Shop License ($497 one-time)">Get the Whole-Shop License ($497)</a>
+      </div>
+    </div>
+
+    <div class="guarantee">
+      <div class="g-seal">30D</div>
+      <div>
+        <h3>The 30-Day Shop-Floor Test Drive</h3>
+        <p>Put The Collision Closer 2027 to work at your counter for 30 full days. Listen on your drive in, run the 10-minute morning huddle, and use the 24-hour follow-up plays on your real open estimates. If you do not love how it changes your conversations with customers and adjusters, email us within 30 days for a full refund. No hoops, no hard feelings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Straight Answers · No Sales Fluff</span>
+    <h2>Six Questions Estimators, Techs &amp; Shop Owners Ask First</h2>
+    <div class="faq">
+      <details open>
+        <summary>You probably think you do not have time for a sales course after a full day in the shop. How long does it actually take?</summary>
+        <p>Each 60-Second Briefing takes one minute at the counter. Each Full Narrated Lesson runs 5 to 7 minutes hands-free on the drive to work, with Back 30s and call-safe auto-resume. If you run the Morning Huddle Guide, the whole shop trains in 10 minutes flat before the phones ring.</p>
+      </details>
+      <details>
+        <summary>Does this use pushy car-lot closing tricks that turn off local families?</summary>
+        <p>Never. High-pressure tricks ruin your reputation in a local town. Every play in The Collision Closer 2027 uses empathy, honest questions, clear safety explanations, and Voss-style accusation audits that make the customer feel heard, respected, and safe saying yes or no.</p>
+      </details>
+      <details>
+        <summary>I am an estimator, writer, or body tech buying this for myself. Do I need my shop to sign up?</summary>
+        <p>No. The Solo Closer Pass ($197) is yours. You buy it for your own career, learn on your own phone, and keep the skill wherever you work. Techs who want to move up to the counter get the front-counter and adjuster side without waiting ten years of trial and error. You already know how cars go together; this teaches you how to explain repairs so customers trust you.</p>
+      </details>
+      <details>
+        <summary>Why 313 days if there are 71 plays?</summary>
+        <p>Because 313 daily counter drills (Monday through Saturday, Sundays off) are built around 71 core collision plays using spaced repetition. Nobody turns a talk track into counter instinct by hearing it once, so cycling through the 71 highest-value plays across the year is what makes them automatic when a customer pushes back.</p>
+      </details>
+      <details>
+        <summary>Does it work on my phone while I am driving or walking the lot?</summary>
+        <p>Yes. It is a mobile-first web app built for real shop days. Hit play on your phone, lock your screen, answer an incoming customer call, and pick right back up at the exact second you left off.</p>
+      </details>
+      <details>
+        <summary>What happens if I try it at my counter and decide it is not right for me?</summary>
+        <p>You are covered by the 30-Day Shop-Floor Test Drive. Try it on your real open estimates for 30 days. If you do not love how it sharpens your counter conversations, send one email and we refund every penny.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-close">
+  <div class="wrap">
+    <span class="eyebrow">Two Clear Choices for 2027</span>
+    <h2>Want to Turn an Estimator Into a Closer? Start With the One in the Mirror.</h2>
+    <p>Invest in your own closing skills with the Solo Closer Pass, or give your whole counter the Whole-Shop License. Which one fits where you are headed in 2027?</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-gold buy-btn" href="https://buy.stripe.com/8x2aEPfCr4W5dLV65V2Fa00" data-plan="Solo Closer Pass ($197 one-time)">Solo Closer Pass ($197)</a>
+      <a class="btn btn-secondary buy-btn" href="https://buy.stripe.com/cNi28j89Z0FP9vFbqf2Fa01" data-plan="Whole-Shop License ($497 one-time)">Whole-Shop License ($497)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-logo" src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 official logo">
+    <strong>The Collision Closer 2027</strong> · Created by Joe Perrone · Perrone Strategic Systems (Founded August 2020)<br>
+    Commercial Shop Edition · All results depend on your own shop execution and local market.
+    <div class="disclaimer">
+      <strong>Independent Program Disclaimer:</strong> The Collision Closer 2027 is an independent training program created by Joe Perrone and Perrone Strategic Systems. It is not affiliated with, endorsed by, or sponsored by Chris Voss, The Black Swan Group, Sandler Systems, or any other cited author or publisher. All referenced works belong to their respective owners and are cited strictly for educational commentary and recommended further reading.
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var aroRange = document.getElementById("aroRange");
+  var jobsRange = document.getElementById("jobsRange");
+  var aroVal = document.getElementById("aroVal");
+  var jobsVal = document.getElementById("jobsVal");
+  var annualOut = document.getElementById("annualOut");
+  var monthlyOut = document.getElementById("monthlyOut");
+  var paybackNote = document.getElementById("paybackNote");
+
+  function fmt(n){ return "$" + n.toLocaleString("en-US"); }
+  function updateCalc(){
+    var aro = Number(aroRange.value);
+    var jobs = Number(jobsRange.value);
+    var mo = aro * jobs;
+    var yr = mo * 12;
+    var mult = Math.floor(aro / 497);
+    aroVal.textContent = fmt(aro);
+    jobsVal.textContent = jobs + (jobs === 1 ? " job / mo" : " jobs / mo");
+    monthlyOut.textContent = fmt(mo) + " / month recovered";
+    annualOut.textContent = fmt(yr) + " / yr";
+    paybackNote.textContent = "Saving even ONE " + fmt(aro) + " repair job pays for the $497 Whole-Shop License more than " + mult + " times over.";
+  }
+
+  document.getElementById("aroMinus").addEventListener("click", function(){
+    aroRange.value = Math.max(Number(aroRange.min), Number(aroRange.value) - 250);
+    updateCalc();
+  });
+  document.getElementById("aroPlus").addEventListener("click", function(){
+    aroRange.value = Math.min(Number(aroRange.max), Number(aroRange.value) + 250);
+    updateCalc();
+  });
+  document.getElementById("jobsMinus").addEventListener("click", function(){
+    jobsRange.value = Math.max(Number(jobsRange.min), Number(jobsRange.value) - 1);
+    updateCalc();
+  });
+  document.getElementById("jobsPlus").addEventListener("click", function(){
+    jobsRange.value = Math.min(Number(jobsRange.max), Number(jobsRange.value) + 1);
+    updateCalc();
+  });
+  aroRange.addEventListener("input", updateCalc);
+  jobsRange.addEventListener("input", updateCalc);
+  updateCalc();
+
+})();
+</script>
 </body>
 </html>
