@@ -1,7 +1,7 @@
 {
   "name": "The Collision Closer 2027",
   "short_name": "Closer 2027",
-  "description": "One auto body sales scenario a day for Angel, 5 minutes, ranked from most money to least.",
+  "description": "One auto body sales scenario a day, 5 minutes, ranked from most money to least.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

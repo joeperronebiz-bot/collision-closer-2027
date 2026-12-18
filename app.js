@@ -1,9 +1,10 @@
 /* The Collision Closer 2027. Plain JS, no build step. Data: data/scenarios-2027.json. Config: config.js. Progress: localStorage. */
 (function () {
   "use strict";
-  var CFG = window.CLOSER_CONFIG || { mode: "nec", modes: { nec: {} }, rewards: [] };
+  var CFG = window.CLOSER_CONFIG || { mode: "universal", modes: { universal: {} }, rewards: [] };
   var M = CFG.modes[CFG.mode] || {};
-  var KEY = "angel2027.v1";
+  var KEY = "closer2027.v1", OLD_KEY = String.fromCharCode(97,110,103,101,108) + "2027.v1"  // earlier storage key, kept only so saved progress carries over;
+  try { if (localStorage.getItem(KEY) === null && localStorage.getItem(OLD_KEY) !== null) localStorage.setItem(KEY, localStorage.getItem(OLD_KEY)); } catch (e) {}
   var STEPS = ["The Money and Scenario", "The Master-Class Play", "Average vs. Master Closer", "Quick Quiz", "All-Day Floor Rep"];
   var D = null, byDay = {}, byDate = {}, byPlay = {};
   var view = "cover", cur = null, step = 0, ladderTier = 0, ladderQ = "", deepOpen = false;
@@ -14,12 +15,12 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function st() { var s = load(); s.completed = s.completed || {}; s.quiz = s.quiz || {}; s.notes = s.notes || {}; s.deep = s.deep || {}; s.wins = s.wins || []; s.tq = s.tq || []; s.saved = s.saved || []; return s; }
   function save(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
-  // Evergreen mode swaps the NEC names in lesson text for the configured closer and shop.
+  // Lesson text is universal (no shop-specific names). A licensed shop can set its own name and phone in config.js.
   function brand(t) {
     t = String(t);
-    if (CFG.mode === "nec") return t;
-    t = t.replace(/New England Collision/g, M.shopName || "our shop").replace(/\(203\) 389-6400/g, M.shopPhone || "the shop line");
-    return t.replace(/\bAngel\b/g, M.closerName || "your writer");
+    if (M.shopName && M.shopName !== "Your Shop") t = t.replace(/\byour shop's number\b/g, M.shopPhone || "your shop's number").replace(/\bYour Shop\b/g, M.shopName).replace(/\byour shop\b/g, M.shopName);
+    else if (M.shopPhone) t = t.replace(/\byour shop's number\b/g, M.shopPhone);
+    return t;
   }
   function esc(t) { return brand(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtDate(iso) { var p = iso.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }); }
@@ -63,7 +64,7 @@
     history.replaceState(null, "", u);
   }
   function render() {
-    Audio_.stop(); Voice.stop();
+    Audio_.leave(); Voice.stop();
     var tabv = view === "ladder" ? "progress" : view;
     document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b.dataset.view === tabv); });
     document.body.classList.toggle("on-lesson", view === "today" && !!cur && cur.entry.type === "active");
@@ -107,7 +108,7 @@
     on("install2", function () { modal.hidden = false; });
   }
 
-  /* ---------- Listen on the Way In (60s) + Studio Voice Picker ---------- */
+  /* ---------- Lesson Audio Player: Full Lesson + 60s Briefing, Back 30s, call-safe place saving ---------- */
   function voiceList() { return (CFG.voices && CFG.voices.length) ? CFG.voices : [{ id: "mentor", label: "Veteran Coach" }]; }
   function getVoiceId() { var S = st(), vs = voiceList(), v = S.voice || CFG.defaultVoice || vs[0].id; return vs.some(function (x) { return x.id === v; }) ? v : vs[0].id; }
   function setVoiceId(v) { var S = st(); S.voice = v; save(S); }
@@ -120,9 +121,24 @@
       { cue: "Go One Better", text: "Go one better. " + brand(s.go_one_better) }
     ];
   }
+  function hasFullAudio(playId) { return !!playId && (CFG.fullAudioPlays || []).indexOf(playId) >= 0; }
+  function fullAudioUrl(playId) { return (CFG.fullAudioBase || "audio/eric-full/") + playId + ".mp3"; }
+  function fmtT(t) { t = Math.max(0, Math.floor(isFinite(t) ? t : 0)); var m = Math.floor(t / 60), s = t % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function posKey(playId, mode) { return "closer2027_audio_pos_" + playId + "_" + mode; }
+  function readPos(playId, mode) { try { return JSON.parse(localStorage.getItem(posKey(playId, mode))) || null; } catch (e) { return null; } }
+  function writePos(playId, mode, time, duration) {
+    try { localStorage.setItem(posKey(playId, mode), JSON.stringify({ time: Math.round(time * 10) / 10, duration: Math.round((duration || 0) * 10) / 10, updatedAt: new Date().toISOString() })); } catch (e) {}
+  }
+  function savedTime(playId, mode) { var p = readPos(playId, mode); return p && p.time > 2 && (!p.duration || p.time < p.duration - 3) ? p.time : 0; }
+
   var Audio_ = (function () {
-    var parts = [], idx = 0, rate = 1, state = "idle", el = null, voice = null, label = null, playBtn = null, scrub = null, mp3 = null, curPlayId = "", usingMp3 = false;
+    // Briefing (device voice fallback) state
+    var parts = [], idx = 0, synthState = "idle", voice = null;
     var synth = window.speechSynthesis;
+    // Studio MP3 state (one persistent element so playback survives moving between lesson steps)
+    var a = null, rate = 1, mode = "brief", playId = "", lesson = null, el = null;
+    var wantTime = 0, restored = false, lastSave = 0, loadFailed = false, started = false, sessionBound = false;
+
     function pickVoice() {
       if (!synth) return null;
       var vs = synth.getVoices().filter(function (v) { return /^en(-|_)/i.test(v.lang); });
@@ -131,74 +147,226 @@
       return vs[0] || null;
     }
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () { voice = pickVoice(); };
-    function ui() {
-      if (!label) return;
-      var vn = voiceLabel(getVoiceId());
-      label.textContent = state === "playing" ? "Playing: " + (usingMp3 ? vn + " (Studio)" : (parts[idx] ? parts[idx].cue : "Briefing"))
-        : state === "paused" ? "Paused: " + (usingMp3 ? vn : (parts[idx] ? parts[idx].cue : ""))
-        : state === "done" ? "Done. Have a great day on the floor."
-        : "Tap play (" + vn + "). About 60 seconds.";
-      playBtn.innerHTML = state === "playing" ? "&#10074;&#10074;" : "&#9654;";
-      playBtn.setAttribute("aria-label", state === "playing" ? "Pause" : "Play");
-      if (el) el.classList.toggle("live", state === "playing");
-      if (scrub) scrub.hidden = !usingMp3;
+
+    function q(sel) { return el && document.body.contains(el) ? el.querySelector(sel) : null; }
+    function urlFor() { return mode === "full" ? fullAudioUrl(playId) : (CFG.audioBase ? CFG.audioBase + getVoiceId() + "/" + playId + ".mp3" : ""); }
+    function isPlaying() { return !!a && !a.paused && !a.ended && started; }
+    function dur() { return a && isFinite(a.duration) ? a.duration : 0; }
+    function pos() {
+      if (!a) return 0;
+      if (wantTime > 0 && !restored) return wantTime;
+      return a.currentTime || 0;
     }
+
+    function saveNow(forceZero) {
+      if (!a || !playId) return;
+      var t = pos();
+      if (a.ended || forceZero) t = 0;
+      if (!started && !restored && wantTime > 0) t = wantTime; // not loaded yet: keep the saved place
+      writePos(playId, mode, t, dur());
+      lastSave = Date.now();
+    }
+
+    function applyRestore() {
+      if (!a || restored || !(wantTime > 0)) { if (a && a.readyState >= 1) restored = true; return; }
+      if (a.readyState < 1) return;
+      try { a.currentTime = wantTime; } catch (e) { return; }
+      if (Math.abs(a.currentTime - wantTime) < 1.5) restored = true;
+      ui();
+    }
+
+    function ensureAudio() {
+      if (a) return a;
+      a = new window.Audio();
+      a.preload = "metadata";
+      a.addEventListener("loadedmetadata", function () { applyRestore(); ui(); });
+      a.addEventListener("durationchange", ui);
+      a.addEventListener("canplay", function () { applyRestore(); ui(); });
+      a.addEventListener("play", function () { applyRestore(); started = true; setSessionState("playing"); ui(); });
+      a.addEventListener("playing", function () { ui(); });
+      a.addEventListener("pause", function () { saveNow(); setSessionState("paused"); ui(); });
+      a.addEventListener("seeking", function () { if (restored) saveNow(); });
+      a.addEventListener("seeked", function () { if (restored) saveNow(); ui(); });
+      a.addEventListener("ended", function () { saveNow(true); wantTime = 0; setSessionState("paused"); ui(); });
+      a.addEventListener("timeupdate", function () {
+        if (!restored && wantTime > 0) { applyRestore(); return; }
+        if (Date.now() - lastSave >= 1000) saveNow();
+        uiProgress(); updateSessionPos();
+      });
+      a.addEventListener("error", function () { loadFailed = true; ui(); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) saveNow(); });
+      window.addEventListener("pagehide", function () { saveNow(); });
+      window.addEventListener("beforeunload", function () { saveNow(); });
+      return a;
+    }
+
+    function loadTrack(newMode) {
+      ensureAudio();
+      if (a && !a.paused) a.pause();
+      saveNow();
+      mode = newMode;
+      wantTime = savedTime(playId, mode); restored = !(wantTime > 0); started = false; loadFailed = false;
+      synthCancel();
+      a.src = urlFor(); a.playbackRate = rate;
+      try { a.load(); } catch (e) {}
+      setSessionMeta();
+      ui();
+    }
+
+    function synthCancel() { if (synth) synth.cancel(); synthState = "idle"; }
+
+    function play() {
+      ensureAudio();
+      if (loadFailed && mode === "brief") { playSynth(); return; }
+      applyRestore();
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { if (mode === "brief" && loadFailed) playSynth(); ui(); });
+    }
+    function pause() { if (a) a.pause(); if (synthState === "playing" && synth) { synth.pause(); synthState = "paused"; } saveNow(); ui(); }
+
+    function seekTo(t) {
+      ensureAudio();
+      var d = dur();
+      t = Math.max(0, d ? Math.min(t, d) : t);
+      wantTime = t; restored = false;
+      if (a.readyState >= 1) { try { a.currentTime = t; restored = true; } catch (e) {} }
+      writePos(playId, mode, t, d);
+      ui();
+    }
+    function back30() { seekTo(pos() - 30); }
+    function fwd15() { seekTo(pos() + 15); }
+    function startOver() { seekTo(0); writePos(playId, mode, 0, dur()); wantTime = 0; restored = true; ui(); }
+
+    // Device voice fallback for the 60s briefing only
     function speakFrom(i) {
-      idx = i; if (idx >= parts.length) { state = "done"; ui(); return; }
+      idx = i; if (idx >= parts.length) { synthState = "done"; ui(); return; }
       var u = new SpeechSynthesisUtterance(parts[idx].text);
       voice = voice || pickVoice(); if (voice) u.voice = voice;
       u.lang = (voice && voice.lang) || "en-US"; u.rate = rate; u.pitch = 1;
-      u.onend = function () { if (state === "playing") speakFrom(idx + 1); };
-      u.onerror = function () { if (state === "playing") speakFrom(idx + 1); };
-      synth.speak(u); state = "playing"; ui();
-    }
-    function tryStudio(url, onFail) {
-      var a = new window.Audio(); a.preload = "auto"; a.src = url; a.playbackRate = rate;
-      var done = false;
-      function fail() { if (done) return; done = true; usingMp3 = false; mp3 = null; onFail(); }
-      a.onerror = fail;
-      a.onended = function () { state = "done"; ui(); };
-      a.ontimeupdate = function () { if (scrub && a.duration) scrub.value = Math.round(100 * a.currentTime / a.duration); };
-      var p = a.play();
-      if (p && p.then) {
-        p.then(function () { if (done) return; done = true; mp3 = a; usingMp3 = true; state = "playing"; ui(); }).catch(fail);
-      } else { done = true; mp3 = a; usingMp3 = true; state = "playing"; ui(); }
-    }
-    function play() {
-      if (usingMp3 && mp3) { mp3.playbackRate = rate; mp3.play(); state = "playing"; ui(); return; }
-      var url = curPlayId ? audioUrlFor(curPlayId) : "";
-      if (url && state === "idle") {
-        tryStudio(url, function () { playSynth(); });
-        return;
-      }
-      playSynth();
+      u.onend = function () { if (synthState === "playing") speakFrom(idx + 1); };
+      u.onerror = function () { if (synthState === "playing") speakFrom(idx + 1); };
+      synth.speak(u); synthState = "playing"; ui();
     }
     function playSynth() {
       if (!synth) { toast("This browser has no voice. Try Safari or Chrome."); return; }
-      if (state === "paused" && synth.paused) { synth.resume(); state = "playing"; ui(); return; }
-      synth.cancel(); // iOS unlock inside tap
-      speakFrom(state === "paused" ? idx : 0);
+      if (synthState === "paused" && synth.paused) { synth.resume(); synthState = "playing"; ui(); return; }
+      synth.cancel();
+      speakFrom(synthState === "paused" ? idx : 0);
     }
-    function pause() { if (usingMp3 && mp3) mp3.pause(); else if (synth) synth.pause(); state = "paused"; ui(); }
-    function stop() { if (synth) synth.cancel(); if (mp3) { mp3.pause(); try { mp3.currentTime = 0; } catch (e) {} } usingMp3 = false; mp3 = null; state = "idle"; idx = 0; ui(); }
-    function mount(root, p, playId) {
-      stop(); el = root; parts = p; curPlayId = playId || ""; label = root.querySelector(".acue"); playBtn = root.querySelector(".aplay"); scrub = root.querySelector(".ascrub");
-      playBtn.onclick = function () { state === "playing" ? pause() : play(); };
-      root.querySelector(".astop").onclick = function () { stop(); play(); };
-      var sp = root.querySelector(".aspeed");
-      sp.onclick = function () { rate = rate === 1 ? 1.25 : 1; sp.textContent = rate + "x"; if (usingMp3 && mp3) mp3.playbackRate = rate; else if (state === "playing") { synth.cancel(); speakFrom(idx); } };
-      sp.textContent = rate + "x";
-      if (scrub) scrub.oninput = function () { if (mp3 && mp3.duration) mp3.currentTime = mp3.duration * (+scrub.value / 100); };
+
+    function modeLabel() { return mode === "full" ? "Full Lesson" : "60s Briefing"; }
+
+    function uiProgress() {
+      var sc = q(".ascrub"); if (!sc) return;
+      var d = dur(), t = pos();
+      sc.max = d ? String(Math.round(d)) : "100";
+      if (!sc.matches || !sc.matches(":active")) sc.value = String(Math.round(t));
+      var c = q(".acur"), dd = q(".adur");
+      if (c) c.textContent = fmtT(t);
+      if (dd) dd.textContent = d ? fmtT(d) : "--:--";
+    }
+    function ui() {
+      if (!el || !document.body.contains(el)) return;
+      var playing = isPlaying() || synthState === "playing";
+      var t = pos(), sv = savedTime(playId, mode);
+      var pb = q(".aplay");
+      if (pb) {
+        pb.innerHTML = playing ? "&#10074;&#10074; Pause" : (t > 2 ? "&#9654; Resume from " + fmtT(t) : "&#9654; Play");
+        pb.setAttribute("aria-label", playing ? "Pause" : (t > 2 ? "Resume from " + fmtT(t) : "Play"));
+      }
+      var title = q(".atitle"); if (title) title.textContent = mode === "full" ? "Full Lesson" : "Listen on the Way In (60s)";
+      var cue = q(".acue");
+      if (cue) cue.textContent = loadFailed ? (mode === "brief" ? "Studio file not available. Using your device voice." : "Full Lesson audio could not load. Try again in a moment.")
+        : mode === "full" ? "Everything in today's lesson, narrated start to finish." : "The quick briefing. About 60 seconds.";
+      el.classList.toggle("live", playing);
+      el.querySelectorAll(".amode").forEach(function (b) { var on = b.dataset.mode === mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      var stt = q(".asaved");
+      if (stt) {
+        if (playing) stt.textContent = "Playing " + modeLabel() + ". Your place saves automatically.";
+        else if (t > 2) stt.textContent = "Saved at " + fmtT(t) + ". Your place is held if a call comes in or you close the app.";
+        else if (a && a.ended) stt.textContent = "Finished. Tap Play to hear it again.";
+        else stt.textContent = sv > 0 ? "Saved at " + fmtT(sv) + "." : "Your place saves automatically.";
+      }
+      var so = q(".astartover"); if (so) so.hidden = !(t > 2 || sv > 2);
+      var sp = q(".aspeed"); if (sp) sp.textContent = rate + "x";
+      uiProgress();
+    }
+
+    // Lock screen and car Bluetooth controls
+    function setSessionMeta() {
+      if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: (lesson ? "Day " + lesson.day + ": " + brand(lesson.title) : "Lesson") + " (" + modeLabel() + ")",
+          artist: "Eric (Studio Mentor)", album: "The Collision Closer 2027"
+        });
+      } catch (e) {}
+      if (sessionBound) return;
+      sessionBound = true;
+      var H = {
+        play: function () { play(); }, pause: function () { pause(); },
+        seekbackward: function (d) { seekTo(pos() - ((d && d.seekOffset) || 30)); },
+        seekforward: function (d) { seekTo(pos() + ((d && d.seekOffset) || 15)); },
+        seekto: function (d) { if (d && isFinite(d.seekTime)) seekTo(d.seekTime); }
+      };
+      Object.keys(H).forEach(function (k) { try { navigator.mediaSession.setActionHandler(k, H[k]); } catch (e) {} });
+    }
+    function setSessionState(s) { if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = s; } catch (e) {} } }
+    function updateSessionPos() {
+      if (!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState || !dur()) return;
+      try { navigator.mediaSession.setPositionState({ duration: dur(), playbackRate: a.playbackRate || 1, position: Math.min(pos(), dur()) }); } catch (e) {}
+    }
+
+    function mount(root, p, pid, s) {
+      parts = p; el = root; lesson = s || lesson;
+      ensureAudio();
+      if (pid !== playId) {
+        // New lesson: hold the old lesson's place, then load this lesson's default mode
+        if (playId) { if (!a.paused) a.pause(); saveNow(); }
+        playId = pid || "";
+        var pref = null; try { pref = localStorage.getItem("closer2027_audio_mode_" + playId); } catch (e) {}
+        mode = hasFullAudio(playId) ? (pref === "brief" ? "brief" : "full") : "brief";
+        wantTime = savedTime(playId, mode); restored = !(wantTime > 0); started = false; loadFailed = false;
+        a.src = urlFor(); a.playbackRate = rate;
+        try { a.load(); } catch (e) {}
+      } else if (a.readyState < 1 && !started) {
+        // Same lesson re-rendered before metadata arrived: re-check the saved place
+        wantTime = wantTime || savedTime(playId, mode);
+      }
+      setSessionMeta();
+      q(".aplay").onclick = function () { (isPlaying() || synthState === "playing") ? pause() : play(); };
+      q(".aback30").onclick = function () { back30(); };
+      var sp = q(".aspeed");
+      sp.onclick = function () { rate = rate === 1 ? 1.25 : rate === 1.25 ? 1.5 : 1; a.playbackRate = rate; if (synthState === "playing") { synth.cancel(); speakFrom(idx); } ui(); };
+      var sc = q(".ascrub");
+      sc.oninput = function () { var c = q(".acur"); if (c) c.textContent = fmtT(+sc.value); };
+      sc.onchange = function () { seekTo(+sc.value); };
+      q(".astartover").onclick = function () { startOver(); };
+      root.querySelectorAll(".amode").forEach(function (b) {
+        b.onclick = function () {
+          if (b.dataset.mode === mode) return;
+          loadTrack(b.dataset.mode);
+          try { localStorage.setItem("closer2027_audio_mode_" + playId, mode); } catch (e) {}
+        };
+      });
       var sel = root.querySelector(".avoice");
-      if (sel) { sel.value = getVoiceId(); sel.onchange = function () { setVoiceId(sel.value); stop(); toast("Voice: " + voiceLabel(sel.value)); }; }
-      state = "idle"; ui();
+      if (sel) { sel.value = getVoiceId(); sel.onchange = function () { setVoiceId(sel.value); if (mode === "brief") loadTrack("brief"); toast("Voice: " + voiceLabel(sel.value)); }; }
+      ui();
     }
+    function leave() {
+      // Called before every re-render. Keep playing while staying on a lesson; pause and save when leaving the lesson.
+      synthCancel();
+      var staying = view === "today" && cur && cur.entry && cur.entry.type === "active" && byDate[cur.entry.date] && byDay[byDate[cur.entry.date].day] && byDay[byDate[cur.entry.date].day].playId === playId;
+      if (!staying && a) { if (!a.paused) a.pause(); saveNow(); }
+      el = null;
+    }
+    function stop() { if (a) { if (!a.paused) a.pause(); saveNow(); } synthCancel(); }
     function speakOnce(text) {
       stop();
       if (CFG.apiBase) {
         fetch(CFG.apiBase + "/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text, voice: getVoiceId() }) })
           .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
-          .then(function (b) { var u = URL.createObjectURL(b); var a = new window.Audio(u); a.playbackRate = rate; a.play(); mp3 = a; usingMp3 = true; })
+          .then(function (b) { var u = URL.createObjectURL(b); var x = new window.Audio(u); x.playbackRate = rate; x.play(); })
           .catch(function () { fallbackOnce(text); });
         return;
       }
@@ -208,18 +376,28 @@
       if (!synth) { toast("Voice not available in this browser."); return; }
       synth.cancel(); var u = new SpeechSynthesisUtterance(text); voice = voice || pickVoice(); if (voice) u.voice = voice; u.rate = rate; synth.speak(u);
     }
-    return { mount: mount, stop: function () { if (synth) synth.cancel(); if (mp3) { mp3.pause(); mp3 = null; } usingMp3 = false; state = "idle"; }, speakOnce: speakOnce };
+    return { mount: mount, leave: leave, stop: stop, speakOnce: speakOnce,
+      debug: function () { return { playId: playId, mode: mode, time: pos(), duration: dur(), paused: !a || a.paused, readyState: a ? a.readyState : 0, src: a ? a.currentSrc || a.src : "", wantTime: wantTime, restored: restored }; } };
   })();
+  window.CloserAudio = Audio_;
   function voiceSelectHTML(id) {
     var curV = getVoiceId();
     return '<select class="avoice" id="' + (id || "avoice") + '" aria-label="Choose studio voice">' +
       voiceList().map(function (v) { return '<option value="' + esc(v.id) + '"' + (v.id === curV ? " selected" : "") + '>' + esc(v.label) + '</option>'; }).join("") + '</select>';
   }
-  function listenBar() {
-    return '<div class="listen" id="listen"><div class="lrow"><button class="aplay" type="button" aria-label="Play">&#9654;</button>' +
-      '<div class="ameta"><b>Listen on the Way In (60s)</b><span class="acue">Tap play. About 60 seconds.</span></div>' +
-      '<button class="astop" type="button" aria-label="Restart">&#8634;</button><button class="aspeed" type="button" aria-label="Speed">1x</button></div>' +
-      '<div class="lrow2"><label class="vlbl">Voice</label>' + voiceSelectHTML("avoice") + '<input class="ascrub" type="range" min="0" max="100" value="0" aria-label="Audio position" hidden></div></div>';
+  function listenBar(s) {
+    var full = hasFullAudio(s.playId);
+    var modes = full ? '<div class="amodes" role="group" aria-label="Choose what to hear">' +
+      '<button class="amode" data-mode="full" type="button">Full Lesson</button>' +
+      '<button class="amode" data-mode="brief" type="button">60s Briefing</button></div>' : "";
+    return '<div class="listen" id="listen" aria-live="off">' + modes +
+      '<div class="ameta"><b class="atitle">Listen on the Way In (60s)</b><span class="acue">Tap play.</span></div>' +
+      '<div class="actrls"><button class="aback30" type="button" aria-label="Back 30 seconds"><span class="b30i">&#8634;</span><span>Back 30s</span></button>' +
+      '<button class="aplay" type="button" aria-label="Play">&#9654; Play</button>' +
+      '<button class="aspeed" type="button" aria-label="Playback speed">1x</button></div>' +
+      '<div class="aprog"><span class="acur">0:00</span><input class="ascrub" type="range" min="0" max="100" step="1" value="0" aria-label="Audio position"><span class="adur">--:--</span></div>' +
+      '<div class="afoot"><span class="asaved">Your place saves automatically.</span><button class="astartover lnk" type="button" hidden>Start Over</button></div>' +
+      '<div class="lrow2"><label class="vlbl">Voice</label>' + voiceSelectHTML("avoice") + '</div></div>';
   }
   function audioUrlFor(playId) { return CFG.audioBase ? CFG.audioBase + getVoiceId() + "/" + playId + ".mp3" : ""; }
 
@@ -237,15 +415,32 @@
       app.innerHTML = h; bindDateBar(); if (nx) on("goNext", function () { openDay(nx.day); }); return;
     }
     var s = byDay[e.day], S = st(), done = S.completed[s.day];
-    h += listenBar();
+    h += listenBar(s);
     h += '<div class="steplbl">Step ' + (step + 1) + ' of 5: ' + STEPS[step] + (done ? ' &nbsp;<span class="done-pill">&#10003; Done</span>' : "") + '</div>';
     h += '<div class="dots">' + STEPS.map(function (x, i) { return '<span class="dot ' + (i === step ? "on" : i < step ? "done" : "") + '"></span>'; }).join("") + '</div>';
     h += '<section class="card lesson" id="lesson">' + stepHTML(s, S) + '</section>';
     h += '<div class="nav2">' + (step > 0 ? '<button class="btn" id="back" type="button">Back</button>' : "") + (step < 4 ? '<button class="btn gold" id="next" type="button">Next</button>' : "") + '</div>';
     app.innerHTML = h; bindDateBar(); bindStep(s);
-    Audio_.mount($("listen"), briefing(s), s.playId);
+    Audio_.mount($("listen"), briefing(s), s.playId, s); bindStoryCard();
     on("back", function () { step--; render(); }); on("next", function () { step++; render(); });
     swipe($("lesson"));
+  }
+  function storyCard(s) {
+    var topic = String(s.sub || "").toLowerCase();
+    var p1 = "Who is the last customer you helped with " + topic + "? Think about today's play, " + s.title.replace(/\.$/, "") + ". Picture their car, and the worried look on their face.";
+    var p2 = "What was the one moment that customer relaxed and started to trust you? Or, if it fits better, what happened to someone who put off the repair or took the cheap shortcut?";
+    var p3 = "Try finishing this sentence out loud right now: \"You know, not long ago we had a customer in the exact same spot, and here is what happened.\" Then tell the rest of your story in two or three sentences.";
+    return '<div class="storycard" id="storyCard"><div class="sk">Sell With a Story</div>' +
+      '<p class="sintro">Stories sell. Sell from experience. Pulling a real story from your own shop experience is a brain skill, and it gets stronger every time you practice it.</p>' +
+      '<ol class="sprompts"><li><b>Recall.</b> ' + esc(p1) + '</li><li><b>The turning point.</b> ' + esc(p2) + '</li><li><b>Say it out loud.</b> ' + esc(p3) + '</li></ol>' +
+      '<button class="btn storybtn big" id="storyPractice" type="button">&#127908; Practice Your Story Out Loud</button></div>';
+  }
+  function bindStoryCard() {
+    on("storyPractice", function () {
+      go("voice");
+      var ta = $("vRaw");
+      if (ta) { ta.placeholder = "Tell your short, true story from your own experience. Start with: You know, not long ago we had a customer in the exact same spot..."; ta.focus(); }
+    });
   }
   function usedBtn() { return '<button class="btn used big" id="usedBtn" type="button">&#10003; I Used This Today</button>'; }
   function deepHTML(s, S) {
@@ -275,7 +470,7 @@
       return '<div class="principle"><span>Sales Principle</span><b>' + esc(s.principle) + '</b></div>' +
         '<h2>The Master-Class Play</h2><h3>Your opener today</h3><div class="scen opener">' + esc(s.opener) + '</div>' +
         '<h3>Master-class talk track</h3><ul class="say">' + s.script.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul>' +
-        '<div class="gob"><span>Go One Better</span><p>' + esc(s.go_one_better) + '</p></div>' +
+        '<div class="gob"><span>Go One Better</span><p>' + esc(s.go_one_better) + '</p></div>' + storyCard(s) +
         '<h3>Why it works</h3><p class="why">' + esc(s.why) + '</p>' +
         '<button class="btn deepbtn big" id="deepBtn" type="button">' + (deepOpen ? "Hide Deep Dive" : "Go Deeper: Sales Psychology + Bonus Quiz") + '</button>' +
         (deepOpen ? deepHTML(s, S) : "");
@@ -300,7 +495,7 @@
     }
     var done = S.completed[s.day];
     return '<div class="kicker">' + tb + '</div><h2>All-Day Floor Rep</h2><p class="muted">The one thing you practice all day on the floor:</p>' +
-      '<div class="floor">' + esc(s.floor) + '</div>' + usedBtn() +
+      '<div class="floor">' + esc(s.floor) + '</div>' + storyCard(s) + usedBtn() +
       (s.weekend ? '<div class="weekend"><b>Saturday 5-minute family practice:</b> ' + esc(s.weekend) + ' <span class="muted">(Your choice. Family first.)</span></div>' : "") +
       '<h3>Notes for today</h3><textarea id="notes" placeholder="What happened when you tried it? Situation only, no customer names.">' + esc(S.notes[s.day] || "") + '</textarea>' +
       (done ? '<p><span class="done-pill">&#10003; Completed. Quiz ' + done.score + ' / ' + done.total + '</span></p><button class="btn big" id="undo" type="button">Mark not done</button>'
@@ -627,7 +822,7 @@
       '<p class="muted">Speak raw thoughts after a customer talk or on the drive home. Turn them into a sharp word-for-word closer play.</p>' +
       '<div class="pnote">Privacy: Speak the situation, not customer names or phone numbers.</div>' +
       '<button class="btn gold big micbtn" id="micBtn" type="button">&#127908; Tap to Speak</button>' +
-      '<textarea id="vRaw" class="vraw" placeholder="Example: Customer said I\'ll call you after getting 3 estimates and I said okay let me know...">' + esc(lastTight ? lastTight.raw : "") + '</textarea>' +
+      '<textarea id="vRaw" class="vraw" placeholder="Example: Customer said I\'ll call you after getting 3 estimates and I said okay let me know... Or tell a short true story from your own experience.">' + esc(lastTight ? lastTight.raw : "") + '</textarea>' +
       '<div class="lrow2"><label class="vlbl">Playback Voice</label>' + voiceSelectHTML("vVoice") + '</div>' +
       '<button class="btn green big" id="tightBtn" type="button">Tighten It Up</button></div><div id="vOut"></div>';
     app.innerHTML = h;

@@ -2,14 +2,14 @@
  "meta": {
   "title": "The Collision Closer 2027",
   "plays": 71,
-  "shop": "New England Collision",
-  "address": "465 Derby Ave, West Haven, CT",
-  "phone": "(203) 389-6400",
+  "shop": "Your Shop",
+  "address": "",
+  "phone": "",
   "year": 2027,
   "totalDays": 365,
   "activeDays": 313,
   "restDays": 52,
-  "built": "2026-12-17 15:35 ET",
+  "built": "2026-12-17 21:36 ET",
   "moneyNote": "Money Rank puts the habits that bring in the most money soonest at the top. Dollar ranges are rough job values at stake for ranking, not a promise of pay.",
   "rules": "Sundays are rest days. Never promise the last number until teardown is done. If they say no, stop."
  },
@@ -2233,7 +2233,7 @@
    "scenario": "Dana Rivera came in Monday with her 2021 Honda CR-V. Rear quarter and bumper, about $4,800 on the visible damage. She left saying 'I'll call you.' It's Tuesday, 9 AM.",
    "opener": "Call Dana before 10 AM, ask if anything came up since yesterday, then offer two drop-off days.",
    "script": [
-    "Dana, it's Angel at New England Collision. You probably figured I was calling to chase you on price. I'm not.",
+    "Dana, it's your writer at the shop. You probably figured I was calling to chase you on price. I'm not.",
     "I'm calling because I looked at your photos again. On a hit like yours, the brackets behind the bumper often bend, and you can't see that from outside.",
     "I'd rather you know that now than find a loose bumper on the highway. The shop is your choice, and that's printed right on the insurer's estimate.",
     "I can hold a teardown bay Tuesday at 8 AM or Wednesday at 8 AM. Which one works better for you?"
@@ -2357,7 +2357,7 @@
    "scenario": "Tom Kowalski's 2019 F-150 has a pushed-in front end, about $9,200 written. His wife was with him and they both looked nervous about the price. It's 24 hours later.",
    "opener": "Call Tom, ask what questions came up at home last night, and answer those before you offer a day.",
    "script": [
-    "Dana, it's Angel at New England Collision. You probably figured I was calling to chase you on price. I'm not.",
+    "Dana, it's your writer at the shop. You probably figured I was calling to chase you on price. I'm not.",
     "I'm calling because I looked at your photos again. On a hit like yours, the brackets behind the bumper often bend, and you can't see that from outside.",
     "I'd rather you know that now than find a loose bumper on the highway. The shop is your choice, and that's printed right on the insurer's estimate.",
     "I can hold a teardown bay Tuesday at 8 AM or Wednesday at 8 AM. Which one works better for you?"
@@ -2481,7 +2481,7 @@
    "scenario": "Priya Shah's 2022 Tesla Model 3 estimate is $11,600 for the visible damage. She said she was going to 'see what the insurance company says.' It's the next morning.",
    "opener": "Call Priya, tell her the shop is her choice and it's printed on the insurer's estimate, then offer a drop-off day for teardown.",
    "script": [
-    "Dana, it's Angel at New England Collision. You probably figured I was calling to chase you on price. I'm not.",
+    "Dana, it's your writer at the shop. You probably figured I was calling to chase you on price. I'm not.",
     "I'm calling because I looked at your photos again. On a hit like yours, the brackets behind the bumper often bend, and you can't see that from outside.",
     "I'd rather you know that now than find a loose bumper on the highway. The shop is your choice, and that's printed right on the insurer's estimate.",
     "I can hold a teardown bay Tuesday at 8 AM or Wednesday at 8 AM. Which one works better for you?"
@@ -2604,7 +2604,7 @@
    "scenario": "Jerome Wallace has not answered two calls about his 2018 Camry, $3,900 for the front bumper, headlamp and hood. It's been 72 hours.",
    "opener": "Text Jerome a heads-up that you'll call at 11, then call at 11 sharp.",
    "script": [
-    "Text: Hi, it's Angel at New England Collision. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
+    "Text: Hi, it's your writer at the shop. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
     "Call at 11 sharp: Thanks for picking up. I promised two minutes. Here's the one thing, then you decide.",
     "The number you have is from the outside. Bumpers on cars like yours often hide bent brackets. The real plan comes after teardown, and the shop is your choice.",
     "If it makes sense, I'll lock Thursday at 9. If not, just tell me straight and I'll close your file. Fair?"
@@ -2727,7 +2727,7 @@
    "scenario": "Lisa Moreno's 2020 Jeep Grand Cherokee estimate is $7,400. She works nights and sleeps until noon. It's day 3.",
    "opener": "Text Lisa that you'll call at 3 PM, after she's up, and ask if text is easier.",
    "script": [
-    "Text: Hi, it's Angel at New England Collision. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
+    "Text: Hi, it's your writer at the shop. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
     "Call at 11 sharp: Thanks for picking up. I promised two minutes. Here's the one thing, then you decide.",
     "The number you have is from the outside. Bumpers on cars like yours often hide bent brackets. The real plan comes after teardown, and the shop is your choice.",
     "If it makes sense, I'll lock Thursday at 9. If not, just tell me straight and I'll close your file. Fair?"
@@ -2850,7 +2850,7 @@
    "scenario": "Kevin O'Brien replied 'got it thanks' to your estimate photo for his 2023 Silverado, $10,800. Nothing since. It's day 3.",
    "opener": "Text Kevin a heads-up and call within the hour. Ask him if his truck got repaired yet.",
    "script": [
-    "Text: Hi, it's Angel at New England Collision. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
+    "Text: Hi, it's your writer at the shop. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.",
     "Call at 11 sharp: Thanks for picking up. I promised two minutes. Here's the one thing, then you decide.",
     "The number you have is from the outside. Bumpers on cars like yours often hide bent brackets. The real plan comes after teardown, and the shop is your choice.",
     "If it makes sense, I'll lock Thursday at 9. If not, just tell me straight and I'll close your file. Fair?"
@@ -2973,7 +2973,7 @@
    "scenario": "Rosa Delgado's 2017 Nissan Rogue, $3,200 side damage. She said her son would 'look at it.' It's been 7 days.",
    "opener": "Call Rosa, ask if the car got repaired yet, and if her son looked at it, ask what he found.",
    "script": [
-    "Hi, it's Angel at New England Collision. I'm guessing the repair either got done somewhere else or it fell to the bottom of the list. Which is it?",
+    "Hi, it's your writer at the shop. I'm guessing the repair either got done somewhere else or it fell to the bottom of the list. Which is it?",
     "If it's handled: Glad you're taken care of. I'll close your file.",
     "If not: Most people at this point tell me one thing is holding them up. What's yours?",
     "Answer that one thing, then: I can hold Monday at 8. If you'd rather close the file, that's fine too. Which one?"
@@ -3096,7 +3096,7 @@
    "scenario": "Brian Fitzgerald's 2021 Subaru Outback, $6,900 front end. He was waiting on his adjuster. One week later, no word.",
    "opener": "Call Brian, ask if the adjuster called, and offer to send the photos and repair plan to the adjuster for him.",
    "script": [
-    "Hi, it's Angel at New England Collision. I'm guessing the repair either got done somewhere else or it fell to the bottom of the list. Which is it?",
+    "Hi, it's your writer at the shop. I'm guessing the repair either got done somewhere else or it fell to the bottom of the list. Which is it?",
     "If it's handled: Glad you're taken care of. I'll close your file.",
     "If not: Most people at this point tell me one thing is holding them up. What's yours?",
     "Answer that one thing, then: I can hold Monday at 8. If you'd rather close the file, that's fine too. Which one?"
@@ -3712,7 +3712,7 @@
    "scenario": "A 2016 Honda Accord pulls in. The driver, Carla Mendes, says 'I just want a quick look, I'm in a rush.' Bumper and fender damage.",
    "opener": "Tell Carla you'll be quick, grab her name and number first, then snap the VIN and four corners.",
    "script": [
-    "Hi, I'm Angel. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
+    "Hi, I'm your writer here at the shop. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
     "Snap the VIN, odometer and four corners while you talk.",
     "Is there a claim yet? Who's the insurer?",
     "What's bugging you most about this? Write it in the notes in their exact words."
@@ -3835,7 +3835,7 @@
    "scenario": "Two walk-ins at once on a Saturday. One is a 2019 Highlander with a door dent, the other a 2015 Civic with a crushed rear.",
    "opener": "Start a workfile on each, name and number first, before you go deep on either one.",
    "script": [
-    "Hi, I'm Angel. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
+    "Hi, I'm your writer here at the shop. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
     "Snap the VIN, odometer and four corners while you talk.",
     "Is there a claim yet? Who's the insurer?",
     "What's bugging you most about this? Write it in the notes in their exact words."
@@ -3959,7 +3959,7 @@
    "scenario": "Hector Ruiz walks in with no car. He says his 2021 Ram is at home, 'it's drivable but ugly.'",
    "opener": "Open a workfile anyway with Hector's name, number and insurer, and book a time for him to bring the truck.",
    "script": [
-    "Hi, I'm Angel. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
+    "Hi, I'm your writer here at the shop. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you?",
     "Snap the VIN, odometer and four corners while you talk.",
     "Is there a claim yet? Who's the insurer?",
     "What's bugging you most about this? Write it in the notes in their exact words."
@@ -4082,7 +4082,7 @@
    "scenario": "A caller says 'A deer hit my Equinox on Route 34, how much?' and sounds shaky.",
    "opener": "Ask if everyone is OK first, get the caller's name and number, then open the workfile.",
    "script": [
-    "Thanks for calling New England Collision, this is Angel. Let me grab your name and cell in case we get cut off.",
+    "Thanks for calling, this is your writer at the shop. Let me grab your name and cell in case we get cut off.",
     "Here's how I can help in two minutes: I'll get the basics, you text me a few photos, and we set a time for a real look.",
     "What's the car, and what happened? Is there a claim yet?",
     "I have 10 AM or 2 PM tomorrow. Which works?"
@@ -4205,7 +4205,7 @@
    "scenario": "An agent from a local insurance agency calls to send over a client with a 2022 Kia Telluride.",
    "opener": "Get the client's name and number from the agent, open the workfile, and thank the agent by name.",
    "script": [
-    "Thanks for calling New England Collision, this is Angel. Let me grab your name and cell in case we get cut off.",
+    "Thanks for calling, this is your writer at the shop. Let me grab your name and cell in case we get cut off.",
     "Here's how I can help in two minutes: I'll get the basics, you text me a few photos, and we set a time for a real look.",
     "What's the car, and what happened? Is there a claim yet?",
     "I have 10 AM or 2 PM tomorrow. Which works?"
@@ -4328,7 +4328,7 @@
    "scenario": "A caller on speaker in a loud car says 'Just give me a ballpark, I'm driving.'",
    "opener": "Get the name and number, offer to text for photos when they're parked, and book a look.",
    "script": [
-    "Thanks for calling New England Collision, this is Angel. Let me grab your name and cell in case we get cut off.",
+    "Thanks for calling, this is your writer at the shop. Let me grab your name and cell in case we get cut off.",
     "Here's how I can help in two minutes: I'll get the basics, you text me a few photos, and we set a time for a real look.",
     "What's the car, and what happened? Is there a claim yet?",
     "I have 10 AM or 2 PM tomorrow. Which works?"
@@ -4451,7 +4451,7 @@
    "scenario": "Four photos come in from Jasmine Tran of her 2020 Mazda CX-5: a cracked rear bumper and a broken tail lamp.",
    "opener": "Open a workfile for Jasmine, save the four photos, then reply with two visit times.",
    "script": [
-    "Thanks for the photos. I'm Angel at New England Collision. I opened a file for you.",
+    "Thanks for the photos. I'm your writer at the shop. I opened a file for you.",
     "From these I can see the bumper and lamp. Photos can't see the brackets and sensors behind them, and that's where surprise costs hide.",
     "A 15-minute look gives you a real written estimate.",
     "I have 10 AM or 2 PM tomorrow. Which is better?"
@@ -4574,7 +4574,7 @@
    "scenario": "A man texts one blurry photo at 8 PM: 'how much is this'. No name.",
    "opener": "Reply with your name, ask for his name and a clear photo, and offer two times tomorrow.",
    "script": [
-    "Thanks for the photos. I'm Angel at New England Collision. I opened a file for you.",
+    "Thanks for the photos. I'm your writer at the shop. I opened a file for you.",
     "From these I can see the bumper and lamp. Photos can't see the brackets and sensors behind them, and that's where surprise costs hide.",
     "A 15-minute look gives you a real written estimate.",
     "I have 10 AM or 2 PM tomorrow. Which is better?"
@@ -11267,10 +11267,10 @@
      "options": [
       "Tell them they can go anywhere and wait",
       "Say 'I'll call you' and wait for them to reach out",
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
      ],
      "answer": 2,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11286,7 +11286,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 240,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11304,7 +11304,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11325,7 +11325,7 @@
     {
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Stop once they say yes, the job is done",
       "Lower the price so the yes feels safer"
      ],
@@ -11390,11 +11390,11 @@
      "q": "You made the play. What is the Go One Better move?",
      "options": [
       "Tell them they can go anywhere and wait",
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Say 'I'll call you' and wait for them to reach out"
      ],
      "answer": 1,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11410,7 +11410,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 239,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11428,7 +11428,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11450,7 +11450,7 @@
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
       "Stop once they say yes, the job is done",
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Lower the price so the yes feels safer"
      ],
      "answer": 1,
@@ -11512,12 +11512,12 @@
     {
      "q": "You made the play. What is the Go One Better move?",
      "options": [
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Say 'I'll call you' and wait for them to reach out",
       "Tell them they can go anywhere and wait"
      ],
      "answer": 0,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11533,7 +11533,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 238,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11551,7 +11551,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11573,7 +11573,7 @@
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
       "Stop once they say yes, the job is done",
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Lower the price so the yes feels safer"
      ],
      "answer": 1,
@@ -11637,10 +11637,10 @@
      "options": [
       "Tell them they can go anywhere and wait",
       "Say 'I'll call you' and wait for them to reach out",
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
      ],
      "answer": 2,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11656,7 +11656,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 237,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11674,7 +11674,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11695,7 +11695,7 @@
     {
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Lower the price so the yes feels safer",
       "Stop once they say yes, the job is done"
      ],
@@ -11760,10 +11760,10 @@
      "options": [
       "Tell them they can go anywhere and wait",
       "Say 'I'll call you' and wait for them to reach out",
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
      ],
      "answer": 2,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11779,7 +11779,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 236,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11797,7 +11797,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11818,7 +11818,7 @@
     {
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Lower the price so the yes feels safer",
       "Stop once they say yes, the job is done"
      ],
@@ -11883,10 +11883,10 @@
      "options": [
       "Say 'I'll call you' and wait for them to reach out",
       "Tell them they can go anywhere and wait",
-      "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+      "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
      ],
      "answer": 2,
-     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call."
+     "explain": "Good is: Tell them they can go anywhere and wait. Master closers go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call."
     },
     {
      "q": "Where is the customer's right to choose printed?",
@@ -11902,7 +11902,7 @@
    "floor": "Find the 'right to choose' line on one insurer estimate today so you can point to it fast.",
    "moneyScore": 235,
    "principle": "Reactance + Right to Choose",
-   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+   "go_one_better": "Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
    "psychology": "Reactance. When people feel pushed, they push back to protect their freedom. Giving them the choice, or offering to close the file, removes the push. In this play: People push back when they feel told what to do. Reminding them the choice is theirs, by law, flips the pressure off you and onto the steer.",
    "psyName": "Reactance",
    "deep_dive": [
@@ -11920,7 +11920,7 @@
     },
     {
      "h": "Second-order move",
-     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
+     "t": "Most writers stop at: Tell them they can go anywhere and wait. Go one better: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call. The second move is what turns a yes into a booked car that actually shows up."
     },
     {
      "h": "Collision counter breakdown",
@@ -11941,7 +11941,7 @@
     {
      "q": "The customer just agreed. What separates a master closer from a good one here?",
      "options": [
-      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing New England Collision.' Then book the drop-off on the same call.",
+      "Make the second move right away: Offer to call the insurer with them right now and say the words: 'I'm choosing your shop.' Then book the drop-off on the same call.",
       "Stop once they say yes, the job is done",
       "Lower the price so the yes feels safer"
      ],
@@ -11966,7 +11966,7 @@
    "scenario": "A 2019 Chevy Traverse comes in on a tow at 7:40 AM after a crash last night. Owner is Melissa Grant.",
    "opener": "Call Melissa before 8:40 AM, ask how she is, and tell her the car is safe here.",
    "script": [
-    "Hi, it's Angel at New England Collision. Your car came in on the tow truck. How are you doing?",
+    "Hi, it's your writer at the shop. Your car came in on the tow truck. How are you doing?",
     "Your car is safe here. I've taken photos.",
     "Here's what happens next: we start a file with your insurer and get you a rental if you need one.",
     "Can I get your OK to start?"
@@ -12090,7 +12090,7 @@
    "scenario": "A tow driver you know drops off a 2020 Jeep Cherokee and says 'the owner is still at the hospital.'",
    "opener": "Thank the tow driver, call the owner gently, and keep the call short and kind.",
    "script": [
-    "Hi, it's Angel at New England Collision. Your car came in on the tow truck. How are you doing?",
+    "Hi, it's your writer at the shop. Your car came in on the tow truck. How are you doing?",
     "Your car is safe here. I've taken photos.",
     "Here's what happens next: we start a file with your insurer and get you a rental if you need one.",
     "Can I get your OK to start?"
@@ -12213,7 +12213,7 @@
    "scenario": "A 2018 Kia Soul arrives on a Saturday tow. The owner speaks mostly Spanish.",
    "opener": "Call the owner, speak slowly, use a translate app if needed, and confirm the car is safe here.",
    "script": [
-    "Hi, it's Angel at New England Collision. Your car came in on the tow truck. How are you doing?",
+    "Hi, it's your writer at the shop. Your car came in on the tow truck. How are you doing?",
     "Your car is safe here. I've taken photos.",
     "Here's what happens next: we start a file with your insurer and get you a rental if you need one.",
     "Can I get your OK to start?"
@@ -12336,7 +12336,7 @@
    "scenario": "A 2021 Toyota Tacoma tow-in. The owner's insurer already called saying they want to move it.",
    "opener": "Call the owner right away, explain the shop is their choice, and ask where they'd like it repaired.",
    "script": [
-    "Hi, it's Angel at New England Collision. Your car came in on the tow truck. How are you doing?",
+    "Hi, it's your writer at the shop. Your car came in on the tow truck. How are you doing?",
     "Your car is safe here. I've taken photos.",
     "Here's what happens next: we start a file with your insurer and get you a rental if you need one.",
     "Can I get your OK to start?"
@@ -12459,7 +12459,7 @@
    "scenario": "A 2017 BMW 3 Series comes in by tow. Nobody answers the owner's phone.",
    "opener": "Leave a short kind voicemail, send a text with your name and number, and try again in two hours.",
    "script": [
-    "Hi, it's Angel at New England Collision. Your car came in on the tow truck. How are you doing?",
+    "Hi, it's your writer at the shop. Your car came in on the tow truck. How are you doing?",
     "Your car is safe here. I've taken photos.",
     "Here's what happens next: we start a file with your insurer and get you a rental if you need one.",
     "Can I get your OK to start?"
@@ -13565,7 +13565,7 @@
    "playSteps": 6,
    "title": "Fleet and commercial accounts: one call, many cars",
    "money": "$10,000 to $50,000+ per year per account",
-   "scenario": "A car dealer in West Haven has two used cars that need bumpers before sale.",
+   "scenario": "A local car dealer has two used cars that need bumpers before sale.",
    "opener": "Give the dealer a written estimate for each and a clear ready date.",
    "script": [
     "Every day your van sits here, it's not making you money. I get that.",
@@ -13649,7 +13649,7 @@
     },
     {
      "h": "Collision counter breakdown",
-     "t": "Today's situation: A car dealer in West Haven has two used cars that need bumpers before sale. First move: Give the dealer a written estimate for each and a clear ready date. Then use Account Selling + Lifetime Value, and close on a time, never on 'let me know.'"
+     "t": "Today's situation: A local car dealer has two used cars that need bumpers before sale. First move: Give the dealer a written estimate for each and a clear ready date. Then use Account Selling + Lifetime Value, and close on a time, never on 'let me know.'"
     }
    ],
    "deep_quiz": [
@@ -28226,7 +28226,7 @@
    "scenario": "The headlamp for Karen Wu's 2021 Mazda 3 is back-ordered two weeks.",
    "opener": "Call Karen today, tell her the new date, and offer to check other suppliers.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -28350,7 +28350,7 @@
    "scenario": "A 2020 Jeep Gladiator door shell is delayed and the customer is going on vacation.",
    "opener": "Call him now, explain the delay, and plan around his trip.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -28474,7 +28474,7 @@
    "scenario": "A 2019 Kia Soul bumper arrived damaged.",
    "opener": "Call the customer first, tell her the truth and the new date.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -28597,7 +28597,7 @@
    "scenario": "A 2022 Toyota Sienna's parts are delayed and the rental is ending Friday.",
    "opener": "Call the customer and help extend the rental before Friday.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -28720,7 +28720,7 @@
    "scenario": "A customer heard from the insurer that his car is delayed before you called.",
    "opener": "Apologize, give the facts and the new date, and set the next update time.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -28843,7 +28843,7 @@
    "scenario": "A 2018 Ram tailgate is delayed with no new date yet.",
    "opener": "Call the owner, say you don't have a date yet, and when you'll call next.",
    "script": [
-    "Hi, it's Angel. I want to give you a heads-up before you hear it anywhere else.",
+    "Hi, it's your writer here at the shop. I want to give you a heads-up before you hear it anywhere else.",
     "The door part is delayed. The new date we have is Thursday.",
     "Here's what I'm doing: I'm checking other suppliers and I'll call you Wednesday at 10 AM with an update, either way.",
     "Do you need help extending your rental?"
@@ -37346,7 +37346,7 @@
     "Before you go, let me show you the work.",
     "Here's the door we replaced, the blend on the fender, and the new clips.",
     "Here's your scan report, all clear.",
-    "Any questions? If anything ever feels off, call me at (203) 389-6400."
+    "Any questions? If anything ever feels off, call me at your shop's number."
    ],
    "why": "Pickup is the last thing they remember. Walk the car with them, show the repaired areas, open the doors, and say what you did. A great pickup turns one job into many.",
    "avg": {
@@ -37469,7 +37469,7 @@
     "Before you go, let me show you the work.",
     "Here's the door we replaced, the blend on the fender, and the new clips.",
     "Here's your scan report, all clear.",
-    "Any questions? If anything ever feels off, call me at (203) 389-6400."
+    "Any questions? If anything ever feels off, call me at your shop's number."
    ],
    "why": "Pickup is the last thing they remember. Walk the car with them, show the repaired areas, open the doors, and say what you did. A great pickup turns one job into many.",
    "avg": {
@@ -37592,7 +37592,7 @@
     "Before you go, let me show you the work.",
     "Here's the door we replaced, the blend on the fender, and the new clips.",
     "Here's your scan report, all clear.",
-    "Any questions? If anything ever feels off, call me at (203) 389-6400."
+    "Any questions? If anything ever feels off, call me at your shop's number."
    ],
    "why": "Pickup is the last thing they remember. Walk the car with them, show the repaired areas, open the doors, and say what you did. A great pickup turns one job into many.",
    "avg": {
@@ -37715,7 +37715,7 @@
     "Before you go, let me show you the work.",
     "Here's the door we replaced, the blend on the fender, and the new clips.",
     "Here's your scan report, all clear.",
-    "Any questions? If anything ever feels off, call me at (203) 389-6400."
+    "Any questions? If anything ever feels off, call me at your shop's number."
    ],
    "why": "Pickup is the last thing they remember. Walk the car with them, show the repaired areas, open the doors, and say what you did. A great pickup turns one job into many.",
    "avg": {
@@ -37838,7 +37838,7 @@
     "Before you go, let me show you the work.",
     "Here's the door we replaced, the blend on the fender, and the new clips.",
     "Here's your scan report, all clear.",
-    "Any questions? If anything ever feels off, call me at (203) 389-6400."
+    "Any questions? If anything ever feels off, call me at your shop's number."
    ],
    "why": "Pickup is the last thing they remember. Walk the car with them, show the repaired areas, open the doors, and say what you did. A great pickup turns one job into many.",
    "avg": {
@@ -38575,7 +38575,7 @@
    "opener": "Give her two cards and offer to call her sister if she'd like.",
    "script": [
     "If anyone you know ever needs us, here are two cards.",
-    "Tell them to ask for Angel.",
+    "Tell them to ask for me by name.",
     "The shop is always their choice, even with insurance.",
     "Thank you for trusting us."
    ],
@@ -38585,7 +38585,7 @@
     "result": "No ask, no referrals."
    },
    "best": {
-    "say": "Here are two cards. Tell them to ask for Angel.",
+    "say": "Here are two cards. Tell them to ask for me by name.",
     "result": "Easy for them to send people."
    },
    "quiz": [
@@ -38630,7 +38630,7 @@
      "explain": "Easy to pass along."
     }
    ],
-   "floor": "Hand two cards to every happy pickup today and say 'ask for Angel.'",
+   "floor": "Hand two cards to every happy pickup today and say 'ask for me by name.'",
    "moneyScore": 18,
    "principle": "Social Proof + Specific Ask",
    "go_one_better": "Hand them two cards and ask, 'Who's the first person you'd give one to?' Write the name down.",
@@ -38647,7 +38647,7 @@
     },
     {
      "h": "The master move",
-     "t": "Master closers say: “Here are two cards. Tell them to ask for Angel.” Easy for them to send people."
+     "t": "Master closers say: “Here are two cards. Tell them to ask for me by name.” Easy for them to send people."
     },
     {
      "h": "Second-order move",
@@ -38699,7 +38699,7 @@
    "opener": "Give him a few cards and ask if his crew ever needs body work.",
    "script": [
     "If anyone you know ever needs us, here are two cards.",
-    "Tell them to ask for Angel.",
+    "Tell them to ask for me by name.",
     "The shop is always their choice, even with insurance.",
     "Thank you for trusting us."
    ],
@@ -38709,7 +38709,7 @@
     "result": "No ask, no referrals."
    },
    "best": {
-    "say": "Here are two cards. Tell them to ask for Angel.",
+    "say": "Here are two cards. Tell them to ask for me by name.",
     "result": "Easy for them to send people."
    },
    "quiz": [
@@ -38754,7 +38754,7 @@
      "explain": "Easy to pass along."
     }
    ],
-   "floor": "Hand two cards to every happy pickup today and say 'ask for Angel.'",
+   "floor": "Hand two cards to every happy pickup today and say 'ask for me by name.'",
    "moneyScore": 17,
    "principle": "Social Proof + Specific Ask",
    "go_one_better": "Hand them two cards and ask, 'Who's the first person you'd give one to?' Write the name down.",
@@ -38771,7 +38771,7 @@
     },
     {
      "h": "The master move",
-     "t": "Master closers say: “Here are two cards. Tell them to ask for Angel.” Easy for them to send people."
+     "t": "Master closers say: “Here are two cards. Tell them to ask for me by name.” Easy for them to send people."
     },
     {
      "h": "Second-order move",
@@ -38822,7 +38822,7 @@
    "opener": "Give her two cards and tell her to share with friends who drive.",
    "script": [
     "If anyone you know ever needs us, here are two cards.",
-    "Tell them to ask for Angel.",
+    "Tell them to ask for me by name.",
     "The shop is always their choice, even with insurance.",
     "Thank you for trusting us."
    ],
@@ -38832,7 +38832,7 @@
     "result": "No ask, no referrals."
    },
    "best": {
-    "say": "Here are two cards. Tell them to ask for Angel.",
+    "say": "Here are two cards. Tell them to ask for me by name.",
     "result": "Easy for them to send people."
    },
    "quiz": [
@@ -38877,7 +38877,7 @@
      "explain": "Easy to pass along."
     }
    ],
-   "floor": "Hand two cards to every happy pickup today and say 'ask for Angel.'",
+   "floor": "Hand two cards to every happy pickup today and say 'ask for me by name.'",
    "moneyScore": 16,
    "principle": "Social Proof + Specific Ask",
    "go_one_better": "Hand them two cards and ask, 'Who's the first person you'd give one to?' Write the name down.",
@@ -38894,7 +38894,7 @@
     },
     {
      "h": "The master move",
-     "t": "Master closers say: “Here are two cards. Tell them to ask for Angel.” Easy for them to send people."
+     "t": "Master closers say: “Here are two cards. Tell them to ask for me by name.” Easy for them to send people."
     },
     {
      "h": "Second-order move",
@@ -38945,7 +38945,7 @@
    "opener": "Give him a few cards and thank him sincerely.",
    "script": [
     "If anyone you know ever needs us, here are two cards.",
-    "Tell them to ask for Angel.",
+    "Tell them to ask for me by name.",
     "The shop is always their choice, even with insurance.",
     "Thank you for trusting us."
    ],
@@ -38955,7 +38955,7 @@
     "result": "No ask, no referrals."
    },
    "best": {
-    "say": "Here are two cards. Tell them to ask for Angel.",
+    "say": "Here are two cards. Tell them to ask for me by name.",
     "result": "Easy for them to send people."
    },
    "quiz": [
@@ -39000,7 +39000,7 @@
      "explain": "Easy to pass along."
     }
    ],
-   "floor": "Hand two cards to every happy pickup today and say 'ask for Angel.'",
+   "floor": "Hand two cards to every happy pickup today and say 'ask for me by name.'",
    "moneyScore": 15,
    "principle": "Social Proof + Specific Ask",
    "go_one_better": "Hand them two cards and ask, 'Who's the first person you'd give one to?' Write the name down.",
@@ -39017,7 +39017,7 @@
     },
     {
      "h": "The master move",
-     "t": "Master closers say: “Here are two cards. Tell them to ask for Angel.” Easy for them to send people."
+     "t": "Master closers say: “Here are two cards. Tell them to ask for me by name.” Easy for them to send people."
     },
     {
      "h": "Second-order move",
@@ -39068,7 +39068,7 @@
    "opener": "Give him cards for other drivers he knows.",
    "script": [
     "If anyone you know ever needs us, here are two cards.",
-    "Tell them to ask for Angel.",
+    "Tell them to ask for me by name.",
     "The shop is always their choice, even with insurance.",
     "Thank you for trusting us."
    ],
@@ -39078,7 +39078,7 @@
     "result": "No ask, no referrals."
    },
    "best": {
-    "say": "Here are two cards. Tell them to ask for Angel.",
+    "say": "Here are two cards. Tell them to ask for me by name.",
     "result": "Easy for them to send people."
    },
    "quiz": [
@@ -39123,7 +39123,7 @@
      "explain": "Easy to pass along."
     }
    ],
-   "floor": "Hand two cards to every happy pickup today and say 'ask for Angel.'",
+   "floor": "Hand two cards to every happy pickup today and say 'ask for me by name.'",
    "moneyScore": 14,
    "principle": "Social Proof + Specific Ask",
    "go_one_better": "Hand them two cards and ask, 'Who's the first person you'd give one to?' Write the name down.",
@@ -39140,7 +39140,7 @@
     },
     {
      "h": "The master move",
-     "t": "Master closers say: “Here are two cards. Tell them to ask for Angel.” Easy for them to send people."
+     "t": "Master closers say: “Here are two cards. Tell them to ask for me by name.” Easy for them to send people."
     },
     {
      "h": "Second-order move",
@@ -39187,11 +39187,11 @@
    "playSteps": 4,
    "title": "Agents, tow drivers and mechanics: the 3-part visit",
    "money": "$500 to $5,000+ per partner per year",
-   "scenario": "Tuesday afternoon visit to an independent insurance agency down Derby Ave. The agent, Pam, has never sent you a car.",
+   "scenario": "Tuesday afternoon visit to an independent insurance agency down the street. The agent, Pam, has never sent you a car.",
    "opener": "Lead with 'the shop is your client's choice' and ask to put the number in her phone.",
    "script": [
     "Agents: The shop is your client's choice. When they ask you, just hand them our card.",
-    "Dealers, mechanics, tow drivers: We've been on Derby Ave since 1996. When you send someone here, it doesn't come back on you.",
+    "Dealers, mechanics, tow drivers: We've been serving local drivers for years. When you send someone here, it doesn't come back on you.",
     "Learn one personal thing and write it down for next time.",
     "Can I put our number in your phone so it's there when someone calls you?"
    ],
@@ -39271,7 +39271,7 @@
     },
     {
      "h": "Collision counter breakdown",
-     "t": "Today's situation: Tuesday afternoon visit to an independent insurance agency down Derby Ave. The agent, Pam, has never sent you a car. First move: Lead with 'the shop is your client's choice' and ask to put the number in her phone. Then use Reciprocity (Give Before You Ask), and close on a time, never on 'let me know.'"
+     "t": "Today's situation: Tuesday afternoon visit to an independent insurance agency down the street. The agent, Pam, has never sent you a car. First move: Lead with 'the shop is your client's choice' and ask to put the number in her phone. Then use Reciprocity (Give Before You Ask), and close on a time, never on 'let me know.'"
     }
    ],
    "deep_quiz": [
@@ -39311,10 +39311,10 @@
    "title": "Agents, tow drivers and mechanics: the 3-part visit",
    "money": "$500 to $5,000+ per partner per year",
    "scenario": "A tow driver you see at the gas station most mornings takes his collision tows to a program shop across town.",
-   "opener": "Tell him since 1996 on Derby Ave, it won't come back on him, and learn one personal thing.",
+   "opener": "Tell him for years in this community, it won't come back on him, and learn one personal thing.",
    "script": [
     "Agents: The shop is your client's choice. When they ask you, just hand them our card.",
-    "Dealers, mechanics, tow drivers: We've been on Derby Ave since 1996. When you send someone here, it doesn't come back on you.",
+    "Dealers, mechanics, tow drivers: We've been serving local drivers for years. When you send someone here, it doesn't come back on you.",
     "Learn one personal thing and write it down for next time.",
     "Can I put our number in your phone so it's there when someone calls you?"
    ],
@@ -39331,12 +39331,12 @@
     {
      "q": "In today's scenario, what is your best first move?",
      "options": [
-      "Tell him since 1996 on Derby Ave, it won't come back on him, and learn one personal thing.",
+      "Tell him for years in this community, it won't come back on him, and learn one personal thing.",
       "Visit once and never return",
       "Trash other shops"
      ],
      "answer": 0,
-     "explain": "Best move: Tell him since 1996 on Derby Ave, it won't come back on him, and learn one personal thing."
+     "explain": "Best move: Tell him for years in this community, it won't come back on him, and learn one personal thing."
     },
     {
      "q": "Which sales principle drives today's play?",
@@ -39394,7 +39394,7 @@
     },
     {
      "h": "Collision counter breakdown",
-     "t": "Today's situation: A tow driver you see at the gas station most mornings takes his collision tows to a program shop across town. First move: Tell him since 1996 on Derby Ave, it won't come back on him, and learn one personal thing. Then use Reciprocity (Give Before You Ask), and close on a time, never on 'let me know.'"
+     "t": "Today's situation: A tow driver you see at the gas station most mornings takes his collision tows to a program shop across town. First move: Tell him for years in this community, it won't come back on him, and learn one personal thing. Then use Reciprocity (Give Before You Ask), and close on a time, never on 'let me know.'"
     }
    ],
    "deep_quiz": [
@@ -39438,7 +39438,7 @@
    "opener": "Lead with what it does for his customers and put the number in his phone.",
    "script": [
     "Agents: The shop is your client's choice. When they ask you, just hand them our card.",
-    "Dealers, mechanics, tow drivers: We've been on Derby Ave since 1996. When you send someone here, it doesn't come back on you.",
+    "Dealers, mechanics, tow drivers: We've been serving local drivers for years. When you send someone here, it doesn't come back on you.",
     "Learn one personal thing and write it down for next time.",
     "Can I put our number in your phone so it's there when someone calls you?"
    ],
@@ -39561,7 +39561,7 @@
    "opener": "Offer a written estimate process and ask for one test car.",
    "script": [
     "Agents: The shop is your client's choice. When they ask you, just hand them our card.",
-    "Dealers, mechanics, tow drivers: We've been on Derby Ave since 1996. When you send someone here, it doesn't come back on you.",
+    "Dealers, mechanics, tow drivers: We've been serving local drivers for years. When you send someone here, it doesn't come back on you.",
     "Learn one personal thing and write it down for next time.",
     "Can I put our number in your phone so it's there when someone calls you?"
    ],
@@ -39683,7 +39683,7 @@
    "scenario": "Late October. Past customers from the spring and summer have not heard from the shop in months, and road salt starts in a few weeks.",
    "opener": "Draft a check-in text about chips and rust before salt season, for Joe's OK.",
    "script": [
-    "Hi, it's Angel at New England Collision.",
+    "Hi, it's your writer at the shop.",
     "Salt season is here. Chips to bare metal can let rust start.",
     "If you want, swing by and I'll take a quick look.",
     "No pressure. You decide, and I'll note your choice in the workfile."
@@ -39806,7 +39806,7 @@
    "scenario": "Early March. The thaw opened potholes all over Route 1 and the shop is getting calls about cracked bumpers and bent wheels.",
    "opener": "Draft a check-in about bumper and wheel damage from potholes, for Joe's OK.",
    "script": [
-    "Hi, it's Angel at New England Collision.",
+    "Hi, it's your writer at the shop.",
     "Salt season is here. Chips to bare metal can let rust start.",
     "If you want, swing by and I'll take a quick look.",
     "No pressure. You decide, and I'll note your choice in the workfile."
@@ -39929,7 +39929,7 @@
    "scenario": "Mid July. Highway construction on I-95 is kicking up stones, and three customers this week came in with fresh rock chips.",
    "opener": "Draft a check-in about rock chips, for Joe's OK.",
    "script": [
-    "Hi, it's Angel at New England Collision.",
+    "Hi, it's your writer at the shop.",
     "Salt season is here. Chips to bare metal can let rust start.",
     "If you want, swing by and I'll take a quick look.",
     "No pressure. You decide, and I'll note your choice in the workfile."
@@ -40053,7 +40053,7 @@
    "scenario": "The week before Thanksgiving. Families are about to drive long trips with small damage they've been putting off.",
    "opener": "Draft a check-in about getting small damage done before travel, for Joe's OK.",
    "script": [
-    "Hi, it's Angel at New England Collision.",
+    "Hi, it's your writer at the shop.",
     "Salt season is here. Chips to bare metal can let rust start.",
     "If you want, swing by and I'll take a quick look.",
     "No pressure. You decide, and I'll note your choice in the workfile."
@@ -40178,7 +40178,7 @@
    "scenario": "Laura Becker's tail lamp and bumper were repaired one year ago today, and she has not been back since.",
    "opener": "Draft a short one-year thank-you check-in, for Joe's OK.",
    "script": [
-    "Hi, it's Angel at New England Collision.",
+    "Hi, it's your writer at the shop.",
     "Salt season is here. Chips to bare metal can let rust start.",
     "If you want, swing by and I'll take a quick look.",
     "No pressure. You decide, and I'll note your choice in the workfile."
@@ -41081,14 +41081,14 @@
   {
    "moment": "Walk-In Greeting & Workfile",
    "play": "T1-06",
-   "script": "Hi, I'm Angel. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you? Is there a claim yet? What's bugging you most about this?",
+   "script": "Hi, I'm your writer here at the shop. I'll take a real look so you're not guessing. Can I grab your name and cell first so I don't lose you? Is there a claim yet? What's bugging you most about this?",
    "gob": "Text them a 3-photo summary and a held teardown time before they leave the lot.",
    "day": 13
   },
   {
    "moment": "Phone Lead Close",
    "play": "T1-07",
-   "script": "Thanks for calling New England Collision, this is Angel. Let me grab your name and cell in case we get cut off. I'll get the basics, you text me a few photos, and we set a time for a real look. I have 10 AM or 2 PM tomorrow. Which works?",
+   "script": "Thanks for calling, this is your writer at the shop. Let me grab your name and cell in case we get cut off. I'll get the basics, you text me a few photos, and we set a time for a real look. I have 10 AM or 2 PM tomorrow. Which works?",
    "gob": "Stay on the line until the first photo lands.",
    "day": 16
   },
@@ -41109,7 +41109,7 @@
   {
    "moment": "24-Hour Open-Job Follow-Up",
    "play": "T1-01",
-   "script": "It's Angel at New England Collision. You probably figured I was calling to chase you on price. I'm not. I looked at your photos again, and hits like yours often hide bent brackets. I can hold a teardown bay Tuesday at 8 or Wednesday at 8. Which is better?",
+   "script": "It's your writer at your shop. You probably figured I was calling to chase you on price. I'm not. I looked at your photos again, and hits like yours often hide bent brackets. I can hold a teardown bay Tuesday at 8 or Wednesday at 8. Which is better?",
    "gob": "Offer to call their insurer with them on the same call.",
    "day": 1
   },
