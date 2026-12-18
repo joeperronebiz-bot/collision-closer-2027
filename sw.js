@@ -1,5 +1,5 @@
 /* The Collision Closer 2027 service worker: app shell and lesson data cached so it opens fast on spotty shop Wi-Fi. */
-const CACHE = "closer2027-v6-full-audio";
+const CACHE = "closer2027-v7-all-71-full";
 const SHELL = ["./", "./index.html", "./styles.css", "./config.js", "./app.js", "./manifest.json", "./data/scenarios-2027.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./fonts/NGShv5HMAFg6IuGlBNMjxLsC66ZMtb8hyW62x0xwHx5QiKs2Pei4.woff2", "./fonts/NGShv5HMAFg6IuGlBNMjxLsC66ZMtb8hyW62x0xwHx5eiKs2Pei4ErM.woff2", "./fonts/NGSwv5HMAFg6IuGlBNMjxLsH8ahuQ2e8.woff2", "./fonts/NGSwv5HMAFg6IuGlBNMjxLsJ8ahuQ2e8Smg.woff2", "./fonts/aFTR7PB1QTsUX8KYvumzEY2tbYf-Vlh3uA.woff2", "./fonts/aFTR7PB1QTsUX8KYvumzEYOtbYf-Vlg.woff2", "./fonts/aFTU7PB1QTsUX8KYthSQBK6PYK3EXw.woff2", "./fonts/aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2", "./fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2", "./fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zsTjnTLgNuZ5w.woff2", "./fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2", "./fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2", "./fonts/closer-fonts.css"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
