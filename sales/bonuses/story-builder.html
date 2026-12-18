@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090A0D">
+<link rel="stylesheet" href="../fonts/closer-fonts.css">
+<title>The Counter Story Builder Card Pack | The Collision Closer 2027</title>
+<style>
+:root{
+  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;--hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
+  --bg:var(--ob);--panel:var(--c1);--panel2:var(--c3);--line:var(--hair2);
+  --bone:#F7F1EA;--muted:#A6AAB4;--laser:#FF4A3D;--cr:#9E2222;--cr2:#B82929;--cr3:#C23131;
+  --gold:var(--laser);--red:var(--cr2);--green:#22c55e;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --quote:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.backbtn,.printbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--bone);cursor:pointer}
+.printbtn{border-color:var(--gold);color:var(--gold)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--cr2);padding:4px 10px;border-radius:999px;font-weight:800;margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 12px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 28px;max-width:680px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 8px;font-size:21px;line-height:1.25;color:var(--bone)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
+.script{background:var(--panel2);font-family:var(--quote);font-style:italic;font-size:20px;line-height:1.35;border-left:4px solid var(--gold);padding:14px 16px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15.5px;color:var(--bone)}
+.script p{margin:0 0 8px}
+.script p:last-child{margin:0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.box{padding:14px;border-radius:10px;border:1px solid var(--line);background:#101217}
+.box.avg{border-color:#5C2323}
+.box.best{border-color:#265332}
+.box .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.box.avg .lbl{color:#F06565}
+.box.best .lbl{color:#69DB7C}
+.gob{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(184,41,41,.10);border:1px solid rgba(184,41,41,.40);font-size:14.5px}
+.gob b{color:var(--gold)}
+.steps{padding-left:20px;margin:10px 0 0}
+.steps li{margin-bottom:10px;color:var(--bone)}
+.foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar .backbtn,.topbar .printbtn{display:none}
+  .card,.box,.script,.gob{background:#fff;color:#111;border-color:#ccc;break-inside:avoid}
+  .lead,.foot{color:#444}
+  .badge{border:1px solid #111;background:#eee;color:#111}
+}
+
+.builder{background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:20px;margin:20px 0}
+.builder label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px}
+.builder input,.builder textarea,.builder select{width:100%;background:var(--bg);color:var(--bone);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--sans);font-size:15px}
+.builder textarea{min-height:72px;resize:vertical}
+.outbox{margin-top:16px;padding:16px;border-radius:10px;background:#0E1116;border-left:4px solid var(--gold);font-size:15.5px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">THE COLLISION CLOSER 2027 · BONUS 3</div>
+    <div style="display:flex;gap:8px">
+      <a class="backbtn" href="../index.html">Back to Offer</a>
+      <button class="printbtn" type="button" onclick="window.print()">Print Cards</button>
+    </div>
+  </div>
+
+  <span class="badge">Included Free With Your License</span>
+  <h1>The Counter Story Builder Card Pack</h1>
+  <p class="lead">Stories sell. Sell from experience. Pulling a real story from your own shop floor is a brain skill, and it gets stronger every time you practice it. Use this interactive card pack to turn your real repair stories into 3-sentence counter closers.</p>
+
+  <div class="card">
+    <div class="tag">The 3-Prompt Brain Exercise · Built Into Every Lesson</div>
+    <h2>Practice One Real Story Out Loud Right Now</h2>
+    <ol class="steps" style="list-style:none;padding-left:0">
+      <li><b>1. Recall:</b> Who is the last customer you helped with this exact situation? Picture their car, and the worried look on their face.</li>
+      <li><b>2. The Turning Point:</b> What was the one moment that customer relaxed and started to trust you? Or what happened to someone who put off the repair or took the cheap shortcut?</li>
+      <li><b>3. Say It Out Loud:</b> Start with: <em>"You know, not long ago we had a customer in the exact same spot, and here is what happened."</em> Then finish in two or three plain sentences.</li>
+    </ol>
+
+    <div class="builder">
+      <label for="situation">Pick a Counter Situation</label>
+      <select id="situation">
+        <option value="getting three estimates">"I need to get three estimates"</option>
+        <option value="being steered by their insurer">"My insurance told me to go to their shop"</option>
+        <option value="skipping a teardown on a rear bumper hit">Hidden damage behind a bumper cover</option>
+        <option value="delaying an ADAS calibration">Skipping ADAS camera calibration</option>
+        <option value="trying to shop the deductible">Deductible confusion at drop-off</option>
+      </select>
+      <label for="car">1. Real Car &amp; Worried Moment (from your own shop)</label>
+      <input id="car" type="text" placeholder="Example: a 2022 SUV with a light rear bumper tap and a worried parent">
+      <label for="turn">2. What Happened (the turning point or hidden lesson)</label>
+      <textarea id="turn" placeholder="Example: once we pulled the cover during teardown, the rebar and sensor bracket were bent two inches in. Seeing it on the lift made the whole plan clear."></textarea>
+      <label for="result">3. How It Ended for the Driver</label>
+      <input id="result" type="text" placeholder="Example: their car went back on the road safe and calibrated, and they thanked us for showing them first.">
+      <div class="outbox" id="storyOut"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="tag">Card 1 · Three Estimates</div>
+      <h2>The Teardown vs. Look Story</h2>
+      <p><b>Prompt:</b> Recall a car that looked like a small bumper job on the outside until teardown showed bent brackets or damaged sensors behind it.</p>
+      <div class="script">"You know, not long ago we had a customer in the exact same spot getting three quotes. Two shops wrote a number from the parking lot. When we pulled the cover, we found the hidden bracket damage before they ever got back on the highway."</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Card 2 · Insurer Steering</div>
+      <h2>The Right-to-Choose Story</h2>
+      <p><b>Prompt:</b> Recall a driver who thought they had to use a shop from a phone list until you showed them their choice printed on the paperwork.</p>
+      <div class="script">"You know, not long ago a driver came in worried they had to go where the phone rep pointed them. We called their insurer together right here at the counter, opened the claim in five minutes, and they got the repair done on their terms."</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Card 3 · Heavy Hit Calm</div>
+      <h2>The Family-First Plan Story</h2>
+      <p><b>Prompt:</b> Recall a shaken driver after a heavy hit who calmed down the moment you slowed down and laid out one clear step at a time.</p>
+      <div class="script">"You know, not long ago a driver stood right where you are shaking after a hard hit. We did not throw twenty terms at them. We walked through step one, handled the teardown plan, and kept them updated every step of the way."</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Card 4 · ADAS Safety</div>
+      <h2>The Camera Calibration Story</h2>
+      <p><b>Prompt:</b> Recall a job where a tiny bumper or mirror hit knocked a blind-spot or lane camera slightly off aim.</p>
+      <div class="script">"You know, not long ago a customer thought a small corner bump was only paint. A quarter inch off at the bumper can throw a safety sensor off by feet down the road. Pre-scan and calibration put their family back in a car that reacts on time."</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>The Collision Closer 2027 · Created by Joe Perrone · Perrone Strategic Systems</span>
+    <span>Commercial Shop Edition · Real Stories Beat Scripts</span>
+  </div>
+</div>
+<script>
+(function(){
+  var sit = document.getElementById("situation");
+  var car = document.getElementById("car");
+  var turn = document.getElementById("turn");
+  var res = document.getElementById("result");
+  var out = document.getElementById("storyOut");
+  function esc(str){ return str.replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function render(){
+    var s = sit.value;
+    var c = car.value.trim() || ("a customer with " + s);
+    var t = turn.value.trim() || "we slowed down, showed them what was really going on with their car, and walked through the right repair step by step";
+    var r = res.value.trim() || "they relaxed, booked the repair on the spot, and drove away knowing their family was safe";
+    out.innerHTML = "<b>Your Spoken Counter Story:</b><br>&ldquo;You know, not long ago we had " +
+      esc(c) + ", in the exact same spot, and here is what happened. " +
+      esc(t).replace(/\.?$/, ".") + " In the end, " +
+      esc(r).replace(/\.?$/, ".") + "&rdquo;";
+  }
+  [sit,car,turn,res].forEach(function(el){ el.addEventListener("input", render); el.addEventListener("change", render); });
+  render();
+})();
+</script>
+</body>
+</html>

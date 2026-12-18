@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090A0D">
+<link rel="stylesheet" href="../fonts/closer-fonts.css">
+<title>The Shop Owner's 10-Minute Morning Huddle Guide | The Collision Closer 2027</title>
+<style>
+:root{
+  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;--hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
+  --bg:var(--ob);--panel:var(--c1);--panel2:var(--c3);--line:var(--hair2);
+  --bone:#F7F1EA;--muted:#A6AAB4;--laser:#FF4A3D;--cr:#9E2222;--cr2:#B82929;--cr3:#C23131;
+  --gold:var(--laser);--red:var(--cr2);--green:#22c55e;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --quote:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.backbtn,.printbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--bone);cursor:pointer}
+.printbtn{border-color:var(--gold);color:var(--gold)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--cr2);padding:4px 10px;border-radius:999px;font-weight:800;margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 12px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 28px;max-width:680px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 8px;font-size:21px;line-height:1.25;color:var(--bone)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
+.script{background:var(--panel2);font-family:var(--quote);font-style:italic;font-size:20px;line-height:1.35;border-left:4px solid var(--gold);padding:14px 16px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15.5px;color:var(--bone)}
+.script p{margin:0 0 8px}
+.script p:last-child{margin:0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.box{padding:14px;border-radius:10px;border:1px solid var(--line);background:#101217}
+.box.avg{border-color:#5C2323}
+.box.best{border-color:#265332}
+.box .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.box.avg .lbl{color:#F06565}
+.box.best .lbl{color:#69DB7C}
+.gob{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(184,41,41,.10);border:1px solid rgba(184,41,41,.40);font-size:14.5px}
+.gob b{color:var(--gold)}
+.steps{padding-left:20px;margin:10px 0 0}
+.steps li{margin-bottom:10px;color:var(--bone)}
+.foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar .backbtn,.topbar .printbtn{display:none}
+  .card,.box,.script,.gob{background:#fff;color:#111;border-color:#ccc;break-inside:avoid}
+  .lead,.foot{color:#444}
+  .badge{border:1px solid #111;background:#eee;color:#111}
+}
+
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+@media(max-width:640px){.timer{grid-template-columns:1fr 1fr}}
+.tbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.tbox .min{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--gold)}
+.tbox .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">THE COLLISION CLOSER 2027 · BONUS 2</div>
+    <div style="display:flex;gap:8px">
+      <a class="backbtn" href="../index.html">Back to Offer</a>
+      <button class="printbtn" type="button" onclick="window.print()">Print Guide</button>
+    </div>
+  </div>
+
+  <span class="badge">Included Free With Your License</span>
+  <h1>The Shop Owner's 10-Minute Morning Huddle Guide</h1>
+  <p class="lead">You do not have two hours a day for classroom training. Neither does your team. This 10-minute huddle format lets you run one play from The Collision Closer 2027 every morning before the phones start ringing.</p>
+
+  <div class="card">
+    <div class="tag">The 10-Minute Clock · Zero Fluff</div>
+    <h2>Four Tight Blocks Before the First Customer Walks In</h2>
+    <div class="timer">
+      <div class="tbox"><div class="min">0:00-1:30</div><div class="lbl">Play the 60s Briefing</div></div>
+      <div class="tbox"><div class="min">1:30-4:30</div><div class="lbl">Average vs. Master</div></div>
+      <div class="tbox"><div class="min">4:30-8:00</div><div class="lbl">1 Live Rep Out Loud</div></div>
+      <div class="tbox"><div class="min">8:00-10:00</div><div class="lbl">Pick 1 Real Customer</div></div>
+    </div>
+    <ol class="steps">
+      <li><b>Minutes 0 to 1:30 - Listen Together:</b> Put the phone on speaker at the front counter and play today's 60-Second Briefing narrated by Eric. Everyone hears the same situation and the same dollar band at stake.</li>
+      <li><b>Minutes 1:30 to 4:30 - Contrast the Talk Tracks:</b> Read the Average-Writer line out loud first, then the Master-Closer line. Ask the team one question: "What changed in how the customer feels?"</li>
+      <li><b>Minutes 4:30 to 8:00 - One Live Rep Out Loud:</b> Have one writer or estimator say the Master-Closer line out loud in their own natural words. Never read it like a robot. Say it the way you would talk to your own family.</li>
+      <li><b>Minutes 8:00 to 10:00 - Attach It to a Real Car:</b> Look at today's open estimates or walk-in schedule. Name one real customer on the board who needs today's play before lunch.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="tag">Owner Leadership Questions · Question-Based Coaching</div>
+    <h2>Four Questions That Build Closers Without Lecturing</h2>
+    <p>Lecturing makes good people tune out. Ask these four questions during the huddle and let your team own the answer:</p>
+    <div class="script">
+      <p><b>1.</b> "If that customer were your own sister or brother standing at the counter, what would you make sure they knew before they left?"</p>
+      <p><b>2.</b> "Which open estimate on our board right now is sitting quiet because we ended on 'let me know' instead of two real times?"</p>
+      <p><b>3.</b> "What is the real worry the customer has not said out loud yet?"</p>
+      <p><b>4.</b> "What true story from our own bay last month matches the exact car coming in at 9 AM?"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tag">The 10 AM Scoreboard · What Gets Measured Gets Moved</div>
+    <h2>The 3-Line Daily Check-In</h2>
+    <p>Do not bury your writers in paperwork. Ask for one 3-line summary by 10 AM each morning after open-estimate calls finish:</p>
+    <div class="script">
+      <p><b>Line 1:</b> Dollars booked onto the schedule today.</p>
+      <p><b>Line 2:</b> Dollars with an exact next decision call locked on the calendar.</p>
+      <p><b>Line 3:</b> Dollars cleanly closed out (plus the one-line reason why).</p>
+    </div>
+    <div class="gob"><b>Weekly Rhythm:</b> Have each writer listen to the Full Narrated Lesson on their drive in (5 to 7 minutes hands-free with Back 30s and call-safe auto-resume), then run the 10-minute counter huddle together at 7:45 AM.</div>
+  </div>
+
+  <div class="foot">
+    <span>The Collision Closer 2027 · Created by Joe Perrone · Perrone Strategic Systems</span>
+    <span>Commercial Shop Edition · 10 Minutes a Day</span>
+  </div>
+</div>
+</body>
+</html>
