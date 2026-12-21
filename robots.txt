@@ -1,0 +1,25 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: *
+Allow: /
+Disallow: /dee-masterclass/
+
+Sitemap: https://collisioncloser.com/sitemap.xml
