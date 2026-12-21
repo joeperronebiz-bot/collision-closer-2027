@@ -370,6 +370,10 @@ h3{letter-spacing:-.015em}
 .qs-upgrade .cta-row{justify-content:center}
 @media(max-width:760px){.fs-grid,.qs-cols{grid-template-columns:1fr}.fs-card,.qs-sheet{padding:20px 16px}.qs-print{width:100%}.fs-actions .btn{width:100%}.qs-upgrade{padding:20px 16px}.qs-upgrade .btn{width:100%}}
 #free-scripts,.qs-unlocked{scroll-margin-top:84px}
+.hero-diag{list-style:none;counter-reset:hd;margin:18px 0 4px;padding:0;display:grid;gap:8px}
+.hero-diag li{counter-increment:hd;position:relative;padding:10px 12px 10px 40px;border:1px solid rgba(247,241,234,.18);border-radius:12px;background:rgba(247,241,234,.03);font-size:15.5px;line-height:1.4;color:#D9D5CF}
+.hero-diag li::before{content:counter(hd);position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;background:#B82929;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+@media(max-width:520px){.hero h1{font-size:clamp(28px,8.2vw,36px);line-height:1.06}.hero-diag li{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -398,18 +402,24 @@ h3{letter-spacing:-.015em}
     <div class="hero-grid">
       <div>
         <span class="eyebrow">For Estimators, Writers &amp; Technicians Investing in Themselves in 2027</span>
-        <h1>Want to Turn an Estimator <span class="hero-accent">Into a Closer?</span></h1>
-        <p class="sublead">Start with yourself. If you write estimates, work the counter, or turn wrenches and want to become a better salesperson in 2027, this is the exact 71-play training Joe Perrone uses in his own shop. And when a warm customer walks out saying "I'll call you," you will know exactly what to say next.</p>
+        <h1>How many $3,500 estimates walked out your front door this week saying &ldquo;I&rsquo;ll call you&rdquo; and drove straight to <span class="hero-accent">your competitor?</span></h1>
+        <p class="sublead">The exact 71 word-for-word counter plays Joe Perrone uses in his own shop ($35 million in career auto body repair sales) so your writers close warm walk-ins without sounding pushy. Solo Closer Pass ($197) or Whole-Shop License ($497).</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#offer">Choose Your License ($197 Solo / $497 Whole-Shop)</a>
+          <a class="btn btn-secondary" href="#calculator">Calculate Your Lost Revenue</a>
+        </div>
+        <p class="free-link-row"><a class="free-link" href="#free-scripts">Grab 3 Free Counter Scripts First -&gt;</a></p>
 
         <div class="audit-box">
           <strong>Let us get the elephant out of the room first.</strong> You probably figured this is another slick sales course built by a guru who never wrote an estimate, never argued a P-page with an adjuster, and never stood in a cold shop bay. It is not. This is the exact 71-play training Joe Perrone uses in his own shop for his own team after selling $35 million in auto body repair.
         </div>
 
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#offer">Choose Your 2027 License</a>
-          <a class="btn btn-secondary" href="#calculator">Calculate Your Lost Revenue</a>
-        </div>
-        <p class="free-link-row"><a class="free-link" href="#free-scripts">Not ready to buy yet? Grab 3 Free Counter Scripts first -&gt;</a></p>
+        <ol class="hero-diag">
+          <li>When a customer says &ldquo;I need 3 estimates,&rdquo; does your writer hand them a piece of paper and wave goodbye?</li>
+          <li>How much booked work is sitting dead on your open-estimate list right now?</li>
+          <li>What happens to your monthly revenue if your team closes just TWO extra cars a month using word-for-word plays?</li>
+        </ol>
 
         <div class="trust-pills">
           <span class="pill"><b>71</b> Money-Ladder Plays</span>
@@ -652,7 +662,6 @@ h3{letter-spacing:-.015em}
     </div>
   </div>
 </section>
-
 
 <section id="lineage">
   <div class="wrap">

@@ -92,8 +92,10 @@
     var note = t.preview === "before" ? "Training starts Friday, January 1, 2027. Start with Day 1 now." : (e.type === "rest" ? "Sunday rest day. Family first." : "");
     var h = '<section class="cover" id="cover">' +
       '<div class="eyebrow">' + esc(M.shopName || "") + ' &middot; ' + esc(M.edition || "") + '</div>' +
-      '<h1 class="hero">The Collision<br>Closer <span>2027</span></h1>' +
-      '<p class="sub">One scenario all day, ranked from most money to least. 71 master plays. ' + esc(M.builtFor || "") + '</p>' +
+      '<h1 class="hero cover-h1">Customer standing at your counter right now? Pull the exact word-for-word response <span>in 3 seconds.</span></h1>' +
+      '<p class="sub">Add Closer 2027 to your phone home screen for instant offline access to all 71 counter plays, even on weak shop Wi-Fi.</p>' +
+      '<ol class="cover-diag"><li>Customer asking for 3 estimates, balking at their deductible, or repeating what the insurer told them?</li><li>Want the exact calm words on your screen before the pause gets awkward?</li><li>Tap once below so every play sits one thumb-tap away all day.</li></ol>' +
+      '<button class="btn gold big cover-install" id="coverInstall" type="button">Install Closer 2027 on My Phone (1 Tap)</button>' +
       '<div class="pills"><span class="pill">313 Days</span><span class="pill">71 Master Plays</span><span class="pill">Done: <b id="coverDone">' + n + '</b> / 313</span></div>' +
       (note ? '<div class="banner">' + note + '</div>' : "") +
       '<button class="btn gold big" id="startToday" type="button">Start Today\'s 5-Minute Lesson</button>' +
@@ -106,6 +108,8 @@
     on("startToday", function () { cur = { entry: target, preview: t.preview, picked: false }; step = 0; deepOpen = false; view = "today"; render(); });
     on("toLadder2", function () { go("ladder"); });
     on("install2", function () { modal.hidden = false; });
+    on("coverInstall", function () { if (deferredPrompt) { deferredPrompt.prompt(); } else { modal.hidden = false; } });
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) { var ci = $("coverInstall"); if (ci) ci.hidden = true; }
   }
 
   /* ---------- Lesson Audio Player: Full Lesson + 60s Briefing, Back 30s, call-safe place saving ---------- */

@@ -324,6 +324,19 @@ h3{letter-spacing:-.015em}
 .pp-top{padding:34px 0 0;text-align:center}
 .pp-top img{width:84px;height:84px;border-radius:14px;margin:0 auto 12px;border:1px solid rgba(184,41,41,.45)}
 @media(max-width:520px){.nav .logo{font-size:12.5px;gap:8px}.nav .logo img{width:34px;height:34px}.nav .nav-cta{font-size:12px;padding:8px 11px}.nav-in{padding:10px 14px}}
+/* Sizzling-burger hero (Dec 21, 2026) */
+.fs-hero{padding:22px 0 6px;text-align:left;max-width:860px}
+.fs-hero-logo{width:64px;height:64px;border-radius:12px;margin:0 0 14px;border:1px solid rgba(184,41,41,.45)}
+.fs-hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;font-weight:900;margin:8px 0 12px;color:var(--bone);letter-spacing:-.02em;overflow-wrap:break-word}
+.fs-hero-sub{font-size:17px;line-height:1.5;color:var(--body2);margin:0 0 14px}
+.fs-diag{list-style:none;counter-reset:fd;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.fs-diag li{counter-increment:fd;position:relative;padding:10px 12px 10px 40px;border:1px solid var(--hair2);border-radius:12px;background:rgba(247,241,234,.03);font-size:15.5px;line-height:1.4;color:var(--body2)}
+.fs-diag li::before{content:counter(fd);position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;background:#B82929;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fs-hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.fs-logo-print{display:none}
+.qs-upgrade{scroll-margin-top:84px}
+@media(max-width:760px){.fs-hero-cta .btn{width:100%;text-align:center}}
+@media print{.fs-logo-print{display:block}}
 </style>
 </head>
 <body>
@@ -333,7 +346,22 @@ h3{letter-spacing:-.015em}
     <a class="nav-cta" href="/#offer">See the Licenses</a>
   </div>
 </nav>
-<div class="pp-top wrap">
+<header class="fs-hero wrap noprint">
+  <img class="fs-hero-logo" src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 official logo">
+  <span class="eyebrow">3 Free Counter Scripts</span>
+  <h1>Print these 3 word-for-word counter scripts and stop watching warm estimates walk out your door today.</h1>
+  <p class="fs-hero-sub">Three real plays straight out of Joe Perrone's 71-play shop training ($35M in career auto body sales). Tape this sheet behind your front counter before your next customer says &ldquo;I need 3 estimates.&rdquo;</p>
+  <ol class="fs-diag">
+    <li>What did your counter person say the last time a customer asked for a written estimate &ldquo;just to compare&rdquo;?</li>
+    <li>How much money walked out of your bay last month because nobody asked one calm closing question?</li>
+    <li>If 3 free scripts save even one $2,300 bumper job this week, what will all 71 plays do for your shop?</li>
+  </ol>
+  <div class="cta-row fs-hero-cta">
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print These 3 Scripts Now</button>
+    <a class="btn btn-secondary" href="#unlock-71">Unlock All 71 Plays: $197 Solo / $497 Whole-Shop</a>
+  </div>
+</header>
+<div class="pp-top wrap fs-logo-print">
   <img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 official logo">
 </div>
 <section>
@@ -362,8 +390,9 @@ h3{letter-spacing:-.015em}
 <div class="qs-block qs-new"><span class="qs-lbl">How a trained Collision Closer does it</span><ol class="qs-lines"><li>Sure. What&#x27;s the one part you&#x27;re not sure about? I&#x27;ll answer it straight. Then, before you go, can we agree on what happens next?</li><li>Most people leave here saying &#x27;I&#x27;ll call you,&#x27; then life gets busy. I don&#x27;t want that for you.</li><li>Let&#x27;s lock your drop-off for Tuesday at 8, or if you need to think, lock a 5-minute decision call Tuesday at 10:15 on both our calendars.</li><li>If you decide to go another way, just tell me straight. Fair?</li></ol><p class="qs-why"><b>Why it wins the job:</b> &#x27;I&#x27;ll call you&#x27; is the biggest leak at any counter. It feels polite to let them go, but it hands the next step to the busiest person in the conversation. BAMFAM means every talk ends with the next talk booked. The permission to say no is what makes them agree.</p></div>
 </div></article>
 </div>
-    <div class="qs-upgrade">
-      <h3>That Is 3 of the 71 Plays. Want the Other 68?</h3>
+    <div class="qs-upgrade" id="unlock-71">
+      <h3>Unlock All 71 Plays: $197 Solo / $497 Whole-Shop</h3>
+      <p style="margin-bottom:8px"><b>That is 3 of the 71 plays. Want the other 68?</b></p>
       <p>The full training has all 71 plays, each with the Full Narrated Lesson, the 60-Second Briefing, and the Go One Better move, built for your phone and your counter.</p>
       <div class="cta-row">
         <a class="btn btn-gold buy-btn" href="https://buy.stripe.com/8x2aEPfCr4W5dLV65V2Fa00">Get the Solo Closer Pass ($197)</a>
