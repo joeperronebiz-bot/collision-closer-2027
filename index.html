@@ -375,6 +375,15 @@ h3{letter-spacing:-.015em}
 .hero-diag li::before{content:counter(hd);position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;background:#B82929;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 @media(max-width:520px){.hero h1{font-size:clamp(28px,8.2vw,36px);line-height:1.06}.hero-diag li{font-size:14.5px}}
 </style>
+<style>
+#short-pay-tool{padding:44px 0}
+.spc-card{display:grid;gap:18px;background:linear-gradient(180deg,#14161c,#0f1116);border:1px solid rgba(184,41,41,.5);border-radius:18px;padding:28px 26px;box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.spc-card h2{margin:0 0 10px}
+.spc-card p{margin:0 0 6px;color:var(--body2)}
+.spc-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.spc-actions .btn{min-height:48px}
+@media(min-width:860px){.spc-card{grid-template-columns:1.6fr 1fr;align-items:center}}
+</style>
 </head>
 <body>
 
@@ -387,6 +396,7 @@ h3{letter-spacing:-.015em}
       <a href="#pain">Questions</a>
       <a href="#gap">The Gap</a>
       <a href="#calculator">Profit Calculator</a>
+      <a href="/short-pay-calculator/">Free Short-Pay Calculator</a>
       <a href="#creator">Meet Joe Perrone</a>
       <a href="#inside">Inside the App</a>
       <a href="#lineage">Sales Lineage</a>
@@ -449,6 +459,22 @@ h3{letter-spacing:-.015em}
     </div>
   </div>
 </header>
+
+<section id="short-pay-tool">
+  <div class="wrap">
+    <div class="spc-card">
+      <div>
+        <span class="eyebrow">Free Shop Tool &middot; No Email Needed</span>
+        <h2>How much did short-pays and a low labor rate cost your shop last month?</h2>
+        <p>Type in 7 numbers from your own shop. In about 60 seconds the free True Labor Rate and Short-Pay Leak Calculator shows your real breakeven labor cost, your target door rate, and the dollars walking out every month and every year. It comes with a free 1-page Short-Pay Paperwork Checklist for the counter.</p>
+      </div>
+      <div class="spc-actions">
+        <a class="btn btn-primary" href="/short-pay-calculator/">Open the Free Short-Pay Calculator -&gt;</a>
+        <a class="btn btn-secondary" href="/short-pay-calculator/short-pay-paperwork-checklist.pdf" target="_blank" rel="noopener">Get the 1-Page Checklist (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="pain">
   <div class="wrap">
