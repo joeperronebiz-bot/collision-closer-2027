@@ -160,3 +160,26 @@ details.library summary{cursor:pointer;font-weight:800;font-size:15px;color:var(
   padding:12px 14px;margin-bottom:14px;font-size:14px;font-weight:700;
 }
 .banner[hidden]{display:none}
+
+/* START HERE chooser & WHAT TO DO NEXT clarity boxes */
+.start-here{
+  background:var(--ob2);border:2px solid var(--crline);border-radius:14px;
+  padding:16px;margin-bottom:16px;
+}
+.start-here h2{font-size:19px;margin:0 0 6px}
+.start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0 10px}
+.start-btn{
+  text-align:left;padding:14px;border-radius:12px;border:1px solid var(--hair2);
+  background:var(--ob);color:var(--bone);cursor:pointer;font-weight:800;font-size:15px;
+  transition:border-color .12s ease,background .12s ease;
+}
+.start-btn:hover,.start-btn.on{border-color:var(--cr);background:var(--crsoft)}
+.start-btn small{display:block;font-weight:500;font-size:13px;color:var(--plat);margin-top:4px}
+.next-steps{
+  background:var(--ob3);border:1px solid var(--crline);border-radius:12px;
+  padding:14px 16px;margin-top:14px;
+}
+.next-steps h3{font-size:15px;margin:0 0 8px;color:var(--bone);text-transform:uppercase;font-family:var(--mono)}
+.next-steps ol{margin:0;padding-left:18px;font-size:14px;color:var(--plat)}
+.next-steps li{margin-bottom:6px}
+.next-steps li b{color:var(--bone)}

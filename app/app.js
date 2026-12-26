@@ -520,6 +520,35 @@
     }
   });
 
+
+  // ---- START HERE CHOOSER & WHAT TO DO NEXT ----
+  if($("startShortPayBtn")){
+    $("startShortPayBtn").addEventListener("click", function(){
+      $("startShortPayBtn").classList.add("on");
+      if($("startTotalLossBtn")) $("startTotalLossBtn").classList.remove("on");
+      switchTab("short-pay");
+      setSpMode(2);
+      setTimeout(function(){
+        var el = $("m2Shop");
+        if(el){ el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
+      }, 120);
+    });
+  }
+  if($("startTotalLossBtn")){
+    $("startTotalLossBtn").addEventListener("click", function(){
+      $("startTotalLossBtn").classList.add("on");
+      if($("startShortPayBtn")) $("startShortPayBtn").classList.remove("on");
+      switchTab("total-loss");
+      setTimeout(function(){
+        var el = $("tlShop");
+        if(el){ el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
+      }, 120);
+    });
+  }
+  document.querySelectorAll(".js-go-training").forEach(function(btn){
+    btn.addEventListener("click", function(){ switchTab("training"); });
+  });
+
   applyHash();
   initAuth();
   loadLedger();
