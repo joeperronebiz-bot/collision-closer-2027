@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090A0D">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/fonts/closer-fonts.css">
+<title>Done-For-You Body Shop Photo-Intake Website | Collision Closer</title>
+<link rel="canonical" href="https://collisioncloser.com/shop-website/">
+<meta name="description" content="Your website is sending crash victims to the shop down the street because they cannot send damage photos from their phone in 60 seconds. We build and run a mobile-first photo-intake website for your shop in 48 hours.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Collision Closer">
+<meta property="og:url" content="https://collisioncloser.com/shop-website/">
+<meta property="og:title" content="Done-For-You Body Shop Photo-Intake Website">
+<meta property="og:description" content="A mobile-first body shop website with a 60-second damage photo form. Built for you in 48 hours. $997 setup + $197/month.">
+<meta property="og:image" content="https://collisioncloser.com/assets/collision-closer-logo.png">
+<style>
+:root{
+  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;
+  --hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
+  --bone:#F7F1EA;--platinum:#A6AAB4;--body2:#D9D5CF;
+  --cr:#9E2222;--cr2:#B82929;--cr3:#C23131;--laser:#FF4A3D;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --quote:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ob);color:var(--bone);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(9,10,13,.94);border-bottom:1px solid var(--hair2);backdrop-filter:blur(10px)}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:8px;border:1px solid rgba(184,41,41,.45)}
+.logo span em{font-style:normal;color:var(--laser)}
+.nav a.back{color:var(--platinum);font-size:14px;text-decoration:none}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--laser);margin:0 0 14px}
+h1{font-family:var(--quote);font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+h1 .accent{color:var(--laser)}
+h2{font-family:var(--quote);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px}
+h3{margin:0 0 8px;font-size:18px}
+p{margin:0 0 14px;color:var(--body2)}
+.lead{font-size:clamp(17px,2.2vw,21px);max-width:720px}
+.hero{padding:48px 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;font-size:16px}
+.btn-primary{background:linear-gradient(180deg,var(--cr3),var(--cr));color:var(--bone);box-shadow:0 10px 28px rgba(184,41,41,.38)}
+.btn-secondary{background:transparent;color:var(--bone);border-color:var(--hair2)}
+.fine{font-size:14px;color:var(--platinum)}
+section{padding:36px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--c1);border:1px solid var(--hair2);border-radius:16px;padding:18px}
+.num{font-family:var(--mono);color:var(--laser);font-size:12px;letter-spacing:.12em}
+.pricebox{background:var(--c2);border:1px solid rgba(184,41,41,.45);border-radius:18px;padding:24px}
+.price{font-family:var(--quote);font-size:clamp(32px,5vw,52px);line-height:1;margin:8px 0}
+.price small{display:block;font-family:var(--sans);font-size:16px;color:var(--platinum);margin-top:8px}
+ul.clean{margin:8px 0 0;padding:0 0 0 18px;color:var(--body2)}
+ul.clean li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input,textarea,select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--hair2);background:var(--ob);color:var(--bone);padding:12px 12px;font:inherit}
+textarea{min-height:88px;resize:vertical}
+.form{background:var(--c1);border:1px solid var(--hair2);border-radius:18px;padding:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{display:none;margin-top:16px;background:var(--ob);border:1px solid var(--hair2);border-radius:12px;padding:14px}
+.out.show{display:block}
+pre{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13px;color:var(--bone);margin:8px 0}
+.note{border-left:4px solid var(--cr2);padding:12px 14px;background:var(--c1);border-radius:0 12px 12px 0;color:var(--body2)}
+footer{border-top:1px solid var(--hair);padding:28px 0 48px;color:var(--platinum);font-size:14px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+@media (max-width:760px){
+  .grid,.steps,.two{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/"><img src="/assets/collision-closer-logo.png" width="1024" height="1024" alt="The Collision Closer logo"><span>Collision <em>Closer</em></span></a>
+    <a class="back" href="/">Back to Collision Closer</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Done for you in 48 hours</p>
+    <h1>Your website is sending crash victims to the shop down the street because they cannot send damage photos from their phone in 60 seconds.</h1>
+    <p class="lead">We build your shop a mobile-first website with a 60-second Damage Photo Intake form, then we host it and keep it working. You fill out one 5-minute form. You do not write pages, chase a web designer, or learn a website tool.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" id="buy-top" href="https://buy.stripe.com/28E3cn75V3S18rBgKz2Fa0k">Get my shop website: $997 + $197/month</a>
+      <a class="btn btn-secondary" href="#intake">I already paid. Open the 5-minute form</a>
+    </div>
+    <p class="fine">Built from a real 28-year independent collision shop's working photo-intake system. No course. No homework.</p>
+  </div>
+</header>
+
+<section id="cost">
+  <div class="wrap">
+    <h2>What it costs you to leave the old site up</h2>
+    <p>A driver who just got hit is standing on the shoulder with a phone in their hand. If your site makes them hunt for a number, wait until Monday, or fight a slow form, they tap the next shop. That car, and the repair money on it, goes down the street.</p>
+    <p>You do not need another brochure site. You need a page that lets that driver send the damage in about a minute, day or night, and puts their name, phone, and photos in front of your team.</p>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <p class="eyebrow">What you get in 48 hours</p>
+    <h2>A finished website, not a login and a tutorial.</h2>
+    <div class="grid">
+      <article class="card"><p class="num">01</p><h3>Mobile-first website</h3><p>Built for the phone first. Your shop name, your logo, your colors, your services, and a clear next step for a driver who just got hit.</p></article>
+      <article class="card"><p class="num">02</p><h3>60-second Damage Photo Intake</h3><p>Four simple photo boxes: wide corner, close-up, opposite angle, and VIN or plate. Then name, mobile phone, and whether the car can be driven. The lead goes straight to your shop email, with the photos attached.</p></article>
+      <article class="card"><p class="num">03</p><h3>Google Maps and click-to-call</h3><p>A driver can tap to call your shop or open directions. The phone button stays easy to hit on a small screen.</p></article>
+      <article class="card"><p class="num">04</p><h3>Zero CarWise bloat</h3><p>No third-party estimate widget sitting between the driver and your shop. The photo form belongs to you and sends the lead to you.</p></article>
+      <article class="card"><p class="num">05</p><h3>Hosted and maintained for you</h3><p>We put the site live, keep hosting in place, and handle photo-intake upkeep. You are not handed a pile of files and wished luck.</p></article>
+      <article class="card"><p class="num">06</p><h3>Your shop stays the owner</h3><p>Your domain stays yours. We connect the new site to the domain you already use, or help you point a new one if you do not have one yet.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. None of them need a meeting.</h2>
+    <div class="steps">
+      <article class="card"><p class="num">Step 1</p><h3>Pay on Stripe</h3><p>One checkout covers the $997 setup and starts the $197 monthly hosting and updates.</p></article>
+      <article class="card"><p class="num">Step 2</p><h3>Fill the 5-minute form</h3><p>Shop name, phone, address, logo, and five quick details. That is the whole brief.</p></article>
+      <article class="card"><p class="num">Step 3</p><h3>We build and launch</h3><p>Your site is built from your answers and checked on a phone. The goal is a live link within 48 hours after we have your form.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricebox">
+      <p class="eyebrow">Transparent pricing</p>
+      <h2>Done-For-You Body Shop Photo-Intake Website</h2>
+      <p class="price">$997 one-time setup <small>plus $197/month for hosting, updates, and photo-intake upkeep. Cancel anytime.</small></p>
+      <ul class="clean">
+        <li>Setup builds your mobile-first site and 60-second Damage Photo Intake.</li>
+        <li>The monthly fee keeps the site hosted, updated, and the photo form working.</li>
+        <li>Cancel the monthly plan anytime. No long contract is required to start.</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="buy-price" href="https://buy.stripe.com/28E3cn75V3S18rBgKz2Fa0k">Pay $997 setup + $197/month</a>
+      </div>
+      <p class="fine">Checkout is Stripe. After you pay, Stripe sends you back to the 5-minute shop form on this page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="intake">
+  <div class="wrap">
+    <p class="eyebrow">After checkout</p>
+    <h2>5-Minute Shop Onboarding Form</h2>
+    <p>Use this right after you pay, or come back to it from the link Stripe gives you. Fill every box you can. If you do not have a logo link, type where the logo lives, or write "I will email the logo."</p>
+    <form class="form" id="shop-intake" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="company_website_hp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="two">
+        <div><label for="shop_name">Shop name</label><input id="shop_name" name="shop_name" required maxlength="120" autocomplete="organization"></div>
+        <div><label for="owner_name">Owner name</label><input id="owner_name" name="owner_name" required maxlength="120" autocomplete="name"></div>
+      </div>
+      <div class="two">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+        <div><label for="shop_phone">Shop phone</label><input id="shop_phone" name="shop_phone" type="tel" required maxlength="40" autocomplete="tel"></div>
+      </div>
+      <label for="street_address">Street address</label>
+      <input id="street_address" name="street_address" required maxlength="200" autocomplete="street-address">
+      <label for="current_website">Current website or domain</label>
+      <input id="current_website" name="current_website" maxlength="200" placeholder="yourshop.com, or write none">
+      <label for="logo">Logo URL or note</label>
+      <input id="logo" name="logo" maxlength="300" placeholder="Link to your logo, or a note about where it is">
+
+      <label for="detail_services">1. Services you want listed</label>
+      <textarea id="detail_services" name="detail_services" maxlength="600" placeholder="Collision repair, paint, dent repair, and anything else you want on the site."></textarea>
+      <label for="detail_hours">2. Shop hours</label>
+      <input id="detail_hours" name="detail_hours" maxlength="200" placeholder="Monday to Friday, 8:00 AM to 5:00 PM">
+      <label for="detail_colors">3. Brand colors, or use the colors in my logo</label>
+      <input id="detail_colors" name="detail_colors" maxlength="200" placeholder="Example: black, white, and red">
+      <label for="detail_lead_email">4. Email that should receive damage photo leads</label>
+      <input id="detail_lead_email" name="detail_lead_email" type="email" maxlength="160" placeholder="If blank, we use the email above">
+      <label for="detail_notes">5. Anything the site must say, or must not say</label>
+      <textarea id="detail_notes" name="detail_notes" maxlength="800" placeholder="Certifications, languages, tow partners, or words you do not want used."></textarea>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit">Prepare my shop details</button>
+        <button class="btn btn-secondary" type="button" id="copy-summary">Copy summary</button>
+        <button class="btn btn-secondary" type="button" id="copy-json">Copy JSON</button>
+        <a class="btn btn-secondary" id="mailto-link" href="mailto:joeperrone+dee@mail.grokbot.com?subject=Shop%20website%20onboarding">Open email to send it</a>
+      </div>
+      <p class="fine" id="form-status">This page cannot quietly drop your answers. Prepare them, then copy the summary or open the email. Send it to joeperrone+dee@mail.grokbot.com.</p>
+      <div class="out" id="out" aria-live="polite">
+        <strong>Your summary</strong>
+        <pre id="summary-text"></pre>
+        <strong>Your JSON</strong>
+        <pre id="json-text"></pre>
+      </div>
+    </form>
+    <p class="note" style="margin-top:16px">If your email app does not open, copy the summary and paste it into an email to joeperrone+dee@mail.grokbot.com. Keep a copy for yourself.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Collision Closer. Done-For-You Body Shop Photo-Intake Website.</p>
+    <p><a href="/">collisioncloser.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('shop-intake');
+  var out = document.getElementById('out');
+  var summaryEl = document.getElementById('summary-text');
+  var jsonEl = document.getElementById('json-text');
+  var statusEl = document.getElementById('form-status');
+  var mail = document.getElementById('mailto-link');
+  var DEST = 'joeperrone+dee@mail.grokbot.com';
+  var fields = [
+    ['shop_name','Shop name'],
+    ['owner_name','Owner name'],
+    ['email','Email'],
+    ['shop_phone','Shop phone'],
+    ['street_address','Street address'],
+    ['current_website','Current website or domain'],
+    ['logo','Logo URL or note'],
+    ['detail_services','Services you want listed'],
+    ['detail_hours','Shop hours'],
+    ['detail_colors','Brand colors'],
+    ['detail_lead_email','Email for damage photo leads'],
+    ['detail_notes','Anything the site must say or must not say']
+  ];
+  function val(name){
+    var el = form.elements[name];
+    return el ? String(el.value || '').trim() : '';
+  }
+  function collect(){
+    var data = {};
+    fields.forEach(function(f){ data[f[0]] = val(f[0]); });
+    return data;
+  }
+  function summary(data){
+    var lines = ['Shop website onboarding'];
+    fields.forEach(function(f){ lines.push(f[1] + ': ' + (data[f[0]] || '(blank)')); });
+    return lines.join('\n');
+  }
+  function missing(data){
+    var need = ['shop_name','owner_name','email','shop_phone','street_address'];
+    return need.filter(function(k){ return !data[k]; });
+  }
+  function render(){
+    var data = collect();
+    var miss = missing(data);
+    if (miss.length){
+      statusEl.textContent = 'Please fill shop name, owner name, email, shop phone, and street address first.';
+      return null;
+    }
+    var text = summary(data);
+    var json = JSON.stringify(data, null, 2);
+    summaryEl.textContent = text;
+    jsonEl.textContent = json;
+    out.className = 'out show';
+    var href = 'mailto:' + DEST + '?subject=' + encodeURIComponent('Shop website onboarding: ' + data.shop_name) + '&body=' + encodeURIComponent(text);
+    mail.href = href;
+    statusEl.textContent = 'Details are ready. Copy the summary, or open the email and send it to ' + DEST + '.';
+    return { text: text, json: json, href: href };
+  }
+  function copyText(text, ok){
+    if (!text){ statusEl.textContent = 'Prepare your shop details first.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ statusEl.textContent = ok; }).catch(function(){ fallbackCopy(text, ok); });
+    } else fallbackCopy(text, ok);
+  }
+  function fallbackCopy(text, ok){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); statusEl.textContent = ok; }
+    catch(e){ statusEl.textContent = 'Copy failed. Select the text below and copy it yourself.'; }
+    document.body.removeChild(ta);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (val('company_website_hp')) return;
+    var packed = render();
+    if (!packed) return;
+    window.location.href = packed.href;
+  });
+  document.getElementById('copy-summary').addEventListener('click', function(){
+    var packed = render();
+    if (packed) copyText(packed.text, 'Summary copied. Paste it into an email to ' + DEST + '.');
+  });
+  document.getElementById('copy-json').addEventListener('click', function(){
+    var packed = render();
+    if (packed) copyText(packed.json, 'JSON copied. Paste it into an email to ' + DEST + '.');
+  });
+  mail.addEventListener('click', function(e){
+    var packed = render();
+    if (!packed){ e.preventDefault(); return; }
+    mail.href = packed.href;
+  });
+})();
+</script>
+</body>
+</html>
