@@ -118,6 +118,131 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 .flinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
 .flinks a{text-decoration:none;color:var(--plat)}
 .flinks a:hover{color:var(--bone)}
+
+/* 3-layer TURBO wheel showroom stage */
+.wheel-stage{
+  position:relative;
+  overflow:hidden;
+  margin:26px auto 0;
+  max-width:760px;
+  padding:26px 16px 22px;
+  border-radius:20px;
+  background:radial-gradient(circle at 50% 34%, #1A1D24 0%, #0A0B0D 58%, #040506 100%);
+  border:1px solid rgba(201,205,212,.14);
+  box-shadow:0 24px 48px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.wheel-glow{
+  position:absolute;
+  top:-70px;
+  left:50%;
+  transform:translateX(-50%);
+  width:340px;
+  height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,30,43,.24) 0%, rgba(200,30,43,0) 70%);
+  pointer-events:none;
+}
+.wheel-pointer{display:block;margin-bottom:-10px;position:relative;z-index:3;filter:drop-shadow(0 0 8px rgba(200,30,43,.8))}
+.wheel-stack{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.wheel{
+  position:relative;
+  width:min(340px, 84vw);
+  aspect-ratio:1/1;
+  touch-action:none;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  border-radius:50%;
+  outline:none;
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.92));
+}
+.wheel.is-dragging{cursor:grabbing}
+.wheel:focus-visible{box-shadow:0 0 0 3px rgba(200,30,43,.7)}
+.wl{position:absolute;inset:0;pointer-events:none}
+.wl img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.wl-rotor{z-index:1}
+.wl-caliper{z-index:2}
+.wl-rim{z-index:3;pointer-events:auto;border-radius:50%}
+.wl-rotor,.wl-rim,.spoke-btn{transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+.wheel.is-dragging .wl-rotor,.wheel.is-dragging .wl-rim,.wheel.is-dragging .spoke-btn{transition:none}
+.spoke-btn{
+  position:absolute;
+  width:30px;
+  height:30px;
+  margin:0;
+  padding:0;
+  border-radius:50%;
+  border:1.5px solid rgba(201,205,212,.7);
+  background:rgba(10,11,13,.88);
+  color:var(--bone);
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:800;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.75);
+  translate:-50% -50%;
+}
+.spoke-btn[aria-pressed="true"]{
+  border:2px solid var(--bone);
+  background:var(--cr);
+  box-shadow:0 0 12px rgba(200,30,43,.85);
+}
+.wheel-floor{
+  width:240px;
+  height:22px;
+  margin-top:-6px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 78%);
+  filter:blur(4px);
+  pointer-events:none;
+}
+.wheel-hint{position:relative;z-index:2;font-size:14px;font-weight:600;color:var(--plat);text-align:center}
+.wheel-pills{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:680px}
+.wheel-pill{
+  margin:0;
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:700;
+  color:var(--plat);
+  background:rgba(17,19,24,.9);
+  border:1px solid var(--hair2);
+  border-radius:999px;
+  padding:9px 14px;
+  cursor:pointer;
+  line-height:1.2;
+}
+.wheel-pill[aria-pressed="true"]{color:var(--bone);background:var(--crsoft);border-color:var(--crline)}
+.problem-card{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:680px;
+  text-align:left;
+  background:var(--ob2);
+  border:1px solid var(--hair2);
+  border-left:4px solid var(--cr);
+  border-radius:14px;
+  padding:20px 20px 18px;
+}
+.problem-k{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cr);text-transform:uppercase;margin-bottom:4px}
+.problem-card h2{margin:0 0 10px;font-size:clamp(22px,3.6vw,28px);line-height:1.15;font-weight:900;color:var(--bone)}
+.problem-q{margin:0 0 14px;font-size:clamp(17px,2.4vw,20px);font-weight:700;line-height:1.4;color:var(--bone)}
+.problem-row{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--plat)}
+.problem-row:last-child{margin-bottom:0}
+.problem-row b{color:var(--bone);font-weight:800}
+.problem-proof{color:var(--bone)}
+@media (prefers-reduced-motion:reduce){
+  .wl-rotor,.wl-rim,.spoke-btn{transition:none}
+}
 </style>
 </head>
 <body>
@@ -132,10 +257,51 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   <section class="hero">
     <div class="wrap">
       <div class="eyebrow">For Independent Auto Body Shop Owners &middot; Free on Your First 3 Cars</div>
-      <h1>Insurance Short-Paid Your Estimate? Or a 3rd-Party Vendor Lowballing Your Total Loss?</h1>
-      <p class="sub">Stop arguing on the phone. In 60 seconds, put the exact written notice on record from your phone so you get paid what your shop is owed. Free on your first 3 cars. No credit card. No login.</p>
+      <h1>Tired of everyone making money but you...?</h1>
+      <p class="sub">Close the gaps with Collision Closer.</p>
+
+      <div class="wheel-stage" id="wheel-stage">
+        <div class="wheel-glow" aria-hidden="true"></div>
+        <svg class="wheel-pointer" width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polygon points="12,14 2,0 22,0" fill="#C81E2B"/></svg>
+        <div class="wheel-stack">
+          <div class="wheel" id="turboWheel" role="slider" tabindex="0" aria-label="Spin the tire to pick 1 of 5 shop problems" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1. Insurance Cut My Bill">
+            <div class="wl wl-rotor" id="layerRotor">
+              <img src="/assets/wheel/layer1-rotor.png" width="768" height="768" alt="Cross-drilled steel brake rotor spinning with the wheel" draggable="false">
+            </div>
+            <div class="wl wl-caliper" id="layerCaliper">
+              <img src="/assets/wheel/layer2-turbo-caliper.png" width="768" height="768" alt="Fixed glossy crimson TURBO brake caliper" draggable="false">
+            </div>
+            <div class="wl wl-rim" id="layerRim">
+              <img src="/assets/wheel/layer3-rim-tire-pirelli-v2.png" width="768" height="768" alt="Wet-shine Pirelli-style tire with COLLISION CLOSER 2027 sidewall lettering and black 5-spoke rim" draggable="false">
+              <button class="spoke-btn" type="button" data-idx="0" aria-pressed="true" aria-label="Problem 1: Insurance Cut My Bill" style="left:50%;top:14%">1</button>
+              <button class="spoke-btn" type="button" data-idx="1" aria-pressed="false" aria-label="Problem 2: Total Loss Storage Cut" style="left:84.24%;top:38.87%">2</button>
+              <button class="spoke-btn" type="button" data-idx="2" aria-pressed="false" aria-label="Problem 3: Customer Took Free Quote" style="left:71.16%;top:79.13%">3</button>
+              <button class="spoke-btn" type="button" data-idx="3" aria-pressed="false" aria-label="Problem 4: Adjuster Lied on Phone" style="left:28.84%;top:79.13%">4</button>
+              <button class="spoke-btn" type="button" data-idx="4" aria-pressed="false" aria-label="Problem 5: Everyone Paid But Me" style="left:15.76%;top:38.87%">5</button>
+            </div>
+          </div>
+          <div class="wheel-floor" aria-hidden="true"></div>
+        </div>
+        <div class="wheel-hint">Spin the tire with your finger, or tap any spoke (1 to 5)</div>
+        <div class="wheel-pills" role="group" aria-label="Pick 1 of the 5 shop problems">
+          <button class="wheel-pill" type="button" data-idx="0" aria-pressed="true">1. Insurance Cut My Bill</button>
+          <button class="wheel-pill" type="button" data-idx="1" aria-pressed="false">2. Total Loss Storage Cut</button>
+          <button class="wheel-pill" type="button" data-idx="2" aria-pressed="false">3. Customer Took Free Quote</button>
+          <button class="wheel-pill" type="button" data-idx="3" aria-pressed="false">4. Adjuster Lied on Phone</button>
+          <button class="wheel-pill" type="button" data-idx="4" aria-pressed="false">5. Everyone Paid But Me</button>
+        </div>
+        <div class="problem-card" id="problemCard" aria-live="polite">
+          <div class="problem-k" id="problemK">Problem 1 of 5</div>
+          <h2 id="problemTitle">Insurance Cut My Bill</h2>
+          <p class="problem-q" id="problemQ">"Ever fix a car right, hand over the bill, and watch the insurance company chop a couple grand off it anyway?"</p>
+          <p class="problem-row"><b>The gap:</b> <span id="problemGap">You did the work, you paid your tech, and some desk jockey who never touched a wrench crosses off half your lines hoping you are too tired to fight back.</span></p>
+          <p class="problem-row"><b>The fix:</b> <span id="problemFix">Run 1 car through the phone tool before you even turn a wrench. In 60 seconds it puts every missed line on paper so you are not begging for your own money later.</span></p>
+          <p class="problem-row problem-proof"><b>Proof:</b> <span id="problemProof">Try it free on 3 cars right now. 1 job in 2027 pays for the whole year, and the rest is yours to keep.</span></p>
+        </div>
+      </div>
+
       <div class="cta-wrap">
-        <a class="btn-one" href="/app/">Fix 1 Car Free Right Now &rarr;</a>
+        <a class="btn-one" href="/short-pay-tool/?mode=1">Try It Free on 1 Car Right Now &rarr;</a>
       </div>
       <p class="fine">1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
 
@@ -237,5 +403,161 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+(function(){
+  var PROBLEMS = [
+    {t:"Insurance Cut My Bill", q:"Ever fix a car right, hand over the bill, and watch the insurance company chop a couple grand off it anyway?", gap:"You did the work, you paid your tech, and some desk jockey who never touched a wrench crosses off half your lines hoping you are too tired to fight back.", fix:"Run 1 car through the phone tool before you even turn a wrench. In 60 seconds it puts every missed line on paper so you are not begging for your own money later.", proof:"Try it free on 3 cars right now. 1 job in 2027 pays for the whole year, and the rest is yours to keep."},
+    {t:"Total Loss Storage Cut", q:"How many times has some third-party outfit called trying to beat you down on a totaled car sitting in your yard?", gap:"They sit on the phone trying to shave $2,500 off your posted storage rate while that wreck takes up space you could be making money on.", fix:"Stop talking to them on the phone. Tap once to send the written notice that only a licensed adjuster can handle it and your posted rate keeps running until they pay in full.", proof:"Two real shop files, zero phone calls: $7,553 collected on one (stopped a $2,632.16 haircut) and $8,300 paid straight by the carrier on the next."},
+    {t:"Customer Took Free Quote", q:"Why are people walking in with a smashed car, grabbing your free estimate, and driving straight to the guy down the street?", gap:"Because your counter is acting like a free quote machine instead of taking the lead when a rattled driver just wants someone they trust to take the keys.", fix:"One 60-second counter line a day. No fake sales pitch, just plain talk that gets the keys in your hand before they ever leave the parking lot.", proof:"Pulled straight from $35M+ in real body shop sales at one independent shop over 28 years."},
+    {t:"Adjuster Lied on Phone", q:"Still burning your afternoons arguing on the phone with adjusters who magically forget everything they promised?", gap:"A phone call disappears the second you hang up. They stall for two weeks, blame your shop to your own customer, and leave you holding the bag.", fix:"Move every back-and-forth off the phone and onto plain email with one tap, so everybody sees what was said and when.", proof:"Everything in writing, zero phone tag, zero homework."},
+    {t:"Everyone Paid But Me", q:"Be honest... are you tired of the parts guy, the software guy, and the insurance company all getting paid before you do?", gap:"You open the doors, carry the payroll, and take all the risk, and somehow you are still the last guy left holding whatever is at the bottom of the jar.", fix:"Keep it dead simple in 2027. Just 1 car fixed on paper, 1 total-loss win, 1 counter play, and 1 post a day. No fluff, no binders.", proof:"The Shop Wins Wall is free forever and never sold. Built by a shop owner who got sick of eating it too."}
+  ];
+  var STEP = 72;
+  var wheel = document.getElementById("turboWheel");
+  var rotor = document.getElementById("layerRotor");
+  var rim = document.getElementById("layerRim");
+  if(!wheel || !rotor || !rim) return;
+  var spokes = Array.prototype.slice.call(wheel.querySelectorAll(".spoke-btn"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".wheel-pill"));
+  var rotation = 0;
+  var activeIdx = 0;
+  var lastDetent = 0;
+  var dragging = false;
+  var moved = false;
+  var pointerId = null;
+  var startAngle = 0;
+  var startRot = 0;
+  var audioCtx = null;
+
+  function mod5(n){ return ((n % 5) + 5) % 5; }
+
+  function playRatchetClick(){
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch(e){}
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx = new AC();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1150, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.028);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.035);
+    } catch(e){}
+  }
+
+  function render(){
+    var t = "rotate(" + rotation + "deg)";
+    rotor.style.transform = t;
+    rim.style.transform = t;
+    for(var i=0;i<spokes.length;i++){
+      spokes[i].style.transform = "rotate(" + (-rotation) + "deg)";
+    }
+  }
+
+  function showProblem(idx){
+    var p = PROBLEMS[idx];
+    document.getElementById("problemK").textContent = "Problem " + (idx + 1) + " of 5";
+    document.getElementById("problemTitle").textContent = p.t;
+    document.getElementById("problemQ").textContent = '"' + p.q + '"';
+    document.getElementById("problemGap").textContent = p.gap;
+    document.getElementById("problemFix").textContent = p.fix;
+    document.getElementById("problemProof").textContent = p.proof;
+    spokes.forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-idx")) === idx ? "true" : "false"); });
+    pills.forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-idx")) === idx ? "true" : "false"); });
+    wheel.setAttribute("aria-valuenow", String(idx + 1));
+    wheel.setAttribute("aria-valuetext", (idx + 1) + ". " + p.t);
+  }
+
+  function detentFor(rot){ return mod5(Math.round(-rot / STEP)); }
+
+  function selectIndex(idx, click){
+    var n = mod5(idx);
+    var desired = -n * STEP;
+    var k = Math.round((rotation - desired) / 360);
+    rotation = desired + 360 * k;
+    if(n !== activeIdx && click) playRatchetClick();
+    activeIdx = n;
+    lastDetent = n;
+    render();
+    showProblem(n);
+  }
+
+  function pointerAngle(e){
+    var r = wheel.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+
+  wheel.addEventListener("pointerdown", function(e){
+    if(e.target.closest && e.target.closest(".spoke-btn")) return;
+    if(e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    dragging = true;
+    moved = false;
+    pointerId = e.pointerId;
+    startAngle = pointerAngle(e);
+    startRot = rotation;
+    wheel.classList.add("is-dragging");
+    try { wheel.setPointerCapture(e.pointerId); } catch(err){}
+    e.preventDefault();
+  });
+
+  wheel.addEventListener("pointermove", function(e){
+    if(!dragging || e.pointerId !== pointerId) return;
+    var d = pointerAngle(e) - startAngle;
+    while(d > 180) d -= 360;
+    while(d < -180) d += 360;
+    if(Math.abs(d) > 2) moved = true;
+    rotation = startRot + d;
+    render();
+    var n = detentFor(rotation);
+    if(n !== lastDetent){
+      playRatchetClick();
+      lastDetent = n;
+      activeIdx = n;
+      showProblem(n);
+    }
+  });
+
+  function endDrag(e){
+    if(!dragging || (e && e.pointerId !== pointerId)) return;
+    dragging = false;
+    pointerId = null;
+    wheel.classList.remove("is-dragging");
+    var raw = Math.round(-rotation / STEP);
+    rotation = -raw * STEP;
+    var n = mod5(raw);
+    activeIdx = n;
+    lastDetent = n;
+    render();
+    showProblem(n);
+  }
+  wheel.addEventListener("pointerup", endDrag);
+  wheel.addEventListener("pointercancel", endDrag);
+
+  spokes.forEach(function(b){
+    b.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      selectIndex(Number(b.getAttribute("data-idx")), true);
+    });
+  });
+  pills.forEach(function(b){
+    b.addEventListener("click", function(){ selectIndex(Number(b.getAttribute("data-idx")), true); });
+  });
+  wheel.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight" || e.key === "ArrowDown"){ e.preventDefault(); selectIndex(activeIdx + 1, true); }
+    if(e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); selectIndex(activeIdx - 1, true); }
+  });
+  render();
+})();
+</script>
 </body>
 </html>
