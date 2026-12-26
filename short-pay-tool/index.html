@@ -307,6 +307,16 @@ footer a{text-decoration:underline}
   body.print-m1 #m1results > *:not(#m1PacketBox), body.print-m1 #m1PacketBox > *:not(#m1OwnerOut), body.print-m1 #m1OwnerOut > *:not(.paper-wrap){display:none !important}
   body.print-m1 #mode2{display:none !important}
 }
+/* Mode 1 mail buttons */
+.mailbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--cr);color:#fff;border:0;border-radius:10px;font-weight:800;font-size:17px;padding:12px 18px;min-height:52px;cursor:pointer;text-decoration:none;text-align:center}
+.mailbtn:hover{filter:brightness(1.08)}
+.copy1{min-height:52px;font-size:16px;padding:12px 16px;background:var(--s2);color:var(--bone);border:1px solid var(--hair2);border-radius:10px;font-weight:800;cursor:pointer}
+.copy1.done{background:var(--bone);color:var(--ob)}
+#m1PrintBtn{min-height:52px}
+.mailnote{margin:0;padding:10px 16px 14px;color:var(--plat);font-size:16px;border-bottom:1px solid var(--hair)}
+.savednote{display:block;color:var(--plat);font-size:15px;margin:6px 0 0}
+@media(max-width:600px){.acts{width:100%}.acts .mailbtn,.acts .copy1,.acts .printbtn{flex:1 1 100%;width:100%}}
+
 </style>
 </head>
 <body>
@@ -397,6 +407,9 @@ footer a{text-decoration:underline}
       <div class="field"><label for="m1claim">Claim or RO number</label><div class="inp"><input id="m1claim" autocomplete="off" placeholder="Claim or repair order number"></div></div>
       <div class="field"><label for="m1adj">Adjuster name</label><div class="inp"><input id="m1adj" autocomplete="off" placeholder="Adjuster name"></div></div>
       <div class="field"><label for="m1adjEmail">Adjuster email</label><div class="inp"><input id="m1adjEmail" type="email" autocomplete="off" placeholder="adjuster@example.com"></div></div>
+      <div class="field"><label for="m1custEmail">Customer email <span class="opt">Optional</span></label><small>Fills the To line on the Open Email to Customer button.</small><div class="inp"><input id="m1custEmail" type="email" autocomplete="off" placeholder="customer@example.com"></div></div>
+      <div class="field"><label for="m1apprEmail">Independent appraiser email(s) <span class="opt">Optional</span></label><small>Separate more than one with a comma. Saved on this device so you only type it once.</small><div class="inp"><input id="m1apprEmail" autocomplete="off" placeholder="appraiser@example.com"></div><span class="savednote" id="m1apprSaved"></span></div>
+      <div class="field"><label for="m1total">Blueprint total <span class="opt">Optional</span></label><small>Your Day-1 estimate total. Filled from the uploaded estimate when found.</small><div class="inp"><span class="pre">$</span><input id="m1total" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
       <div class="field"><label for="m1state">State</label><small>Sets the state insurance department link on the car owner copy.</small><div class="inp"><select id="m1state"><option value="">Choose the state</option></select></div></div>
     </div>
 
@@ -425,14 +438,16 @@ footer a{text-decoration:underline}
       <div class="out">
         <div class="out-head">
           <h3>A. Day-1 Adjuster Pre-Submission Shield Email<small>Written only. Stamped with arrival and submission times.</small></h3>
-          <div class="acts"><button type="button" class="copy1" data-copy1="adj">Copy</button></div>
+          <div class="acts"><a class="mailbtn" id="m1MailCarrier" href="mailto:">Open Email to Carrier</a><button type="button" class="copy1" data-copy1="adj">Copy Email</button></div>
         </div>
+        <p class="mailnote">Opens your phone or computer Mail app pre-filled so you can attach your phone photos and estimate PDF and tap Send.</p>
         <pre id="m1AdjOut"></pre>
       </div>
       <div class="out" id="m1OwnerOut">
         <div class="out-head">
           <h3>B. Day-1 Car Owner Copy<small>Plain-English email plus a 1-page printable Day-1 summary</small></h3>
           <div class="acts">
+            <a class="mailbtn" id="m1MailCustomer" href="mailto:">Open Email to Customer</a>
             <button type="button" class="copy1" data-copy1="owner">Copy Email</button>
             <button type="button" class="printbtn" id="m1PrintBtn">Print / Save 1-Page PDF</button>
           </div>
@@ -441,6 +456,16 @@ footer a{text-decoration:underline}
         <div class="paper-wrap">
           <article class="paper" id="m1Sheet"></article>
         </div>
+      </div>
+      <div class="out" id="m1ApprOut">
+        <div class="out-head">
+          <h3>C. Independent Appraiser Escalation (If Carrier Stalls or Cuts)<small>Optional. Ready-to-send packet for your independent appraiser.</small></h3>
+          <div class="acts">
+            <a class="mailbtn" id="m1MailAppraiser" href="mailto:">Open Email to Independent Appraiser</a>
+            <button type="button" class="copy1" data-copy1="appr">Copy Appraiser Packet</button>
+          </div>
+        </div>
+        <pre id="m1ApprText"></pre>
       </div>
     </div>
     <div class="locked" id="m1Locked" hidden>
@@ -1550,6 +1575,8 @@ footer a{text-decoration:underline}
       if (!t) { m1Msg("We could not find readable words in " + file.name + ". It may be a scanned image. Tap each line below to mark it yourself."); return; }
       m1Msg("Read " + file.name + ". The scrubber checked all 14 operations.");
       scanEstimate(t);
+      var tot = findTotal(t);
+      if (tot) $("m1total").value = tot.toFixed(2);
       m1SampleOn = false; $("m1SampleFlag").classList.remove("on");
     }, function () {
       m1Msg("We could not read " + file.name + " here. The PDF reader may be offline, or the file may be a scan. Tap each line below to mark it yourself.");
@@ -1582,6 +1609,19 @@ footer a{text-decoration:underline}
   $("m1sent").addEventListener("input", m1Clock);
   m1Defaults();
 
+  // Saved independent appraiser email(s)
+  var K_APPR = "cc_shortpay_ind_appraiser";
+  function loadAppr() {
+    var v = ls(true, K_APPR) || "";
+    if (v) { $("m1apprEmail").value = v; $("m1apprSaved").textContent = "Saved on this device."; }
+  }
+  $("m1apprEmail").addEventListener("input", function () {
+    var v = clean($("m1apprEmail").value);
+    ls(false, K_APPR, v);
+    $("m1apprSaved").textContent = v ? "Saved on this device." : "";
+  });
+  loadAppr();
+
   // Sample
   var m1SampleOn = false;
   var SAMPLE_DAY1 = [
@@ -1596,8 +1636,13 @@ footer a{text-decoration:underline}
     "Grand Total 2,140.00"
   ].join("\n");
   $("m1Sample").addEventListener("click", function () {
-    var s = { m1shop: "Sample Collision Center", m1phone: "(555) 010-2200", m1vehicle: "2023 Honda CR-V", m1owner: "Sample Owner", m1insurer: "Sample Insurance", m1claim: "SAMPLE-10422", m1adj: "Sample Adjuster", m1adjEmail: "adjuster@example.com", m1state: "Texas" };
+    var s = { m1shop: "Sample Collision Center", m1phone: "(555) 010-2200", m1vehicle: "2023 Honda CR-V", m1owner: "Sample Owner", m1insurer: "Sample Insurance", m1claim: "SAMPLE-10422", m1adj: "Sample Adjuster", m1adjEmail: "adjuster@example.com", m1custEmail: "customer@example.com", m1state: "Texas" };
     Object.keys(s).forEach(function (k) { $(k).value = s[k]; });
+    var savedAppr = ls(true, K_APPR) || "";
+    $("m1apprEmail").value = savedAppr || "appraiser@example.com";
+    $("m1apprSaved").textContent = savedAppr ? "Saved on this device." : "";
+    var sampleTotal = findTotal(SAMPLE_DAY1);
+    $("m1total").value = sampleTotal ? sampleTotal.toFixed(2) : "";
     m1Defaults();
     $("m1FileName").textContent = "sample-day-1-estimate.txt";
     scanEstimate(SAMPLE_DAY1);
@@ -1616,7 +1661,8 @@ footer a{text-decoration:underline}
     var d = {
       shop: clean($("m1shop").value), phone: clean($("m1phone").value), vehicle: clean($("m1vehicle").value), owner: clean($("m1owner").value),
       insurer: clean($("m1insurer").value), claim: clean($("m1claim").value), adj: clean($("m1adj").value), adjEmail: clean($("m1adjEmail").value),
-      state: $("m1state").value, arrive: parseLocal($("m1arrive").value), sent: parseLocal($("m1sent").value)
+      state: $("m1state").value, arrive: parseLocal($("m1arrive").value), sent: parseLocal($("m1sent").value),
+      custEmail: clean($("m1custEmail").value), apprEmail: clean($("m1apprEmail").value), total: num($("m1total").value)
     };
     var errs = [];
     if (!d.shop) errs.push("Type your shop name.");
@@ -1683,12 +1729,58 @@ footer a{text-decoration:underline}
     T.push("");
     T.push("We asked " + d.insurer + " to respond in writing within 48 hours. Until they answer in writing, the repair schedule and any rental days wait on their written response. We will keep you updated.");
     T.push("");
-    T.push("If you have questions about how your claim is handled, your state's insurance department is a calm, factual resource: " + d.st.dept + ", " + d.st.url);
+    T.push("YOUR RIGHTS AS THE CAR OWNER");
+    T.push("1. You have the right to choose your repair shop. No one should steer you to a different shop.");
+    T.push("2. You have the right to a safe, complete repair that follows the car maker's documented repair procedures.");
+    T.push("3. You have the right to ask your insurance company to respond in writing only, within 48 hours.");
+    T.push("");
+    T.push("IF YOU AND YOUR INSURER DISAGREE");
+    T.push("If your policy includes an Appraisal Clause, you may ask to use it to settle a disagreement about the amount of the loss. An independent appraiser can inspect the vehicle.");
+    T.push("You may also file a complaint with your state's insurance department: " + d.st.dept + ", " + d.st.url);
     T.push("");
     T.push("Thank you,");
     T.push(d.shop + (d.phone ? ", " + d.phone : ""));
     T.push("");
     T.push("Operational shop communication and factual claim documentation. Not legal advice.");
+    return T.join("\n");
+  }
+
+  function splitSubject(text) {
+    var lines = text.split("\n");
+    var subject = "";
+    if (lines[0].indexOf("Subject: ") === 0) { subject = lines[0].slice(9); lines = lines.slice(1); }
+    while (lines.length && lines[0] === "") lines.shift();
+    return { subject: subject, body: lines.join("\n") };
+  }
+  function mailtoLink(to, text) {
+    var addr = String(to || "").split(/[,;]/).map(function (x) { return x.trim().replace(/[\s?&#]/g, ""); }).filter(Boolean).join(",");
+    var s = splitSubject(text);
+    return "mailto:" + addr + "?subject=" + encodeURIComponent(s.subject) + "&body=" + encodeURIComponent(s.body);
+  }
+  function m1Appraiser(d) {
+    var T = [];
+    T.push("Subject: Independent inspection request, claim " + d.claim + ", " + d.vehicle);
+    T.push("");
+    T.push("Hello,");
+    T.push("");
+    T.push("We are asking for an independent inspection and Appraisal Clause review on this vehicle. The carrier has not approved the required documented operations in writing.");
+    T.push("");
+    T.push("Vehicle: " + d.vehicle);
+    T.push("Customer name: " + (d.owner || "Not listed"));
+    T.push("Claim #: " + d.claim);
+    T.push("Insurer: " + d.insurer);
+    T.push("Adjuster: " + (d.adj || "Not listed") + (d.adjEmail ? ", " + d.adjEmail : ""));
+    T.push("Arrival time: " + fmtDT(d.arrive));
+    T.push("Day-1 blueprint sent: " + fmtDT(d.sent) + " (" + d.clockText + " after arrival)");
+    T.push("Blueprint total: " + (d.total ? money(d.total) : "Not listed"));
+    T.push("Repair shop: " + d.shop + (d.phone ? ", " + d.phone : ""));
+    T.push("");
+    T.push("Please review the Day-1 blueprint, photos, measure printout, scan printout, and OEM procedures, and let us know your availability to inspect.");
+    T.push("");
+    T.push("Thank you,");
+    T.push(d.shop);
+    T.push("");
+    T.push("Operational shop communication. Not legal advice.");
     return T.join("\n");
   }
 
@@ -1747,9 +1839,13 @@ footer a{text-decoration:underline}
       $("access").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    lastM1 = { adj: m1Adjuster(d), owner: m1OwnerEmail(d) };
+    lastM1 = { adj: m1Adjuster(d), owner: m1OwnerEmail(d), appr: m1Appraiser(d) };
     $("m1AdjOut").textContent = lastM1.adj;
     $("m1OwnerEmail").textContent = lastM1.owner;
+    $("m1ApprText").textContent = lastM1.appr;
+    $("m1MailCarrier").href = mailtoLink(d.adjEmail, lastM1.adj);
+    $("m1MailCustomer").href = mailtoLink(d.custEmail, lastM1.owner);
+    $("m1MailAppraiser").href = mailtoLink(d.apprEmail, lastM1.appr);
     m1RenderSheet(d);
     var note;
     if (sample) note = "SAMPLE RESULT. Samples are free and do not use a free run. " + (access ? "" : "You have " + runsLeft() + " of 3 free runs left for real cars.");
@@ -1773,7 +1869,8 @@ footer a{text-decoration:underline}
   document.querySelectorAll(".copy1").forEach(function (btn) {
     btn.addEventListener("click", function () {
       if (!lastM1) return;
-      var text = btn.getAttribute("data-copy1") === "adj" ? lastM1.adj : lastM1.owner;
+      var k1 = btn.getAttribute("data-copy1");
+      var text = k1 === "adj" ? lastM1.adj : k1 === "appr" ? lastM1.appr : lastM1.owner;
       function done() { var old = btn.getAttribute("data-label") || btn.textContent; btn.setAttribute("data-label", old); btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
       else { fallback(text); done(); }
