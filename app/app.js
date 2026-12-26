@@ -11,6 +11,40 @@
   function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
+  function formatMoney(val){
+    var num = Number(val);
+    if(!isFinite(num)) return "$0";
+    var hasCents = Math.abs(num % 1) > 0.001;
+    return "$" + num.toLocaleString("en-US", {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function clearErrors(errId, ids){
+    var box = $(errId);
+    if(box){ box.textContent = ""; box.hidden = true; }
+    ids.forEach(function(id){
+      var el = $(id);
+      if(el) el.classList.remove("invalid");
+    });
+  }
+
+  function showErrors(errId, missing){
+    var box = $(errId);
+    if(box){
+      box.textContent = "Please fill in the required fields before building your letter: " + missing.map(function(m){ return m.label; }).join(", ") + ".";
+      box.hidden = false;
+    }
+    missing.forEach(function(m, idx){
+      var el = $(m.id);
+      if(el){
+        el.classList.add("invalid");
+        if(idx === 0) el.focus();
+      }
+    });
+  }
+
   var toastTimer = null;
   function toast(msg){
     var t = $("toast");
@@ -33,6 +67,11 @@
     document.body.removeChild(ta);
   }
 
+  function buildMailto(to, subj, body){
+    var addr = (to || "").trim();
+    return "mailto:" + (addr ? encodeURIComponent(addr) : "") + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  }
+
   // ---- MEMBERSHIP & PAYWALL STATE ----
   var memberActive = false;
   var memberEmail = lsGet(K_EMAIL) || "";
@@ -53,7 +92,7 @@
       pill.className = "pill active";
       if(pw) pw.hidden = true;
       if(banner){
-        banner.textContent = "ONE SYSTEM Whole-Shop License active" + (memberEmail ? " for " + memberEmail : "") + ". Unlimited access unlocked.";
+        banner.textContent = "Whole-Shop License active" + (memberEmail ? " for " + memberEmail : "") + ". Unlimited access unlocked.";
         banner.hidden = false;
       }
       if(acctTxt) acctTxt.textContent = "Active license verified for " + (memberEmail || "your shop") + ".";
@@ -71,7 +110,6 @@
     var sessionId = params.get("session_id");
     var magic = params.get("magic");
 
-    // 1. Verify real Stripe Checkout session_id (blocks raw ?paid=1 bypass)
     if(sessionId && sessionId.indexOf("cs_") === 0){
       try{
         var r = await fetch(API + "/api/verify-session", {
@@ -91,7 +129,6 @@
       }catch(e){}
     }
 
-    // 2. Verify magic link token if present
     if(!memberActive && magic){
       try{
         var r2 = await fetch(API + "/api/auth/verify?token=" + encodeURIComponent(magic));
@@ -107,7 +144,6 @@
       }catch(e){}
     }
 
-    // 3. Validate stored signed token against D1 membership status
     var savedTok = lsGet(K_TOKEN);
     if(!memberActive && savedTok){
       try{
@@ -120,7 +156,6 @@
           lsDel(K_TOKEN);
         }
       }catch(e){
-        // Offline fallback: trust previously signed token until back online
         memberActive = true;
       }
     }
@@ -128,7 +163,9 @@
   }
 
   // ---- TAB NAVIGATION ----
-  function switchTab(name){
+  var pendingTrainingQuery = "";
+
+  function switchTab(name, preserveHashQuery){
     var valid = ["short-pay", "total-loss", "training", "wins"];
     if(valid.indexOf(name) === -1) name = "short-pay";
     valid.forEach(function(t){
@@ -138,7 +175,9 @@
     document.querySelectorAll(".tab").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-tab") === name);
     });
-    if(location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    if(!preserveHashQuery && location.hash !== "#" + name){
+      history.replaceState(null, "", location.pathname + location.search + "#" + name);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -147,10 +186,21 @@
   });
 
   function applyHash(){
-    var h = (location.hash || "").replace("#", "");
-    if(h) switchTab(h);
-    var p = new URLSearchParams(location.search);
-    if(p.get("mode") === "2") setSpMode(2);
+    var rawHash = (location.hash || "").replace(/^#/, "");
+    var hashParts = rawHash.split("?");
+    var tabName = hashParts[0];
+    var hashParams = new URLSearchParams(hashParts[1] || "");
+    var searchParams = new URLSearchParams(location.search);
+
+    var q = hashParams.get("q") || searchParams.get("q") || "";
+    if(tabName) switchTab(tabName, Boolean(hashParts[1]));
+    if(searchParams.get("mode") === "2") setSpMode(2);
+    if(searchParams.get("mode") === "1") setSpMode(1);
+
+    if(tabName === "training" && q){
+      pendingTrainingQuery = q;
+      applyTrainingQuery(q);
+    }
   }
   window.addEventListener("hashchange", applyHash);
 
@@ -165,53 +215,121 @@
   $("spMode2Btn").addEventListener("click", function(){ setSpMode(2); });
 
   $("m1BuildBtn").addEventListener("click", function(){
-    var shop = ($("m1Shop").value || "Our Shop").trim();
-    var veh = ($("m1Veh").value || "Customer Vehicle").trim();
-    var claim = ($("m1Claim").value || "Pending").trim();
+    clearErrors("m1Error", ["m1Shop", "m1Veh"]);
+    var shop = ($("m1Shop").value || "").trim();
+    var veh = ($("m1Veh").value || "").trim();
+    var claim = ($("m1Claim").value || "").trim();
     var email = ($("m1Email").value || "").trim();
+
+    var missing = [];
+    if(!shop) missing.push({ id: "m1Shop", label: "Your Shop Name" });
+    if(!veh) missing.push({ id: "m1Veh", label: "Vehicle" });
+    if(missing.length){
+      showErrors("m1Error", missing);
+      return;
+    }
+
     var checked = [];
     document.querySelectorAll("#m1Checks input:checked").forEach(function(c){ checked.push("- " + c.value); });
     var nowStr = new Date().toLocaleString("en-US");
-    var subj = "Day-1 Written Repair Plan & File Lock - " + veh + " (Claim/RO: " + claim + ")";
+    var claimLine = claim ? (" | Claim/RO: " + claim) : "";
+    var subj = "Day-1 Written Repair Plan & File Notice - " + veh + (claim ? " (Claim/RO: " + claim + ")" : "");
     var body = [
       "Date/Time Stamp: " + nowStr,
       "Shop: " + shop,
-      "Vehicle: " + veh + " | Claim/RO: " + claim,
+      "Vehicle: " + veh + claimLine,
       "",
       "Hello,",
       "",
-      "This vehicle is in teardown at " + shop + ". To prevent repair delays and undocumented short-pays, our complete Day-1 documentation package is ready for written review:",
+      "This vehicle is currently in teardown at " + shop + ". To prevent repair delays and keep the file clear for all parties, our Day-1 documentation package is ready for your written review.",
       "",
-      checked.length ? checked.join("\n") : "- Complete Day-1 teardown, OEM procedures, and posted rate sheet ready.",
+      "Supporting documentation ready to attach below before sending:",
+      checked.length ? checked.join("\n") : "- Complete Day-1 teardown notes, OEM procedures, and posted shop rate sheet",
       "",
-      "Written-Only Rule: All line approvals, denials, or requests for additional photos must be sent in writing by reply to this email. We do not accept verbal phone approvals.",
+      "Written Communication Preference: Please send all line approvals, denials, or requests for additional photos in writing by reply to this email so our file and the vehicle owner have an accurate written record.",
       "",
-      "Please reply in writing within 24 hours with full written approval or a written line-by-line explanation of any refused factory-required operation so the vehicle owner has an accurate written record.",
+      "Please respond in writing within 2 business days so we can keep this repair moving without delay.",
       "",
       "Thank you,",
       shop
     ].join("\n");
     $("m1Out").textContent = "Subject: " + subj + "\n\n" + body;
-    $("m1MailBtn").href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    $("m1MailBtn").href = buildMailto(email, subj, body);
     $("m1Result").hidden = false;
-    toast("Day-1 Written Lock ready");
+    toast("Day-1 File Protection email ready");
   });
   $("m1CopyBtn").addEventListener("click", function(){ copyText($("m1Out").textContent); });
 
+  function buildMode2Sections(cut, shop, veh, st, gapFmt){
+    switch(cut){
+      case "Posted Labor Rate Cut":
+        return {
+          insurer: "Our shop's posted labor rates at " + shop + " are publicly displayed at our front counter, apply uniformly to all customers, and reflect local skilled technician wages, equipment, and facility overhead. Your current estimate applies a lower rate, leaving an unpaid difference of " + gapFmt + " on this repair.\nPlease confirm in writing within 2 business days whether the carrier will pay our posted shop rate or leave the " + gapFmt + " balance for the vehicle owner to review before repairs proceed.",
+          owner: shop + " charges its standard posted labor rate uniformly to every customer. Your insurer has currently approved a lower hourly rate on this estimate, leaving a " + gapFmt + " difference. You have the right to see your insurer's written position on this balance before we proceed."
+        };
+      case "Pre/Post Diagnostic Scan":
+        return {
+          insurer: "We have documented the vehicle manufacturer's requirement for pre- and post-repair diagnostic scans totaling " + gapFmt + " on this " + veh + " to identify fault codes and verify safety systems prior to delivery.\nPlease confirm written approval within 2 business days, or provide a written explanation of why the carrier is declining these diagnostic scans so the vehicle owner has a clear record.",
+          owner: "Modern vehicles require pre- and post-repair electronic diagnostic scans to verify safety systems after a collision. Your insurer has currently left " + gapFmt + " unpaid for these scans. You have the right to see your insurer's written position before we proceed."
+        };
+      case "OEM Factory Repair Procedure":
+        return {
+          insurer: "We have documented the vehicle manufacturer's published repair procedures for this " + veh + " totaling " + gapFmt + ", which are necessary to restore structural integrity and safety systems to OEM specifications.\nPlease confirm written approval within 2 business days, or state in writing why the carrier is declining these manufacturer procedures so the vehicle owner has an accurate record.",
+          owner: "Your vehicle manufacturer publishes specific repair steps required to restore crash safety properly. Your insurer has currently left " + gapFmt + " unpaid for these documented factory procedures. You have the right to review their written response before repairs proceed."
+        };
+      case "Blend / Refinish Operations":
+        return {
+          insurer: "We have documented the adjacent panel blending and refinish operations totaling " + gapFmt + " required on this " + veh + " to achieve a proper color match and durable finish consistent with estimating database standards.\nPlease confirm written approval within 2 business days, or provide a written explanation of any declined refinish lines so the vehicle owner can review the file.",
+          owner: "Blending adjacent panels and completing full refinish steps are required so the repaired paint matches the rest of your vehicle properly. Your insurer has currently left " + gapFmt + " unpaid on these refinish operations."
+        };
+      case "ADAS Calibration / Aiming":
+        return {
+          insurer: "We have documented the manufacturer-specified ADAS sensor and camera calibration totaling " + gapFmt + " required on this " + veh + " following collision repair so driver-assistance and safety systems operate accurately.\nPlease confirm written approval within 2 business days, or provide a written explanation of why the carrier is declining calibration so the vehicle owner has a clear written record.",
+          owner: "Your vehicle's safety sensors and cameras must be calibrated after collision repair so features like emergency braking and lane warnings work properly. Your insurer has currently left " + gapFmt + " unpaid for this required calibration."
+        };
+      case "OEM vs Aftermarket Parts":
+        return {
+          insurer: "We have documented a " + gapFmt + " difference on this " + veh + " between original manufacturer (OEM) replacement parts and non-OEM parts listed on the insurer's estimate, based on fit, finish, corrosion protection, and safety considerations.\nPlease confirm in writing within 2 business days whether the carrier will approve OEM parts or leave the " + gapFmt + " difference documented in writing for the vehicle owner to review.",
+          owner: "There is a " + gapFmt + " difference between original factory (OEM) parts and the aftermarket or recycled parts listed on your insurer's estimate. You have the right to see your options and your insurer's written position before parts are ordered."
+        };
+      default:
+        return {
+          insurer: "We have documented teardown labor, posted storage, and administrative handling charges totaling " + gapFmt + " incurred on this " + veh + " in accordance with " + shop + "'s posted shop rates.\nPlease confirm written approval and payment within 2 business days, or provide a written line-by-line explanation of any disputed item so the file remains accurately documented.",
+          owner: "Teardown, posted storage, and file handling charges totaling " + gapFmt + " have been incurred to inspect and document the damage to your vehicle. Your insurer has currently left this balance unpaid, and we are providing this written record so you can see where the claim stands."
+        };
+    }
+  }
+
   $("m2BuildBtn").addEventListener("click", function(){
+    clearErrors("m2Error", ["m2Shop", "m2State", "m2Veh", "m2Gap", "m2Cut"]);
+
+    var shop = ($("m2Shop").value || "").trim();
+    var st = ($("m2State").value || "").trim();
+    var veh = ($("m2Veh").value || "").trim();
+    var gapRaw = ($("m2Gap").value || "").trim();
+    var gapNum = Number(gapRaw);
+    var cut = ($("m2Cut").value || "").trim();
+    var adjEmail = ($("m2Email").value || "").trim();
+    var leadEmail = ($("m2LeadEmail").value || "").trim();
+
+    var missing = [];
+    if(!shop) missing.push({ id: "m2Shop", label: "Your Shop Name" });
+    if(!st) missing.push({ id: "m2State", label: "State" });
+    if(!veh) missing.push({ id: "m2Veh", label: "Vehicle" });
+    if(!gapRaw || !isFinite(gapNum) || gapNum <= 0) missing.push({ id: "m2Gap", label: "Short-Pay Dollar Gap ($)" });
+    if(!cut) missing.push({ id: "m2Cut", label: "What Insurance Cut" });
+
+    if(missing.length){
+      showErrors("m2Error", missing);
+      return;
+    }
+
     if(!memberActive && runsLeft() <= 0){
       $("paywallCard").hidden = false;
       $("paywallCard").scrollIntoView({ behavior: "smooth" });
-      toast("3 free runs used. Unlock ONE SYSTEM below.");
+      toast("3 free runs used. Unlock Whole-Shop Access below.");
       return;
     }
-    var shop = ($("m2Shop").value || "Our Shop").trim();
-    var st = ($("m2State").value || "US").trim();
-    var veh = ($("m2Veh").value || "Vehicle").trim();
-    var gap = ($("m2Gap").value || "0").trim();
-    var cut = $("m2Cut").value;
-    var adjEmail = ($("m2Email").value || "").trim();
-    var leadEmail = ($("m2LeadEmail").value || "").trim();
 
     if(!memberActive){
       lsSet(K_RUNS, String(runsUsed() + 1));
@@ -225,59 +343,80 @@
       }).catch(function(){});
     }
 
+    var gapFmt = formatMoney(gapNum);
     var nowStr = new Date().toLocaleString("en-US");
-    var subj = "Timestamped Written Refusal Record & Car Owner Notice - " + veh + " ($" + gap + " Gap)";
+    var sec = buildMode2Sections(cut, shop, veh, st, gapFmt);
+    var subj = "Written Short-Pay Notice & Car Owner Summary - " + veh + " (" + gapFmt + " Balance)";
     var body = [
-      "TIMESTAMPED WRITTEN RECORD (" + nowStr + ")",
+      "WRITTEN FILE NOTICE (" + nowStr + ")",
       "Shop: " + shop + " (" + st + ")",
       "Vehicle: " + veh,
-      "Unpaid / Short-Paid Operation: " + cut,
-      "Short-Pay Gap: $" + gap,
+      "Item in Question: " + cut,
+      "Unpaid Balance: " + gapFmt,
+      "",
+      "Hello,",
       "",
       "1. WRITTEN NOTICE TO INSURER:",
-      "Our shop has documented the required " + cut + " operation(s) totaling $" + gap + ". Company guidelines do not replace OEM repair procedures or safe repair standards.",
-      "Please approve this line in writing within 24 hours, OR state in writing why the carrier is refusing to pay for this factory-required operation so the vehicle owner has a clear written record.",
+      sec.insurer,
       "",
-      "2. PLAIN-ENGLISH SUMMARY FOR THE CAR OWNER:",
-      "Your vehicle needs " + cut + " to be restored safely and properly. Your insurer has currently left $" + gap + " unpaid on this item. You have the right to see what your insurer refuses to cover in writing before we proceed.",
+      "2. PLAIN-ENGLISH SUMMARY FOR THE VEHICLE OWNER:",
+      sec.owner,
       "",
-      "3. HOLD-THE-LINE RULE (ZERO PHONE HAGGLING):",
-      "Do not debate this by phone. Reply in writing only so every date, dollar, and refusal is permanently documented.",
+      "Please reply in writing to this email so all dates, dollar figures, and coverage decisions remain clearly documented for the file.",
       "",
       "Thank you,",
       shop
     ].join("\n");
 
     $("m2Out").textContent = "Subject: " + subj + "\n\n" + body;
-    $("m2MailBtn").href = "mailto:" + encodeURIComponent(adjEmail) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    $("m2MailBtn").href = buildMailto(adjEmail, subj, body);
     $("m2Result").hidden = false;
-    toast("Written Notice & Refusal Record built");
+    toast("Short-Pay Gap Letter ready");
   });
   $("m2CopyBtn").addEventListener("click", function(){ copyText($("m2Out").textContent); });
 
   // ---- TAB 2: TOTAL LOSS ----
   $("tlBuildBtn").addEventListener("click", function(){
-    var shop = ($("tlShop").value || "Our Shop").trim();
-    var veh = ($("tlVeh").value || "Total-Loss Vehicle").trim();
-    var claim = ($("tlClaim").value || "Pending").trim();
-    var amt = ($("tlAmt").value || "0").trim();
-    var rate = ($("tlRate").value || "125").trim();
+    clearErrors("tlError", ["tlShop", "tlVeh", "tlAmt", "tlRate"]);
+
+    var shop = ($("tlShop").value || "").trim();
+    var veh = ($("tlVeh").value || "").trim();
+    var claim = ($("tlClaim").value || "").trim();
+    var amtRaw = ($("tlAmt").value || "").trim();
+    var rateRaw = ($("tlRate").value || "").trim();
+    var amtNum = Number(amtRaw);
+    var rateNum = Number(rateRaw);
     var email = ($("tlEmail").value || "").trim();
+
+    var missing = [];
+    if(!shop) missing.push({ id: "tlShop", label: "Your Shop Name" });
+    if(!veh) missing.push({ id: "tlVeh", label: "Vehicle" });
+    if(!amtRaw || !isFinite(amtNum) || amtNum <= 0) missing.push({ id: "tlAmt", label: "Total Posted Charges ($)" });
+    if(!rateRaw || !isFinite(rateNum) || rateNum <= 0) missing.push({ id: "tlRate", label: "Posted Daily Storage Rate ($/day)" });
+
+    if(missing.length){
+      showErrors("tlError", missing);
+      return;
+    }
+
+    var amtFmt = formatMoney(amtNum);
+    var rateFmt = formatMoney(rateNum);
     var nowStr = new Date().toLocaleString("en-US");
-    var subj = "Written-Only Total Loss Invoice & Release Notice - " + veh + " (Claim " + claim + ")";
+    var claimPart = claim ? (" | Claim #: " + claim) : "";
+    var subj = "Written-Only Total Loss Invoice & Release Notice - " + veh + (claim ? " (Claim " + claim + ")" : "");
     var body = [
       "Date/Time Stamp: " + nowStr,
       "Shop: " + shop,
-      "Vehicle: " + veh + " | Claim #: " + claim,
-      "Current Posted Charges Due: $" + amt,
-      "Posted Daily Storage Rate: $" + rate + "/day",
+      "Vehicle: " + veh + claimPart,
+      "Current Posted Charges Due: " + amtFmt,
+      "Posted Daily Storage Rate: " + rateFmt + "/day",
       "",
       "Hello,",
       "",
       "Please note our written policy for total-loss vehicles at " + shop + ":",
       "",
       "1. WRITTEN COMMUNICATION ONLY: We do not negotiate posted charges by phone with third-party fee-auditing vendors. All communication must be in writing by email directly with the assigned licensed carrier representative.",
-      "2. POSTED CHARGES & STORAGE ACCRUAL: Posted charges currently total $" + amt + ". Posted daily storage ($" + rate + "/day) continues to accrue each calendar day until full payment is received and the vehicle is picked up.",
+      "2. POSTED CHARGES & STORAGE ACCRUAL: Posted charges currently total " + amtFmt + ". Posted daily storage (" + rateFmt + "/day) continues to accrue each calendar day until full payment is received and the vehicle is picked up.",
       "3. CLEAN RELEASE: Upon receipt of full payment for posted charges and signed owner release, we will make the vehicle available immediately during business hours.",
       "",
       "Please reply in writing to confirm payment issuance and pickup scheduling.",
@@ -286,13 +425,13 @@
       shop
     ].join("\n");
     $("tlOut").textContent = "Subject: " + subj + "\n\n" + body;
-    $("tlMailBtn").href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    $("tlMailBtn").href = buildMailto(email, subj, body);
     $("tlResult").hidden = false;
     toast("Total Loss Written Notice ready");
   });
   $("tlCopyBtn").addEventListener("click", function(){ copyText($("tlOut").textContent); });
 
-  // ---- TAB 3: RADICALLY SIMPLIFIED 1 DAILY UNIVERSAL TRAINING ----
+  // ---- TAB 3: DAILY SALES PLAYS ----
   var uniquePlays = [];
   var activePlay = null;
   var audioEl = $("trAudio");
@@ -308,10 +447,10 @@
     activePlay = p;
     audioEl.pause();
     audioEl.currentTime = 0;
-    audioBtn.innerHTML = "&#9654; Play Eric's Audio Narration (" + p.playId + ")";
-    $("trKicker").textContent = (isToday ? "Today's 1 Universal Play" : "Selected Universal Play") + " · " + p.playId;
+    audioBtn.textContent = "Play Eric's Audio Narration (" + p.playId + ")";
+    $("trKicker").textContent = (isToday ? "Today's Counter Play" : "Selected Counter Play") + " \u00b7 " + p.playId;
     $("trTitle").textContent = p.title;
-    $("trRule").textContent = "Remove Human Elements Rule: " + (p.why || p.opener || "Keep it calm, repeatable, and on paper.");
+    $("trRule").textContent = p.why || p.opener || "Keep it calm, repeatable, and on paper.";
     var lines = Array.isArray(p.script) ? p.script : [String(p.script || "")];
     $("trScript").innerHTML = lines.map(function(l){
       var d = document.createElement("div"); d.textContent = l;
@@ -323,7 +462,7 @@
     if(!activePlay) return;
     if(!audioEl.paused){
       audioEl.pause();
-      audioBtn.innerHTML = "&#9654; Resume Eric's Audio (" + activePlay.playId + ")";
+      audioBtn.textContent = "Resume Eric's Audio (" + activePlay.playId + ")";
       return;
     }
     var srcFull = (CFG.fullAudioBase || "audio/eric-full/") + activePlay.playId + ".mp3";
@@ -336,13 +475,13 @@
       };
     }
     audioEl.play().then(function(){
-      audioBtn.innerHTML = "&#9208; Pause Eric's Audio (" + activePlay.playId + ")";
+      audioBtn.textContent = "Pause Eric's Audio (" + activePlay.playId + ")";
     }).catch(function(){
-      toast("Tap again to play audio");
+      toast("Audio clip unavailable for this play; use the written script below.");
     });
   });
   audioEl.addEventListener("ended", function(){
-    if(activePlay) audioBtn.innerHTML = "&#9654; Replay Eric's Audio (" + activePlay.playId + ")";
+    if(activePlay) audioBtn.textContent = "Replay Eric's Audio (" + activePlay.playId + ")";
   });
 
   $("trCopyBtn").addEventListener("click", function(){
@@ -353,18 +492,51 @@
   $("trActionBtn").addEventListener("click", function(){
     var t = ((activePlay && (activePlay.title + " " + activePlay.sub)) || "").toLowerCase();
     if(t.indexOf("total") !== -1) switchTab("total-loss");
-    else switchTab("short-pay");
+    else { switchTab("short-pay"); setSpMode(2); }
   });
+
+  function scorePlay(p, needle){
+    if(!needle) return 1;
+    var title = (p.title || "").toLowerCase();
+    var sub = (p.sub || "").toLowerCase();
+    var why = (p.why || "").toLowerCase();
+    var opener = (p.opener || "").toLowerCase();
+    var script = (Array.isArray(p.script) ? p.script.join(" ") : String(p.script || "")).toLowerCase();
+    var pid = (p.playId || "").toLowerCase();
+
+    var terms = [needle];
+    if(needle === "steer" || needle === "steering") terms.push("steering", "program shop", "their shop", "preferred shop", "drp");
+    if(needle === "drp") terms.push("drp", "program shop", "preferred shop", "steering");
+    if(needle === "keys") terms.push("drop-off", "drop off", "walk-in", "quote", "estimate", "steering");
+
+    var score = 0;
+    for(var i=0;i<terms.length;i++){
+      var w = terms[i];
+      if(sub.indexOf(w) !== -1) score += 10;
+      if(title.indexOf(w) !== -1) score += 8;
+      if(pid.indexOf(w) !== -1) score += 6;
+      if(opener.indexOf(w) !== -1) score += 4;
+      if(why.indexOf(w) !== -1) score += 3;
+      if(script.indexOf(w) !== -1) score += 2;
+    }
+    if(score > 0 && (p.playId === "T4-02" || p.playId === "T2-07" || p.playId === "T6-07")) score += 15;
+    return score;
+  }
 
   function renderPlayList(q){
     var list = $("trList");
     var needle = (q || "").trim().toLowerCase();
-    var filtered = uniquePlays.filter(function(p){
-      if(!needle) return true;
-      return (p.title + " " + (p.sub || "") + " " + (p.why || "") + " " + p.playId).toLowerCase().indexOf(needle) !== -1;
+    var scored = [];
+    uniquePlays.forEach(function(p){
+      var sc = scorePlay(p, needle);
+      if(sc > 0) scored.push({ p: p, sc: sc });
     });
+    if(needle){
+      scored.sort(function(a, b){ return b.sc - a.sc; });
+    }
     list.innerHTML = "";
-    filtered.forEach(function(p){
+    scored.forEach(function(item){
+      var p = item.p;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "play-row";
@@ -378,6 +550,19 @@
       });
       list.appendChild(b);
     });
+    return scored.map(function(x){ return x.p; });
+  }
+
+  function applyTrainingQuery(q){
+    if(!q) return;
+    var inp = $("trSearch");
+    if(inp) inp.value = q;
+    var lib = $("trLibrary");
+    if(lib) lib.open = true;
+    if(uniquePlays.length){
+      var matches = renderPlayList(q);
+      if(matches.length) renderPlay(matches[0], false);
+    }
   }
 
   $("trSearch").addEventListener("input", function(e){ renderPlayList(e.target.value); });
@@ -391,22 +576,24 @@
       }
     });
     if(uniquePlays.length){
-      var idx = dayOfYear() % uniquePlays.length;
-      renderPlay(uniquePlays[idx], true);
-      renderPlayList("");
+      if(pendingTrainingQuery){
+        applyTrainingQuery(pendingTrainingQuery);
+      } else {
+        var idx = dayOfYear() % uniquePlays.length;
+        renderPlay(uniquePlays[idx], true);
+        renderPlayList("");
+      }
     }
   }).catch(function(){
-    $("trTitle").textContent = "Reload to load Today's 1 Play";
+    $("trTitle").textContent = "Reload to load Today's Play";
   });
 
-  // ---- TAB 4: SHOP WINS & $1B MISSION LEDGER ----
+  // ---- TAB 4: SHOP WINS WALL ----
   function renderLedger(d){
     var amt = Number(d.total_recovered || 15853);
     var cnt = Number(d.win_count || 2);
     $("wLedgerAmt").textContent = "$" + Math.round(amt).toLocaleString("en-US");
-    $("wLedgerMeta").textContent = "Verified progress toward our $1,000,000,000 aspirational goal (" + cnt.toLocaleString("en-US") + " verified " + (cnt === 1 ? "win" : "wins") + " logged)";
-    var pct = Math.max(1, Math.min(100, (amt / 1000000000) * 100));
-    $("wLedgerFill").style.width = pct + "%";
+    $("wLedgerMeta").textContent = cnt.toLocaleString("en-US") + " verified " + (cnt === 1 ? "win" : "wins") + " logged in writing";
 
     var list = $("wList");
     list.innerHTML = "";
@@ -415,13 +602,13 @@
       el.className = "win-item";
       var head = document.createElement("div"); head.className = "win-head";
       var a = document.createElement("div"); a.className = "win-amt"; a.textContent = "$" + Number(w.amount).toLocaleString("en-US") + " Recovered";
-      var m = document.createElement("div"); m.className = "win-meta"; m.textContent = (w.win_type || "Shop Win") + " · " + (w.state || "US") + " · " + (w.shop_label || "Independent Shop");
+      var m = document.createElement("div"); m.className = "win-meta"; m.textContent = (w.win_type || "Shop Win") + " \u00b7 " + (w.state || "US") + " \u00b7 " + (w.shop_label || "Independent Shop");
       head.appendChild(a); head.appendChild(m);
       var p = document.createElement("p"); p.className = "muted"; p.style.marginBottom = "10px"; p.textContent = w.summary || "";
       var shareBtn = document.createElement("button");
       shareBtn.type = "button"; shareBtn.className = "btn-sm"; shareBtn.textContent = "Copy Shareable Win Card";
       shareBtn.addEventListener("click", function(){
-        var cardTxt = "$" + Number(w.amount).toLocaleString("en-US") + " recovered in writing (" + (w.win_type || "Collision Closer") + ", zero phone haggling).\n\nOur Mission: $1 Billion Recovered for Independent Collision Shops.\nRun 1 free car: https://collisioncloser.com/";
+        var cardTxt = "$" + Number(w.amount).toLocaleString("en-US") + " recovered in writing (" + (w.win_type || "Collision Closer") + ", zero phone haggling).\n\nRun 1 free car: https://collisioncloser.com/";
         copyText(cardTxt);
       });
       el.appendChild(head); el.appendChild(p); el.appendChild(shareBtn);
@@ -456,7 +643,7 @@
       var d = await r.json();
       if(d && d.ok){
         $("wAmt").value = ""; $("wSummary").value = "";
-        toast("Win added to the live $1B Mission Counter!");
+        toast("Win added to the Shop Wins Wall!");
         loadLedger();
       } else {
         toast((d && d.error) || "Could not save win");
@@ -519,7 +706,6 @@
       window.open(CFG.portalUrl || "https://billing.stripe.com/p/login/8x2aEPfCr4W5dLV65V2Fa00", "_blank", "noopener");
     }
   });
-
 
   // ---- START HERE CHOOSER & WHAT TO DO NEXT ----
   if($("startShortPayBtn")){

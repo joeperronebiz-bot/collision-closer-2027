@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ONE SYSTEM Workspace | The Collision Closer 2027</title>
+<title>Collision Closer Workspace | The Collision Closer 2027</title>
 <meta name="theme-color" content="#0A0B0D">
-<meta name="description" content="One paper-only operating system for independent collision repair shops: Short-Pay Tool, Total Loss Helper, 1 Daily Training, and Live $1 Billion Recovery Mission.">
+<meta name="description" content="Written short-pay letters, total-loss storage notices, daily counter plays, and verified shop wins for independent collision shops across all 50 states.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -15,10 +15,10 @@
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/"><img src="icons/icon-192.png" alt="Collision Closer"><span>ONE SYSTEM</span></a>
+    <a class="brand" href="/"><img src="icons/icon-192.png" alt="Collision Closer"><span>COLLISION CLOSER</span></a>
     <div class="top-r">
       <span class="pill" id="accessPill">3 of 3 free runs left</span>
-      <button class="btn-sm" id="acctBtn" type="button">Account / License</button>
+      <button class="btn-sm" id="acctBtn" type="button">Account</button>
     </div>
   </div>
 </header>
@@ -27,65 +27,62 @@
   <div class="banner" id="paidBanner" hidden></div>
 
   <div class="start-here" id="startHereBox">
-    <div class="kicker">Start Here (60 Seconds)</div>
+    <div class="kicker">Start Here &middot; 60 Seconds</div>
     <h2>Which car is bleeding money in your shop right now?</h2>
     <div class="start-grid">
       <button type="button" class="start-btn on" id="startShortPayBtn">
-        1. Insurance Short-Paid My Estimate
-        <small>Build a Day-1 Lock or Car Owner Notice + Written Refusal Record</small>
+        1. Insurance Cut My Estimate
+        <small>Build a clean Short-Pay Gap Letter or Day-1 File Protection email</small>
       </button>
       <button type="button" class="start-btn" id="startTotalLossBtn">
-        2. Total Loss / 3rd-Party Vendor Lowballing Me
-        <small>Shut down phone haggling &amp; send the licensed-adjuster-only written notice</small>
+        2. Total Loss Storage Lowball
+        <small>Shut down phone haggling with the written licensed-adjuster-only notice</small>
       </button>
     </div>
-    <p class="muted" style="margin:0">Free on your first 3 cars. No card. No login. Enter 3 numbers and your finished written notice appears below.</p>
+    <p class="muted" style="margin:0">Free on your first 3 cars. No card. No login. Enter your file facts and your finished written notice appears below.</p>
   </div>
 
   <!-- TAB 1: SHORT-PAY -->
   <section class="panel on" id="panel-short-pay">
     <div class="hero-box">
-      <div class="kicker">Tab 1 &middot; Paper-Only Short-Pay Engine</div>
+      <div class="kicker">Written Short-Pay Letters</div>
       <h1>Close Short-Pay Gaps in 60 Seconds</h1>
-      <p class="muted">1 job in 2027 pays for this, and the rest is yours to keep. Put the facts on paper with zero voice haggling.</p>
+      <p class="muted">1 job in 2027 pays for this, and the rest is yours to keep. Put the facts on paper with zero phone haggling.</p>
       <div class="seg">
-        <button type="button" class="on" id="spMode1Btn">Mode 1: First-24-Hours Scrub</button>
-        <button type="button" id="spMode2Btn">Mode 2: Fight a Short-Pay</button>
+        <button type="button" class="on" id="spMode1Btn">Day-1 File Protection</button>
+        <button type="button" id="spMode2Btn">Short-Pay Gap Letter</button>
       </div>
     </div>
 
     <div id="spMode1">
       <div class="card">
-        <h2>First-24-Hours Written Lock (Stop Short-Pays on Day 1)</h2>
-        <p class="muted">Check every line before calling anyone. One written email locks the file before an adjuster starts cutting.</p>
+        <h2>Day-1 File Protection (Stop Short-Pays Before They Start)</h2>
+        <p class="muted">Send one clean written email on Day 1 so every approval and line item stays documented from the start.</p>
         <div class="grid2">
-          <label class="fld"><span>Your Shop Name</span><input type="text" id="m1Shop" placeholder="e.g. Summit Auto Body"></label>
-          <label class="fld"><span>Vehicle (Year / Make / Model)</span><input type="text" id="m1Veh" placeholder="e.g. 2023 Ford F-150"></label>
-          <label class="fld"><span>Claim / RO #</span><input type="text" id="m1Claim" placeholder="e.g. RO-4418"></label>
+          <label class="fld"><span>Your Shop Name *</span><input type="text" id="m1Shop" placeholder="e.g. Summit Auto Body" required></label>
+          <label class="fld"><span>Vehicle (Year / Make / Model) *</span><input type="text" id="m1Veh" placeholder="e.g. 2023 Ford F-150" required></label>
+          <label class="fld"><span>Claim / RO # (Optional)</span><input type="text" id="m1Claim" placeholder="e.g. RO-4418"></label>
           <label class="fld"><span>Adjuster Email (Optional)</span><input type="email" id="m1Email" placeholder="adjuster@carrier.com"></label>
         </div>
         <div class="chk-list" id="m1Checks">
-          <label class="chk"><input type="checkbox" checked value="Pre-repair diagnostic scan printed and attached"><span>1. Pre-Repair Diagnostic Scan (printed + attached)</span></label>
-          <label class="chk"><input type="checkbox" checked value="OEM factory repair procedures printed for every damaged panel"><span>2. OEM Factory Repair Procedures (printed for every damaged panel)</span></label>
+          <label class="chk"><input type="checkbox" checked value="Pre-repair diagnostic scan"><span>1. Pre-Repair Diagnostic Scan</span></label>
+          <label class="chk"><input type="checkbox" checked value="OEM factory repair procedures for damaged panels"><span>2. OEM Factory Repair Procedures for Damaged Panels</span></label>
           <label class="chk"><input type="checkbox" checked value="Full teardown photos showing hidden damage and broken brackets"><span>3. Full Teardown Photos (hidden damage + broken brackets)</span></label>
-          <label class="chk"><input type="checkbox" checked value="Not-included P-page operations itemized (blend, R&I, corrosion, cover car)"><span>4. Not-Included P-Page Operations Itemized (blend, R&amp;I, corrosion)</span></label>
-          <label class="chk"><input type="checkbox" checked value="Posted shop labor rate sheet attached to file"><span>5. Posted Shop Labor Rate Sheet Attached</span></label>
-          <label class="chk"><input type="checkbox" checked value="Written-only approval rule: no verbal phone approvals"><span>6. Written-Only Approval Rule (zero verbal phone approvals)</span></label>
+          <label class="chk"><input type="checkbox" checked value="Itemized not-included repair operations (blend, R&I, corrosion protection)"><span>4. Not-Included Repair Operations (blend, R&amp;I, corrosion)</span></label>
+          <label class="chk"><input type="checkbox" checked value="Posted shop labor rate sheet"><span>5. Posted Shop Labor Rate Sheet</span></label>
+          <label class="chk"><input type="checkbox" checked value="Written-only communication preference for approvals and denials"><span>6. Written-Only Approvals (no verbal phone approvals)</span></label>
         </div>
-        <button class="btn primary full" id="m1BuildBtn" type="button">Build Day-1 Written Lock Email</button>
+        <div class="err-box" id="m1Error" role="alert" hidden></div>
+        <button class="btn primary full" id="m1BuildBtn" type="button">Build Day-1 File Protection Email</button>
         <div id="m1Result" hidden>
           <div class="out-box" id="m1Out"></div>
           <div class="row">
             <a class="btn primary" id="m1MailBtn" href="#">Open in My Email</a>
             <button class="btn" id="m1CopyBtn" type="button">Copy Text</button>
           </div>
-          <div class="next-steps">
-            <h3>What To Do Next (3 Steps)</h3>
-            <ol>
-              <li><b>Send it right now:</b> Tap "Open in My Email" (or "Copy Text") and send it from your shop email so it is timestamped on paper.</li>
-              <li><b>Do not argue on the phone:</b> If an adjuster or third-party vendor calls to haggle, say "Please reply to my written notice by email" and hang up.</li>
-              <li><b>Train your shop in 90 seconds:</b> <button type="button" class="btn-sm js-go-training" style="margin-left:4px">Play Today's 1 Daily Training &rarr;</button> so your whole team runs paper-only every day.</li>
-            </ol>
+          <p class="attach-note">Reminder: Attach your estimate, scans, and teardown photos in your email app before hitting Send.</p>
+          <div class="owner-tip">
+            <strong>Owner Tip (Not Included in Email):</strong> If an adjuster calls to debate lines by phone, calmly ask them to reply to this email so every approval or refusal stays timestamped in writing.
           </div>
         </div>
       </div>
@@ -93,19 +90,75 @@
 
     <div id="spMode2" hidden>
       <div class="card">
-        <h2>Car Owner Notice + Timestamped Written Refusal Record</h2>
-        <p class="muted">Stop arguing alone with an adjuster paid to say no. Put plain-English facts in writing for the car owner and insurer.</p>
+        <h2>Short-Pay Gap Letter (Insurer + Car Owner Record)</h2>
+        <p class="muted">Stop arguing alone on the phone. Build a calm, plain-English written record of the exact unpaid balance.</p>
         <div class="grid2">
-          <label class="fld"><span>Your Shop Name</span><input type="text" id="m2Shop" placeholder="e.g. Summit Auto Body"></label>
-          <label class="fld"><span>State</span><input type="text" id="m2State" placeholder="e.g. TX"></label>
-          <label class="fld"><span>Vehicle (Year / Make / Model)</span><input type="text" id="m2Veh" placeholder="e.g. 2022 Toyota Camry"></label>
-          <label class="fld"><span>Short-Pay Dollar Gap ($)</span><input type="number" id="m2Gap" placeholder="e.g. 1850" min="1"></label>
-          <label class="fld"><span>Cut Type</span>
-            <select id="m2Cut">
+          <label class="fld"><span>Your Shop Name *</span><input type="text" id="m2Shop" placeholder="e.g. Summit Auto Body" required></label>
+          <label class="fld"><span>State *</span>
+            <select id="m2State" required>
+              <option value="">Select state...</option>
+              <option value="AL">Alabama (AL)</option>
+              <option value="AK">Alaska (AK)</option>
+              <option value="AZ">Arizona (AZ)</option>
+              <option value="AR">Arkansas (AR)</option>
+              <option value="CA">California (CA)</option>
+              <option value="CO">Colorado (CO)</option>
+              <option value="CT">Connecticut (CT)</option>
+              <option value="DE">Delaware (DE)</option>
+              <option value="DC">District of Columbia (DC)</option>
+              <option value="FL">Florida (FL)</option>
+              <option value="GA">Georgia (GA)</option>
+              <option value="HI">Hawaii (HI)</option>
+              <option value="ID">Idaho (ID)</option>
+              <option value="IL">Illinois (IL)</option>
+              <option value="IN">Indiana (IN)</option>
+              <option value="IA">Iowa (IA)</option>
+              <option value="KS">Kansas (KS)</option>
+              <option value="KY">Kentucky (KY)</option>
+              <option value="LA">Louisiana (LA)</option>
+              <option value="ME">Maine (ME)</option>
+              <option value="MD">Maryland (MD)</option>
+              <option value="MA">Massachusetts (MA)</option>
+              <option value="MI">Michigan (MI)</option>
+              <option value="MN">Minnesota (MN)</option>
+              <option value="MS">Mississippi (MS)</option>
+              <option value="MO">Missouri (MO)</option>
+              <option value="MT">Montana (MT)</option>
+              <option value="NE">Nebraska (NE)</option>
+              <option value="NV">Nevada (NV)</option>
+              <option value="NH">New Hampshire (NH)</option>
+              <option value="NJ">New Jersey (NJ)</option>
+              <option value="NM">New Mexico (NM)</option>
+              <option value="NY">New York (NY)</option>
+              <option value="NC">North Carolina (NC)</option>
+              <option value="ND">North Dakota (ND)</option>
+              <option value="OH">Ohio (OH)</option>
+              <option value="OK">Oklahoma (OK)</option>
+              <option value="OR">Oregon (OR)</option>
+              <option value="PA">Pennsylvania (PA)</option>
+              <option value="RI">Rhode Island (RI)</option>
+              <option value="SC">South Carolina (SC)</option>
+              <option value="SD">South Dakota (SD)</option>
+              <option value="TN">Tennessee (TN)</option>
+              <option value="TX">Texas (TX)</option>
+              <option value="UT">Utah (UT)</option>
+              <option value="VT">Vermont (VT)</option>
+              <option value="VA">Virginia (VA)</option>
+              <option value="WA">Washington (WA)</option>
+              <option value="WV">West Virginia (WV)</option>
+              <option value="WI">Wisconsin (WI)</option>
+              <option value="WY">Wyoming (WY)</option>
+            </select>
+          </label>
+          <label class="fld"><span>Vehicle (Year / Make / Model) *</span><input type="text" id="m2Veh" placeholder="e.g. 2022 Toyota Camry" required></label>
+          <label class="fld"><span>Short-Pay Dollar Gap ($) *</span><input type="number" id="m2Gap" placeholder="e.g. 1840" min="1" step="any" required></label>
+          <label class="fld"><span>What Did Insurance Cut? *</span>
+            <select id="m2Cut" required>
+              <option value="">Select what insurance cut...</option>
+              <option value="Posted Labor Rate Cut">Posted Labor Rate Cut</option>
               <option value="Pre/Post Diagnostic Scan">Pre / Post Diagnostic Scan</option>
               <option value="OEM Factory Repair Procedure">OEM / Factory Repair Procedure</option>
               <option value="Blend / Refinish Operations">Blend / Refinish Operations</option>
-              <option value="Posted Labor Rate Cut">Posted Labor Rate Cut</option>
               <option value="ADAS Calibration / Aiming">ADAS Calibration / Aiming</option>
               <option value="OEM vs Aftermarket Parts">OEM vs Aftermarket Parts</option>
               <option value="Teardown / Storage / Admin">Teardown / Storage / Admin</option>
@@ -113,20 +166,28 @@
           </label>
           <label class="fld"><span>Adjuster Email (Optional)</span><input type="email" id="m2Email" placeholder="adjuster@carrier.com"></label>
         </div>
-        <label class="fld"><span>Shop Email (Optional: save your notice &amp; cross-device access)</span><input type="email" id="m2LeadEmail" placeholder="owner@yourshop.com"></label>
-        <button class="btn primary full" id="m2BuildBtn" type="button">Build Written Notice &amp; Refusal Record (Uses 1 Free Run)</button>
+        <details class="opt-details">
+          <summary>Optional: Save notice &amp; cross-device access</summary>
+          <label class="fld" style="margin-top:10px;margin-bottom:0"><span>Your Shop Email (Optional)</span><input type="email" id="m2LeadEmail" placeholder="owner@yourshop.com"></label>
+        </details>
+        <div class="err-box" id="m2Error" role="alert" hidden></div>
+        <button class="btn primary full" id="m2BuildBtn" type="button">Build Short-Pay Gap Letter</button>
         <div id="m2Result" hidden>
           <div class="out-box" id="m2Out"></div>
           <div class="row">
             <a class="btn primary" id="m2MailBtn" href="#">Open in My Email</a>
             <button class="btn" id="m2CopyBtn" type="button">Copy Text</button>
           </div>
+          <p class="attach-note">Reminder: Attach your estimate, rate sheet, or OEM documentation in your email app before hitting Send.</p>
+          <div class="owner-tip">
+            <strong>Owner Tip (Not Included in Email):</strong> Keep all follow-up in writing. Do not debate this balance on a phone call. If the adjuster calls, say "Please reply to my written email so we have an accurate record for the vehicle owner" and end the call politely.
+          </div>
           <div class="next-steps">
             <h3>What To Do Next (3 Steps)</h3>
             <ol>
-              <li><b>Send it right now:</b> Tap "Open in My Email" (or "Copy Text") and send it from your shop email so it is timestamped on paper.</li>
-              <li><b>Do not argue on the phone:</b> If an adjuster or third-party vendor calls to haggle, say "Please reply to my written notice by email" and hang up.</li>
-              <li><b>Train your shop in 90 seconds:</b> <button type="button" class="btn-sm js-go-training" style="margin-left:4px">Play Today's 1 Daily Training &rarr;</button> so your whole team runs paper-only every day.</li>
+              <li><b>Send it right now:</b> Tap "Open in My Email" (or "Copy Text"), attach your supporting PDF/photos, and send from your shop email.</li>
+              <li><b>Share the car owner summary:</b> Walk the vehicle owner through the plain-English summary in person or by email so there are zero surprises.</li>
+              <li><b>Run 1 counter play today:</b> <button type="button" class="btn-sm js-go-training" style="margin-left:4px">Open Daily Sales Plays &rarr;</button></li>
             </ol>
           </div>
         </div>
@@ -136,18 +197,18 @@
     <div class="paywall" id="paywallCard" hidden>
       <div class="kicker">Unlock Unlimited Whole-Shop Access</div>
       <h2>1 Job in 2027 Pays for This, and the Rest Is Yours to Keep. Just 1.</h2>
-      <p class="muted">One system, one license for your entire shop (phone and office PC). Plain 30-day money-back guarantee. Self-serve billing portal.</p>
+      <p class="muted">One license for your entire shop on phone and office PC. Plain 30-day money-back guarantee. Self-serve billing portal.</p>
       <div class="plan-grid">
         <div class="plan-card">
           <div class="kicker">Monthly Billing</div>
           <div class="plan-price">$197<small>/month</small></div>
-          <p class="muted">Unlimited Short-Pay runs, Total Loss notices, Daily Eric Training, and Shop Wins Ledger.</p>
+          <p class="muted">Unlimited Short-Pay letters, Total Loss notices, Daily Sales Plays, and Shop Wins Wall.</p>
           <a class="btn primary full" id="buyMonthlyBtn" href="https://buy.stripe.com/14A5kvbmb1JT9vF2TJ2Fa0l">Unlock Monthly ($197/mo)</a>
         </div>
         <div class="plan-card best">
           <div class="kicker">Full-Year Paid-In-Full &middot; Save 2 Months</div>
           <div class="plan-price">$1,970<small>/year</small></div>
-          <p class="muted">Same ONE SYSTEM Whole-Shop License for 12 full months. 1 recovered job covers the entire year.</p>
+          <p class="muted">Same Whole-Shop License for 12 full months. 1 recovered job covers the entire year.</p>
           <a class="btn primary full" id="buyAnnualBtn" href="https://buy.stripe.com/aFa28jcqf0FPbDNfGv2Fa0m">Unlock Full Year ($1,970/yr)</a>
         </div>
       </div>
@@ -161,19 +222,20 @@
   <!-- TAB 2: TOTAL LOSS -->
   <section class="panel" id="panel-total-loss">
     <div class="hero-box">
-      <div class="kicker">Tab 2 &middot; Zero Phone Haggling</div>
+      <div class="kicker">Total Loss Storage Notice</div>
       <h1>Total Loss No-Haggle Written Notice</h1>
       <p class="muted">Third-party fee-auditing vendors get paid to grind you down by phone. Shut down voice calls and put licensed-adjuster-only written terms on the record.</p>
     </div>
     <div class="card">
       <div class="grid2">
-        <label class="fld"><span>Your Shop Name</span><input type="text" id="tlShop" placeholder="e.g. Summit Auto Body"></label>
-        <label class="fld"><span>Vehicle (Year / Make / Model)</span><input type="text" id="tlVeh" placeholder="e.g. 2021 Honda CR-V"></label>
-        <label class="fld"><span>Claim #</span><input type="text" id="tlClaim" placeholder="e.g. CLM-90210"></label>
-        <label class="fld"><span>Total Posted Charges ($)</span><input type="number" id="tlAmt" placeholder="e.g. 7553" min="1"></label>
-        <label class="fld"><span>Posted Daily Storage Rate ($/day)</span><input type="number" id="tlRate" placeholder="e.g. 125" min="1"></label>
+        <label class="fld"><span>Your Shop Name *</span><input type="text" id="tlShop" placeholder="e.g. Summit Auto Body" required></label>
+        <label class="fld"><span>Vehicle (Year / Make / Model) *</span><input type="text" id="tlVeh" placeholder="e.g. 2021 Honda CR-V" required></label>
+        <label class="fld"><span>Claim # (Optional)</span><input type="text" id="tlClaim" placeholder="e.g. CLM-90210"></label>
+        <label class="fld"><span>Total Posted Charges ($) *</span><input type="number" id="tlAmt" placeholder="e.g. 7553" min="1" step="any" required></label>
+        <label class="fld"><span>Posted Daily Storage Rate ($/day) *</span><input type="number" id="tlRate" placeholder="e.g. 125" min="1" step="any" required></label>
         <label class="fld"><span>Carrier / Adjuster Email (Optional)</span><input type="email" id="tlEmail" placeholder="claims@carrier.com"></label>
       </div>
+      <div class="err-box" id="tlError" role="alert" hidden></div>
       <button class="btn primary full" id="tlBuildBtn" type="button">Build Written Total Loss Notice</button>
       <div id="tlResult" hidden>
         <div class="out-box" id="tlOut"></div>
@@ -181,14 +243,10 @@
           <a class="btn primary" id="tlMailBtn" href="#">Open in My Email</a>
           <button class="btn" id="tlCopyBtn" type="button">Copy Text</button>
         </div>
-        <div class="next-steps">
-            <h3>What To Do Next (3 Steps)</h3>
-            <ol>
-              <li><b>Send it right now:</b> Tap "Open in My Email" (or "Copy Text") and send it from your shop email so it is timestamped on paper.</li>
-              <li><b>Do not argue on the phone:</b> If an adjuster or third-party vendor calls to haggle, say "Please reply to my written notice by email" and hang up.</li>
-              <li><b>Train your shop in 90 seconds:</b> <button type="button" class="btn-sm js-go-training" style="margin-left:4px">Play Today's 1 Daily Training &rarr;</button> so your whole team runs paper-only every day.</li>
-            </ol>
-          </div>
+        <p class="attach-note">Reminder: Attach your itemized invoice and posted rate sheet in your email app before hitting Send.</p>
+        <div class="owner-tip">
+          <strong>Owner Tip (Not Included in Email):</strong> If a third-party vendor calls after you send this, say: "We handle total-loss invoices in writing only with the licensed carrier adjuster. Please have them reply to our email." Then hang up.
+        </div>
       </div>
     </div>
     <div class="card">
@@ -198,19 +256,19 @@
     </div>
   </section>
 
-  <!-- TAB 3: 1 DAILY TRAINING (RADICALLY SIMPLIFIED UNIVERSAL TRAINING) -->
+  <!-- TAB 3: DAILY SALES PLAYS -->
   <section class="panel" id="panel-training">
     <div class="hero-box">
-      <div class="kicker">Tab 3 &middot; Train Humans to Remove Human Elements</div>
-      <h1>Today's 1 Universal Play</h1>
-      <p class="muted">One play a day for any independent shop owner, estimator, or office admin in all 50 states. No jargon, no ranks, no guesswork. Listen once, put it on paper.</p>
+      <div class="kicker">Daily Sales Plays &middot; All 50 States</div>
+      <h1>Today's Counter Play</h1>
+      <p class="muted">One 60-second play a day for any independent shop owner, estimator, or office manager nationwide. Listen once, run it at the counter.</p>
     </div>
 
     <div class="card featured" id="todayPlayCard">
-      <div class="kicker" id="trKicker">Loading Today's 1 Play...</div>
+      <div class="kicker" id="trKicker">Loading Today's Play...</div>
       <h2 id="trTitle">Loading...</h2>
       <p class="muted" id="trRule"></p>
-      <button class="audio-btn" id="trAudioBtn" type="button">&#9654; Play Eric's Audio Narration</button>
+      <button class="audio-btn" id="trAudioBtn" type="button">Play Eric's Audio Narration</button>
       <audio id="trAudio" preload="none"></audio>
       <div class="script-lines" id="trScript"></div>
       <div class="row">
@@ -220,62 +278,73 @@
     </div>
 
     <details class="library" id="trLibrary">
-      <summary>Browse All 71 Universal Plays (Optional)</summary>
+      <summary>Search All Counter Plays (Steering, DRP, Walk-Ins, Deductibles)</summary>
       <div style="margin-top:12px">
-        <input type="text" id="trSearch" placeholder="Search plays (e.g. blend, scan, total loss, deductible, steering)...">
+        <input type="text" id="trSearch" placeholder="Search plays (e.g. steering, DRP, preferred shop, keys, total loss)...">
         <div class="play-list" id="trList"></div>
       </div>
     </details>
   </section>
 
-  <!-- TAB 4: SHOP WINS & $1B MISSION LEDGER -->
+  <!-- TAB 4: SHOP WINS WALL -->
   <section class="panel" id="panel-wins">
     <div class="hero-box">
-      <div class="kicker">Our Mission: $1 Billion Recovered for Independent Collision Shops</div>
+      <div class="kicker">Verified Shop Wins Wall &middot; Free Forever</div>
       <div class="ledger-num" id="wLedgerAmt">$15,853</div>
-      <div class="muted" id="wLedgerMeta">Verified progress toward our $1,000,000,000 aspirational goal (2 verified wins logged)</div>
-      <div class="track"><div class="fill" id="wLedgerFill" style="width:1%"></div></div>
-      <p class="muted" style="margin-bottom:0">We are rallying independent shop owners across all 50 states behind one shared goal. Never sold, 100% free forever. Zero customer names, zero VINs.</p>
+      <div class="muted" id="wLedgerMeta">2 verified shop wins logged in writing</div>
+      <p class="muted" style="margin-top:8px;margin-bottom:0">Real anonymized recoveries from independent collision shops nationwide. Zero customer names, zero VINs, never sold.</p>
     </div>
 
     <div class="card">
       <h2>Log Your Anonymized Shop Win</h2>
-      <p class="muted">Every win updates the live counter immediately. Emails, phone numbers, and VINs are automatically scrubbed before saving.</p>
+      <p class="muted">Stopped a short-pay or collected full posted storage in writing? Add your numbers to the wall.</p>
       <div class="grid2">
-        <label class="fld"><span>Shop Label (Optional / Anonymized)</span><input type="text" id="wShop" placeholder="e.g. Independent Shop in Ohio"></label>
-        <label class="fld"><span>State</span><input type="text" id="wState" placeholder="e.g. OH" maxlength="20"></label>
+        <label class="fld"><span>Shop Label (Optional)</span><input type="text" id="wShop" placeholder="e.g. 6-Bay Independent Shop"></label>
+        <label class="fld"><span>State</span><input type="text" id="wState" placeholder="e.g. TX" maxlength="2"></label>
         <label class="fld"><span>Win Type</span>
           <select id="wType">
-            <option value="Short-Pay Recovery">Short-Pay Recovery</option>
-            <option value="Total Loss Written Collection">Total Loss Written Collection</option>
-            <option value="Day-1 SOP Lock">Day-1 SOP Lock</option>
-            <option value="Daily Counter Play">Daily Counter Play</option>
+            <option value="Short-Pay Recovered">Short-Pay Recovered</option>
+            <option value="Total Loss Storage">Total Loss Storage</option>
+            <option value="Day-1 File Protection">Day-1 File Protection</option>
+            <option value="Counter Close">Counter Close</option>
           </select>
         </label>
-        <label class="fld"><span>Amount Recovered ($)</span><input type="number" id="wAmt" placeholder="e.g. 2630" min="50" max="250000"></label>
+        <label class="fld"><span>Amount Recovered ($)</span><input type="number" id="wAmt" placeholder="e.g. 2450" min="50"></label>
       </div>
-      <label class="fld"><span>What Happened (Plain English, No Customer Names or VINs)</span><textarea id="wSummary" rows="3" placeholder="e.g. Refused third-party phone call, sent written notice, carrier paid full posted storage and teardown."></textarea></label>
-      <button class="btn primary full" id="wSubmitBtn" type="button">Add Win to Live $1B Mission Counter</button>
+      <label class="fld"><span>What Happened (No customer names or VINs)</span><textarea id="wSummary" rows="3" placeholder="e.g. Sent the written short-pay notice on a labor-rate and scan cut; carrier paid in full 2 days later."></textarea></label>
+      <button class="btn primary full" id="wSubmitBtn" type="button">Add Win to the Wall</button>
     </div>
 
     <div class="card">
-      <h2>Verified Shop Wins Wall</h2>
-      <div id="wList"><p class="muted">Loading verified wins...</p></div>
+      <div class="kicker">Recent Verified Wins</div>
+      <div id="wList"></div>
     </div>
   </section>
 </main>
 
-<nav class="tabs" aria-label="ONE SYSTEM Navigation">
-  <button type="button" class="tab on" data-tab="short-pay"><span class="tab-ic">&#9993;</span>Short-Pay</button>
-  <button type="button" class="tab" data-tab="total-loss"><span class="tab-ic">&#9878;</span>Total Loss</button>
-  <button type="button" class="tab" data-tab="training"><span class="tab-ic">&#9654;</span>1 Training</button>
-  <button type="button" class="tab" data-tab="wins"><span class="tab-ic">&#9733;</span>Shop Wins</button>
+<nav class="tabs" aria-label="Workspace Tabs">
+  <button type="button" class="tab on" data-tab="short-pay">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>Short-Pay</span>
+  </button>
+  <button type="button" class="tab" data-tab="total-loss">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Total Loss</span>
+  </button>
+  <button type="button" class="tab" data-tab="training">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>Daily Plays</span>
+  </button>
+  <button type="button" class="tab" data-tab="wins">
+    <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Shop Wins</span>
+  </button>
 </nav>
 
 <!-- ACCOUNT / CROSS-DEVICE LICENSE MODAL -->
 <div class="modal" id="acctModal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
-    <div class="kicker">ONE SYSTEM Whole-Shop License</div>
+    <div class="kicker">Whole-Shop License</div>
     <h2 id="acctTitle">Cross-Device Access &amp; Billing</h2>
     <p class="muted" id="acctStatusText">Unlock unlimited access on both your phone and office computer with your shop billing email.</p>
     <label class="fld"><span>Billing Email Used at Stripe Checkout</span><input type="email" id="acctEmail" placeholder="owner@yourshop.com"></label>
@@ -284,12 +353,15 @@
       <button class="btn" id="acctPortalBtn" type="button">Manage Billing / Cancel</button>
     </div>
     <hr style="border:0;border-top:1px solid var(--hair);margin:14px 0">
-    <p class="muted">Need a license? 1 job in 2027 pays for this. 30-day money-back guarantee.</p>
+    <p class="muted">Need a license? 1 job in 2027 pays for this. Plain 30-day money-back guarantee.</p>
     <div class="row" style="margin-bottom:14px">
       <a class="btn primary" href="https://buy.stripe.com/14A5kvbmb1JT9vF2TJ2Fa0l">$197/month</a>
       <a class="btn primary" href="https://buy.stripe.com/aFa28jcqf0FPbDNfGv2Fa0m">$1,970/year (Save 2 Mo)</a>
     </div>
-    <button class="btn full" id="acctCloseBtn" type="button">Close</button>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <a class="btn-sm" href="/terms/">30-Day Guarantee &amp; Support</a>
+      <button class="btn-sm" id="acctCloseBtn" type="button">Close</button>
+    </div>
   </div>
 </div>
 
