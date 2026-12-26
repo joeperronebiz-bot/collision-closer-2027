@@ -232,8 +232,8 @@ footer a{text-decoration:underline}
 @media print{
   @page{size:letter;margin:0.45in}
   html,body{background:#fff !important;color:#0A0B0D !important}
-  body > *:not(main), main > *:not(#results), #results > *:not(#packetBox), #packetBox > *:not(#noticeOut), #noticeOut > *:not(.paper-wrap){display:none !important}
-  #results,#packetBox,#noticeOut{display:block !important;border:0 !important;background:#fff !important;margin:0 !important;padding:0 !important}
+  body > *:not(main), main > *:not(#mode2), #mode2 > *:not(#results), #results > *:not(#packetBox), #packetBox > *:not(#noticeOut), #noticeOut > *:not(.paper-wrap){display:none !important}
+  #mode2,#results,#packetBox,#noticeOut{display:block !important;border:0 !important;background:#fff !important;margin:0 !important;padding:0 !important}
   .paper-wrap{padding:0 !important;background:#fff !important}
   .paper{box-shadow:none;border-radius:0;max-width:none;padding:0;font-size:10.5pt;line-height:1.35;color:#0A0B0D;background:#fff}
   .paper .p-top{flex-direction:row}
@@ -252,6 +252,61 @@ footer a{text-decoration:underline}
   #printPhotos img{width:100%;height:auto;max-height:3.2in;object-fit:contain;border:1px solid #C9CDD4}
   #printPhotos figcaption{font-size:9pt}
 }
+/* Mode switcher and Mode 1 */
+.modes{display:grid;gap:12px;margin:26px 0 4px}
+@media(min-width:760px){.modes{grid-template-columns:1fr 1fr}}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--s1);border:2px solid var(--hair2);border-radius:18px;padding:18px 20px;color:var(--bone);cursor:pointer;min-height:120px}
+.mode:hover{border-color:var(--plat)}
+.mode.on{border-color:var(--cr);background:var(--crsoft);box-shadow:0 10px 30px rgba(200,30,43,.22)}
+.mode b{font-size:21px;line-height:1.25;font-weight:900}
+.mode span{font-size:17px;color:var(--plat);line-height:1.4}
+.mode.on span{color:var(--bone)}
+.mode .tag{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cr)}
+.mode:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+
+.gate{display:grid;gap:10px}
+.gitem{display:flex;gap:14px;align-items:flex-start;background:var(--ob);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px;cursor:pointer}
+.gitem.on{border-color:var(--plat)}
+.gitem input{flex:none;width:30px;height:30px;margin:2px 0 0;accent-color:var(--cr);cursor:pointer}
+.gitem .gt{font-size:19px;font-weight:800;line-height:1.35}
+.gitem .gd{display:block;font-size:16px;color:var(--plat);font-weight:400;margin-top:3px}
+.badge-cr{display:inline-block;background:var(--cr);color:#fff;font-weight:900;font-size:15px;letter-spacing:.06em;border-radius:8px;padding:5px 10px;margin-top:8px}
+.ready{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0;background:var(--ob);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px}
+.ready .v{font-size:22px;font-weight:900}
+.ready .bar{flex:1;min-width:160px;height:12px;border-radius:999px;background:rgba(201,205,212,.18);overflow:hidden}
+.ready .bar i{display:block;height:100%;width:0;background:var(--cr);transition:width .2s}
+.ready.full .bar i{background:var(--bone)}
+.ready .n{flex-basis:100%;color:var(--plat);font-size:16px}
+
+.scrub{display:grid;gap:8px;margin-top:16px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--ob);border:1px solid var(--hair2);border-radius:12px;padding:12px 14px;color:var(--bone);cursor:pointer;min-height:60px}
+.srow .sn{font-size:18px;font-weight:700}
+.srow .sn small{color:var(--plat);font-family:var(--mono);font-weight:400;margin-right:8px}
+.spill{flex:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;border-radius:999px;padding:7px 12px;font-weight:700;white-space:nowrap}
+.spill.on{border:1px solid var(--hair2);color:var(--bone);background:rgba(201,205,212,.12)}
+.spill.miss{background:var(--cr);color:#fff;border:1px solid var(--cr)}
+.scrubcount{margin:16px 0 0;font-size:21px;font-weight:900}
+.scrubhint{color:var(--plat);font-size:16px;margin:4px 0 0}
+.badge24{display:inline-flex;align-items:center;font-weight:900;font-size:16px;border-radius:999px;padding:7px 14px;border:1px solid var(--hair2);color:var(--bone)}
+.badge24.ok{background:var(--bone);color:var(--ob);border-color:var(--bone)}
+.badge24.late{background:var(--cr);color:#fff;border-color:var(--cr)}
+.m1drops{display:grid;gap:14px}
+@media(min-width:760px){.m1drops{grid-template-columns:1.2fr 1fr}}
+.sample1{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;background:var(--ob);border:1px solid var(--hair2);border-radius:16px;padding:18px;color:var(--bone);cursor:pointer;min-height:170px}
+.sample1:hover{border-color:var(--cr)}
+.sample1 b{font-size:19px}
+.sample1 span{color:var(--plat);font-size:16px}
+@media(max-width:600px){.srow{flex-direction:column;align-items:flex-start;gap:8px}.spill{white-space:normal}}
+
+/* Print Mode 1: only the 1-page Day-1 Car Owner Summary */
+@media print{
+  body.print-m1 main > *:not(#mode1){display:none !important}
+  body.print-m1 #mode1{display:block !important}
+  body.print-m1 #mode1 > *:not(#m1results){display:none !important}
+  body.print-m1 #m1results, body.print-m1 #m1PacketBox, body.print-m1 #m1OwnerOut{display:block !important;border:0 !important;background:#fff !important;margin:0 !important;padding:0 !important}
+  body.print-m1 #m1results > *:not(#m1PacketBox), body.print-m1 #m1PacketBox > *:not(#m1OwnerOut), body.print-m1 #m1OwnerOut > *:not(.paper-wrap){display:none !important}
+  body.print-m1 #mode2{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -265,6 +320,137 @@ footer a{text-decoration:underline}
 </nav>
 
 <main class="wrap">
+  <div class="modes" role="tablist" aria-label="Choose a mode">
+    <button type="button" class="mode" id="modeBtn1" role="tab" aria-selected="false" aria-controls="mode1">
+      <span class="tag">Mode 1</span>
+      <b>Mode 1: First 24 Hours (Before They Cut It)</b>
+      <span>Scrub your Day-1 estimate and lock the adjuster + car owner clock within 24 hours of arrival.</span>
+    </button>
+    <button type="button" class="mode on" id="modeBtn2" role="tab" aria-selected="true" aria-controls="mode2">
+      <span class="tag">Mode 2</span>
+      <b>Mode 2: Fight a Short-Pay (After They Cut It)</b>
+      <span>The full v2 Car Owner Leverage + Refusal Record + Delay Clock tool.</span>
+    </button>
+  </div>
+
+  <div id="mode1" hidden>
+  <header class="hero">
+    <span class="eyebrow">First-24-Hours SOP Scrub &amp; Lock</span>
+    <h1>Lock the clock before they cut it. <em>Scrub your Day-1 estimate and send it in writing within 24 hours.</em></h1>
+    <p class="lead">Most short-pays start on Day 1: a missed not-included line, a phone approval nobody can prove, a clock nobody stamped.</p>
+    <p class="lead soft">Mode 1 checks your Day-1 estimate for 14 commonly missed operations, then writes the adjuster email and the car owner copy at the same moment, both stamped with arrival and submission times.</p>
+    <div class="steps">
+      <div class="step"><b>Step 1</b><span>Run the Day-1 gate checklist</span><small>Check off each step as it is done.</small></div>
+      <div class="step"><b>Step 2</b><span>Drop in the Day-1 estimate</span><small>The scrubber finds missing operations. Or tap the sample.</small></div>
+      <div class="step"><b>Step 3</b><span>Tap Build</span><small>Get the adjuster email and the car owner copy together.</small></div>
+    </div>
+  </header>
+
+  <section class="card" id="m1step1" aria-labelledby="m1s1-h">
+    <div class="card-h"><span class="num">1</span><h2 id="m1s1-h">First-24-Hours Gate Checklist</h2></div>
+    <p class="sub">Tap each box when it is done. Nothing gets sent until the gate is clear.</p>
+    <div class="gate" id="gateList">
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">1. Contract Signed</span><span class="gd">Repair Authorization, Direction to Pay, Posted Labor/Storage/Admin Rates. Plus Adjuster Name, Adjuster Email, and Claim #.</span><span class="badge-cr">NO CALLS. WRITTEN ONLY.</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">2. Full Disassembly Complete</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">3. Damage Marked Up on Panels</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">4. Photos Taken</span><span class="gd">Marked-up damage + VIN door-jamb sticker + odometer + 4-corner walkaround.</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">5. Measure: PRINT</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">6. Pre-Repair Scan: PRINT + OEM Required Procedures: PRINT</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">7. Complete Initial Estimate Written</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">8. Scrub Estimate Below</span></span></label>
+      <label class="gitem"><input type="checkbox" class="gchk"><span><span class="gt">9. Email Car Owner + Insurance Company Immediately</span></span></label>
+    </div>
+    <div class="ready" id="readyBox" aria-live="polite">
+      <span class="v" id="readyText">0 of 9 Day-1 steps done</span>
+      <span class="bar"><i id="readyBar"></i></span>
+      <span class="n" id="readyNote">Start with Step 1: signed contract and written-only contact.</span>
+    </div>
+  </section>
+
+  <section class="card" id="m1step2" aria-labelledby="m1s2-h">
+    <div class="card-h"><span class="num">2</span><h2 id="m1s2-h">Day-1 Estimate Drop &amp; Not-Included Scrubber</h2></div>
+    <p class="sub">Drop in your initial estimate and the scrubber checks it for 14 commonly missed operations. No file? Tap each line to mark it yourself. Files are read only in your browser and never uploaded.</p>
+    <div class="m1drops">
+      <label class="drop" id="m1Drop">
+        <input type="file" id="m1File" accept=".pdf,.txt,application/pdf,text/plain">
+        <span class="ic">+</span>
+        <span class="t">Initial Shop Estimate</span>
+        <span class="d">Tap to choose a PDF or text file</span>
+        <span class="f" id="m1FileName"></span>
+      </label>
+      <button type="button" class="sample1" id="m1Sample"><b>Load Sample Day-1 Estimate</b><span>See the scrubber and both Day-1 outputs in one tap. Samples are free and do not use a free run.</span></button>
+    </div>
+    <p class="filemsg" id="m1FileMsg" role="status"></p>
+    <p class="sample-flag" id="m1SampleFlag">SAMPLE: made-up Day-1 estimate and details to show how Mode 1 works. Type over them with your own.</p>
+
+    <div class="scrub" id="scrubList" aria-live="polite"></div>
+    <p class="scrubcount" id="scrubCount"></p>
+    <p class="scrubhint">Tap any line to switch it between ON ESTIMATE and MISSING.</p>
+
+    <div class="group-title">Shop, car, and claim</div>
+    <div class="grid2">
+      <div class="field"><label for="m1shop">Shop name</label><div class="inp"><input id="m1shop" autocomplete="organization" placeholder="Your shop name"></div></div>
+      <div class="field"><label for="m1phone">Shop phone <span class="opt">Optional</span></label><div class="inp"><input id="m1phone" type="tel" placeholder="Shop phone"></div></div>
+      <div class="field"><label for="m1vehicle">Vehicle</label><small>Year, make, and model.</small><div class="inp"><input id="m1vehicle" autocomplete="off" placeholder="Example: 2022 Toyota RAV4"></div></div>
+      <div class="field"><label for="m1owner">Car owner name <span class="opt">Optional</span></label><div class="inp"><input id="m1owner" autocomplete="off" placeholder="Car owner's name"></div></div>
+      <div class="field"><label for="m1insurer">Insurer name</label><div class="inp"><input id="m1insurer" autocomplete="off" placeholder="The insurance company"></div></div>
+      <div class="field"><label for="m1claim">Claim or RO number</label><div class="inp"><input id="m1claim" autocomplete="off" placeholder="Claim or repair order number"></div></div>
+      <div class="field"><label for="m1adj">Adjuster name</label><div class="inp"><input id="m1adj" autocomplete="off" placeholder="Adjuster name"></div></div>
+      <div class="field"><label for="m1adjEmail">Adjuster email</label><div class="inp"><input id="m1adjEmail" type="email" autocomplete="off" placeholder="adjuster@example.com"></div></div>
+      <div class="field"><label for="m1state">State</label><small>Sets the state insurance department link on the car owner copy.</small><div class="inp"><select id="m1state"><option value="">Choose the state</option></select></div></div>
+    </div>
+
+    <div class="group-title">Day-1 clock</div>
+    <div class="grid2">
+      <div class="field"><label for="m1arrive">Car arrival date and time</label><div class="inp dt"><input id="m1arrive" type="datetime-local"><button type="button" class="stamp" data-stamp="m1arrive">Stamp Now</button></div></div>
+      <div class="field"><label for="m1sent">Estimate sent date and time</label><div class="inp dt"><input id="m1sent" type="datetime-local"><button type="button" class="stamp" data-stamp="m1sent">Stamp Now</button></div></div>
+    </div>
+    <div class="clock" aria-live="polite">
+      <span class="k">Arrival to submission</span>
+      <span class="v" id="m1ClockLive">Add both dates</span>
+      <span class="badge24" id="m1Badge24">Within 24 Hours check</span>
+      <span class="n">Both times are stamped on the adjuster email and the car owner copy.</span>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-big" id="m1BuildBtn">Step 3: Build the Day-1 Shield Packet</button>
+    <p class="runs-note" id="m1RunsNote">Each real build uses 1 of your 3 free runs, shared with Mode 2. No card needed.</p>
+    <p class="err" id="m1Err" role="alert"></p>
+  </section>
+
+  <section class="card results" id="m1results" aria-live="polite" aria-labelledby="m1s3-h" hidden>
+    <div class="card-h"><span class="num">3</span><h2 id="m1s3-h">Your Day-1 Shield Packet</h2></div>
+    <p class="sub">Send both at the same moment: the adjuster email and the car owner copy. Read each one and change anything that does not match your file.</p>
+    <p class="run-note" id="m1RunNote"></p>
+    <div id="m1PacketBox">
+      <div class="out">
+        <div class="out-head">
+          <h3>A. Day-1 Adjuster Pre-Submission Shield Email<small>Written only. Stamped with arrival and submission times.</small></h3>
+          <div class="acts"><button type="button" class="copy1" data-copy1="adj">Copy</button></div>
+        </div>
+        <pre id="m1AdjOut"></pre>
+      </div>
+      <div class="out" id="m1OwnerOut">
+        <div class="out-head">
+          <h3>B. Day-1 Car Owner Copy<small>Plain-English email plus a 1-page printable Day-1 summary</small></h3>
+          <div class="acts">
+            <button type="button" class="copy1" data-copy1="owner">Copy Email</button>
+            <button type="button" class="printbtn" id="m1PrintBtn">Print / Save 1-Page PDF</button>
+          </div>
+        </div>
+        <pre id="m1OwnerEmail"></pre>
+        <div class="paper-wrap">
+          <article class="paper" id="m1Sheet"></article>
+        </div>
+      </div>
+    </div>
+    <div class="locked" id="m1Locked" hidden>
+      <h3>Your 3 free runs are used.</h3>
+      <p>Your 3 free runs are shared by Mode 1 and Mode 2. Turn on Unlimited Shop Access below to keep building. Samples still work.</p>
+    </div>
+  </section>
+  </div>
+
+  <div id="mode2">
   <header class="hero">
     <span class="eyebrow">Car Owner Leverage</span>
     <h1>Stop arguing with adjusters alone. <em>Put the car owner on your side in 30 seconds.</em></h1>
@@ -477,6 +663,8 @@ footer a{text-decoration:underline}
       <p>You tested it on 3 real cars. Turn on Unlimited Shop Access below to keep building. Samples still work.</p>
     </div>
   </section>
+
+  </div>
 
   <section class="offer" id="access" aria-labelledby="a-h">
     <span class="eyebrow">Unlimited Shop Access</span>
@@ -701,7 +889,7 @@ footer a{text-decoration:underline}
   var params = new URLSearchParams(location.search);
   if (params.get("paid") === "1") {
     ls(false, K_PAID, "1");
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    try { params.delete("paid"); var qs = params.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (e) {}
   }
   function hasAccess() { return ls(true, K_PAID) === "1" || ls(true, K_PAID_OLD) === "1"; }
   function runsUsed() { var n = parseInt(ls(true, K_RUNS) || "0", 10); return isFinite(n) && n > 0 ? Math.min(n, MAX_FREE) : 0; }
@@ -1270,6 +1458,334 @@ footer a{text-decoration:underline}
     pp.classList.toggle("on", photos.length > 0 && $("printPhotosChk").checked);
     window.print();
   });
+
+  // ===== Mode switcher and Mode 1: First-24-Hours SOP Scrub & Lock =====
+  var mode2HeroPill = $("runsPillHero");
+  function setMode(m, scroll) {
+    var one = m === 1;
+    $("mode1").hidden = !one;
+    $("mode2").hidden = one;
+    $("modeBtn1").classList.toggle("on", one);
+    $("modeBtn2").classList.toggle("on", !one);
+    $("modeBtn1").setAttribute("aria-selected", one ? "true" : "false");
+    $("modeBtn2").setAttribute("aria-selected", !one ? "true" : "false");
+    document.body.classList.toggle("in-mode1", one);
+    if (scroll) document.querySelector(".modes").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("modeBtn1").addEventListener("click", function () { setMode(1, false); });
+  $("modeBtn2").addEventListener("click", function () { setMode(2, false); });
+  (function () {
+    var h = (location.hash || "").toLowerCase();
+    var q = new URLSearchParams(location.search).get("mode");
+    setMode(h === "#mode1" || q === "1" ? 1 : 2, false);
+  })();
+
+  // Mode 1 state select reuses the same 50 states + DC list
+  STATES.forEach(function (s) { var o = document.createElement("option"); o.value = s[0]; o.textContent = s[0]; $("m1state").appendChild(o); });
+
+  // Gate checklist
+  var gchks = Array.prototype.slice.call(document.querySelectorAll(".gchk"));
+  function refreshGate() {
+    var done = gchks.filter(function (c) { return c.checked; }).length;
+    gchks.forEach(function (c) { c.closest(".gitem").classList.toggle("on", c.checked); });
+    $("readyText").textContent = done === 9 ? "Day-1 gate clear: 9 of 9 steps done" : done + " of 9 Day-1 steps done";
+    $("readyBar").style.width = Math.round(done / 9 * 100) + "%";
+    $("readyBox").classList.toggle("full", done === 9);
+    var next = gchks.findIndex(function (c) { return !c.checked; });
+    $("readyNote").textContent = next === -1 ? "Send the adjuster email and the car owner copy at the same moment. Written only." : "Next: " + gchks[next].closest(".gitem").querySelector(".gt").textContent + ".";
+  }
+  gchks.forEach(function (c) { c.addEventListener("change", refreshGate); });
+  refreshGate();
+
+  // 14-point scrubber
+  var LINES14 = [
+    { n: "Pre-Repair Diagnostic Scan", re: /(pre[\s-]*(repair)?[\s-]*scan|scan[\s-]*pre|health\s*check[\s-]*pre)/i },
+    { n: "Post-Repair Diagnostic Scan", re: /(post[\s-]*(repair)?[\s-]*scan|scan[\s-]*post)/i },
+    { n: "Battery Disconnect, Protection & Reset", re: /(battery\s*(disconnect|reconnect|protect|reset|saver|maintain)|disconnect\s*battery|memory\s*saver)/i },
+    { n: "ADAS / Camera / Radar / Seat-Weight Calibration", re: /(calibrat|adas|seat[\s-]*weight)/i },
+    { n: "Corrosion Protection & Cavity Wax", re: /(corrosion|cavity\s*wax|anti[\s-]*corrosion)/i },
+    { n: "Weld-Through Primer & Seam Sealer", re: /(weld[\s-]*thr(u|ough)|seam\s*seal)/i },
+    { n: "Feather, Prime & Block", re: /(feather|prime\s*(,|&|and)\s*block|f[,\/]\s*p[,\/]\s*b)/i },
+    { n: "Color Tint & Let-Down Panel", re: /(colou?r\s*tint|\btint\b|let[\s-]*down|spray[\s-]*out)/i },
+    { n: "Mask Jambs, Openings & Glass", re: /(mask\s*(for)?\s*(jamb|opening|glass|interior|engine)|masking|mask\s*jamb)/i },
+    { n: "Car Cover / Overspray Protection", re: /(car\s*cover|overspray|cover\s*(car|vehicle))/i },
+    { n: "Pre/Post Repair Road Test", re: /road\s*test/i },
+    { n: "One-Time-Use Clips, Fasteners & Retainers", re: /(clip|fastener|retainer)/i },
+    { n: "Hazardous Waste / Shop Materials", re: /(hazardous|haz\s*waste|shop\s*materials|waste\s*disposal)/i },
+    { n: "OEM Repair Procedure Research & Printout", re: /(oem\s*(repair)?\s*(procedure|research)|procedure\s*(research|print)|research\s*oem)/i }
+  ];
+  var scrub = LINES14.map(function () { return false; });
+  function renderScrub() {
+    var box = $("scrubList"); box.innerHTML = "";
+    var missing = 0;
+    LINES14.forEach(function (L, i) {
+      if (!scrub[i]) missing++;
+      var b = el("button", "srow"); b.type = "button";
+      var n = el("span", "sn"); n.appendChild(el("small", "", String(i + 1) + ".")); n.appendChild(document.createTextNode(L.n));
+      b.appendChild(n);
+      b.appendChild(el("span", "spill " + (scrub[i] ? "on" : "miss"), scrub[i] ? "ON ESTIMATE" : "MISSING: ADD BEFORE SENDING"));
+      b.setAttribute("aria-pressed", scrub[i] ? "true" : "false");
+      b.addEventListener("click", function () { scrub[i] = !scrub[i]; renderScrub(); });
+      box.appendChild(b);
+    });
+    $("scrubCount").textContent = missing === 0 ? "All 14 operations are on the estimate." : missing + " missing operation" + (missing === 1 ? "" : "s") + " caught before sending";
+  }
+  function scanEstimate(text) {
+    var lines = text.split(/\n/);
+    scrub = LINES14.map(function (L) { return L.re.test(text); });
+    // A bare "scan" line with no pre or post word counts for neither; a generic "diagnostic scan" counts as pre-repair.
+    if (!scrub[0] && !scrub[1] && lines.some(function (l) { return /diagnostic\s*scan/i.test(l); })) scrub[0] = true;
+    renderScrub();
+  }
+  renderScrub();
+
+  function m1Msg(t) { var m = $("m1FileMsg"); m.textContent = t; m.classList.toggle("on", !!t); }
+  function m1HandleFile(file) {
+    if (!file) return;
+    $("m1FileName").textContent = file.name;
+    $("m1Drop").classList.add("filled");
+    m1Msg("Reading " + file.name + " in your browser...");
+    readAny(file).then(function (text) {
+      var t = clean(text);
+      if (!t) { m1Msg("We could not find readable words in " + file.name + ". It may be a scanned image. Tap each line below to mark it yourself."); return; }
+      m1Msg("Read " + file.name + ". The scrubber checked all 14 operations.");
+      scanEstimate(t);
+      m1SampleOn = false; $("m1SampleFlag").classList.remove("on");
+    }, function () {
+      m1Msg("We could not read " + file.name + " here. The PDF reader may be offline, or the file may be a scan. Tap each line below to mark it yourself.");
+    });
+  }
+  wireDrop("m1Drop", "m1File", function (fl) { m1HandleFile(fl[0]); });
+
+  // Day-1 clock
+  function m1Defaults() {
+    var now = new Date();
+    var arr = new Date(now.getTime() - 20 * 3600000); arr.setMinutes(0, 0, 0);
+    $("m1arrive").value = toLocalInput(arr);
+    $("m1sent").value = toLocalInput(now);
+    m1Clock();
+  }
+  function m1Clock() {
+    var a = parseLocal($("m1arrive").value), s = parseLocal($("m1sent").value);
+    var st = stall(a, s);
+    var badge = $("m1Badge24");
+    if (!st) { $("m1ClockLive").textContent = "Add both dates"; badge.textContent = "Within 24 Hours check"; badge.className = "badge24"; return null; }
+    $("m1ClockLive").textContent = st.text;
+    if (st.bad) { badge.textContent = "Check dates"; badge.className = "badge24 late"; return st; }
+    var within = (s.getTime() - a.getTime()) <= 24 * 3600000;
+    badge.textContent = within ? "Within 24 Hours" : "Over 24 Hours";
+    badge.className = "badge24 " + (within ? "ok" : "late");
+    st.within = within;
+    return st;
+  }
+  $("m1arrive").addEventListener("input", m1Clock);
+  $("m1sent").addEventListener("input", m1Clock);
+  m1Defaults();
+
+  // Sample
+  var m1SampleOn = false;
+  var SAMPLE_DAY1 = [
+    "Sample Collision Center - Preliminary Estimate",
+    "2023 Honda CR-V   RO 10422",
+    "1  Front bumper cover  R&I",
+    "2  Hood  Refinish  2.4",
+    "3  Hood  Blend adjacent  ",
+    "4  Pre-repair scan  1.0",
+    "5  Feather, prime & block  0.5",
+    "6  L fender  Repair  2.0",
+    "Grand Total 2,140.00"
+  ].join("\n");
+  $("m1Sample").addEventListener("click", function () {
+    var s = { m1shop: "Sample Collision Center", m1phone: "(555) 010-2200", m1vehicle: "2023 Honda CR-V", m1owner: "Sample Owner", m1insurer: "Sample Insurance", m1claim: "SAMPLE-10422", m1adj: "Sample Adjuster", m1adjEmail: "adjuster@example.com", m1state: "Texas" };
+    Object.keys(s).forEach(function (k) { $(k).value = s[k]; });
+    m1Defaults();
+    $("m1FileName").textContent = "sample-day-1-estimate.txt";
+    scanEstimate(SAMPLE_DAY1);
+    m1SampleOn = true;
+    $("m1SampleFlag").classList.add("on");
+    $("m1Err").classList.remove("on");
+    m1Msg("Sample Day-1 estimate loaded. The scrubber checked all 14 operations.");
+    m1Run(true);
+  });
+  ["m1shop", "m1vehicle", "m1insurer", "m1claim"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if (m1SampleOn) { m1SampleOn = false; $("m1SampleFlag").classList.remove("on"); } });
+  });
+
+  var lastM1 = null;
+  function m1Gather() {
+    var d = {
+      shop: clean($("m1shop").value), phone: clean($("m1phone").value), vehicle: clean($("m1vehicle").value), owner: clean($("m1owner").value),
+      insurer: clean($("m1insurer").value), claim: clean($("m1claim").value), adj: clean($("m1adj").value), adjEmail: clean($("m1adjEmail").value),
+      state: $("m1state").value, arrive: parseLocal($("m1arrive").value), sent: parseLocal($("m1sent").value)
+    };
+    var errs = [];
+    if (!d.shop) errs.push("Type your shop name.");
+    if (!d.vehicle) errs.push("Type the vehicle.");
+    if (!d.insurer) errs.push("Type the insurer name.");
+    if (!d.claim) errs.push("Type the claim or RO number.");
+    if (!d.state) errs.push("Choose the state.");
+    var err = $("m1Err");
+    if (errs.length) { err.textContent = errs.join(" "); err.classList.add("on"); return null; }
+    err.classList.remove("on");
+    d.st = stateInfo(d.state);
+    d.clock = stall(d.arrive, d.sent);
+    d.within = d.clock && !d.clock.bad ? (d.sent.getTime() - d.arrive.getTime()) <= 24 * 3600000 : null;
+    d.clockText = d.clock ? d.clock.text : "Not calculated";
+    d.withinText = d.within === null ? "Not calculated" : (d.within ? "Within 24 hours of arrival" : "More than 24 hours after arrival");
+    d.missing = LINES14.filter(function (L, i) { return !scrub[i]; }).map(function (L) { return L.n; });
+    d.on = LINES14.filter(function (L, i) { return scrub[i]; }).map(function (L) { return L.n; });
+    d.now = new Date();
+    d.ownerName = d.owner || "there";
+    return d;
+  }
+
+  function m1Adjuster(d) {
+    var T = [];
+    T.push("Subject: Day-1 repair submission, claim " + d.claim + ", " + d.vehicle + ". Written response requested.");
+    T.push("");
+    T.push("Hello " + (d.adj || d.insurer + " claims team") + (d.adjEmail ? " (" + d.adjEmail + ")" : "") + ",");
+    T.push("");
+    T.push("DAY-1 TIMESTAMP");
+    T.push("Vehicle arrived: " + fmtDT(d.arrive));
+    T.push("Complete Day-1 submission sent: " + fmtDT(d.sent));
+    T.push("Arrival to submission: " + d.clockText + " (" + d.withinText + ")");
+    T.push("");
+    T.push("Attached is the complete Day-1 proof package for the " + d.vehicle + ", claim " + d.claim + ":");
+    T.push("1. Full disassembly photos");
+    T.push("2. Marked-up damage photos, plus VIN door-jamb sticker, odometer, and 4-corner walkaround");
+    T.push("3. Measure printout");
+    T.push("4. Pre-repair scan printout");
+    T.push("5. OEM required procedures printout");
+    T.push("6. Scrubbed initial estimate");
+    T.push("");
+    T.push("DAY-1 RULES FOR THIS CLAIM");
+    T.push("1. Vehicle is disassembled and ready for inspection today.");
+    T.push("2. Written responses only to this email. No phone approvals.");
+    T.push("3. All known, documented factory operations are included up front; we do not defer documented lines to a supplement.");
+    T.push("4. Please respond in writing within 48 hours so your policyholder's rental and repair stay on schedule. Your policyholder has been sent a plain-English copy of this submission today.");
+    T.push("");
+    T.push("Thank you,");
+    T.push(d.shop + (d.phone ? ", " + d.phone : ""));
+    T.push("");
+    T.push("Operational shop communication. Not legal advice.");
+    return T.join("\n");
+  }
+
+  function m1OwnerEmail(d) {
+    var T = [];
+    T.push("Subject: Your " + d.vehicle + " repair: Day-1 update from " + d.shop);
+    T.push("");
+    T.push("Hello " + d.ownerName + ",");
+    T.push("");
+    T.push("Your " + d.vehicle + " arrived at our shop on " + fmtDT(d.arrive) + ". Here is where things stand.");
+    T.push("");
+    T.push((d.within === false ? "Our team" : "Within the first day, our team") + " completed the full teardown, the frame measurement, the pre-repair scan, and the car maker's required procedure checks. We sent the complete repair blueprint to " + d.insurer + " on " + fmtDT(d.sent) + " (" + d.clockText + " after arrival).");
+    T.push("");
+    T.push("We asked " + d.insurer + " to respond in writing within 48 hours. Until they answer in writing, the repair schedule and any rental days wait on their written response. We will keep you updated.");
+    T.push("");
+    T.push("If you have questions about how your claim is handled, your state's insurance department is a calm, factual resource: " + d.st.dept + ", " + d.st.url);
+    T.push("");
+    T.push("Thank you,");
+    T.push(d.shop + (d.phone ? ", " + d.phone : ""));
+    T.push("");
+    T.push("Operational shop communication and factual claim documentation. Not legal advice.");
+    return T.join("\n");
+  }
+
+  function m1RenderSheet(d) {
+    var p = $("m1Sheet"); p.innerHTML = "";
+    var top = el("div", "p-top");
+    var sh = el("div", "p-shop", d.shop);
+    if (d.phone) sh.appendChild(el("small", "", d.phone));
+    top.appendChild(sh);
+    var tt = el("div", ""); tt.style.textAlign = "right";
+    tt.appendChild(el("h4", "", "Day-1 Repair Summary"));
+    tt.appendChild(el("small", "", "For the car owner"));
+    top.appendChild(tt);
+    p.appendChild(top);
+    var meta = el("div", "p-meta");
+    [["Vehicle: ", d.vehicle], ["Claim or RO #: ", d.claim], ["Your insurer: ", d.insurer], ["Car owner: ", d.owner || "Not listed"]].forEach(function (m) {
+      var x = el("div", ""); x.appendChild(el("b", "", m[0])); x.appendChild(document.createTextNode(m[1])); meta.appendChild(x);
+    });
+    p.appendChild(meta);
+    p.appendChild(el("div", "lbl", "Your Day-1 timeline"));
+    var dl = el("div", "delay");
+    var tb = el("table", "");
+    [["Your car arrived", fmtDT(d.arrive)], ["Complete repair blueprint sent to " + d.insurer, fmtDT(d.sent)], ["Arrival to submission", d.clockText + " (" + d.withinText + ")"]].forEach(function (r) {
+      var tr = el("tr", ""); tr.appendChild(el("td", "", r[0])); tr.appendChild(el("td", "", r[1])); tb.appendChild(tr);
+    });
+    dl.appendChild(tb);
+    p.appendChild(dl);
+    p.appendChild(el("div", "lbl", "What we completed on Day 1"));
+    p.appendChild(el("p", "", "Full teardown, frame measurement, pre-repair scan, and the car maker's required procedure checks, all documented with photos and printouts and sent to your insurer."));
+    p.appendChild(el("div", "lbl", "The 48-hour written response clock"));
+    p.appendChild(el("p", "", "We asked your insurer to respond in writing within 48 hours of our Day-1 submission. Until your insurer answers in writing, the repair schedule and any rental days wait on their written response. This shows who controls the schedule."));
+    p.appendChild(el("div", "lbl", "If you have questions about your claim"));
+    var doi = el("div", "doi");
+    doi.appendChild(el("p", "", "Your state's insurance department is a calm, factual consumer resource. " + d.st.dept + ":"));
+    var a = el("a", "", d.st.url); a.href = d.st.url; a.target = "_blank"; a.rel = "noopener";
+    doi.appendChild(a);
+    p.appendChild(doi);
+    p.appendChild(el("div", "fine", "Prepared by " + d.shop + " as a plain summary of the Day-1 repair file for the vehicle owner. Operational shop communication and factual claim documentation. Not legal advice."));
+  }
+
+  function refreshM1Note() {
+    if (hasAccess()) $("m1RunsNote").textContent = "Unlimited access is on for this browser.";
+    else { var left = runsLeft(); $("m1RunsNote").textContent = left > 0 ? "Each real build uses 1 of your 3 free runs, shared with Mode 2. No card needed." : "Your 3 free runs are used. Samples still work. Unlock unlimited access below."; }
+  }
+  refreshM1Note();
+
+  function m1Run(sample) {
+    var d = m1Gather();
+    if (!d) { $("m1Err").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    var access = hasAccess();
+    if (!sample && !access && runsLeft() === 0) {
+      $("m1results").hidden = false;
+      $("m1PacketBox").hidden = true;
+      $("m1Locked").hidden = false;
+      $("m1RunNote").style.display = "none";
+      $("access").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    lastM1 = { adj: m1Adjuster(d), owner: m1OwnerEmail(d) };
+    $("m1AdjOut").textContent = lastM1.adj;
+    $("m1OwnerEmail").textContent = lastM1.owner;
+    m1RenderSheet(d);
+    var note;
+    if (sample) note = "SAMPLE RESULT. Samples are free and do not use a free run. " + (access ? "" : "You have " + runsLeft() + " of 3 free runs left for real cars.");
+    else if (access) note = "Unlimited access is on.";
+    else {
+      ls(false, K_RUNS, String(runsUsed() + 1));
+      var left = runsLeft();
+      note = "Free run used. " + left + " of 3 free runs left." + (left === 0 ? " This was your last free run. Unlock unlimited access below to keep building." : " Copy and print everything on this run.");
+    }
+    refreshAccessUI();
+    refreshM1Note();
+    $("m1results").hidden = false;
+    $("m1PacketBox").hidden = false;
+    $("m1Locked").hidden = true;
+    $("m1RunNote").textContent = note;
+    $("m1RunNote").style.display = "block";
+    $("m1results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("m1BuildBtn").addEventListener("click", function () { m1Run(m1SampleOn); });
+
+  document.querySelectorAll(".copy1").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!lastM1) return;
+      var text = btn.getAttribute("data-copy1") === "adj" ? lastM1.adj : lastM1.owner;
+      function done() { var old = btn.getAttribute("data-label") || btn.textContent; btn.setAttribute("data-label", old); btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      else { fallback(text); done(); }
+    });
+  });
+  $("m1PrintBtn").addEventListener("click", function () {
+    document.body.classList.add("print-m1");
+    window.print();
+  });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("print-m1"); });
+  // Keep Mode 1 note in sync when Mode 2 uses a run
+  $("buildBtn").addEventListener("click", function () { setTimeout(refreshM1Note, 0); });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
