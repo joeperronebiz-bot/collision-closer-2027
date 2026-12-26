@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090A0D">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://collisioncloser.com/short-pay-tool/">
+<link rel="stylesheet" href="fonts/closer-fonts.css">
+<title>One-Click Short-Pay Supplement Tool | The Collision Closer 2027</title>
+<meta name="description" content="Pick what the insurance company cut, tap one button, and get a ready-to-send supplement email, a 30-second adjuster phone script, and a proof and photo checklist. First packet free.">
+<style>
+:root{
+  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;
+  --hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
+  --bg:var(--ob);--surface:var(--c1);--surface2:var(--c2);--border:var(--hair2);
+  --bone:#F7F1EA;--muted:#A6AAB4;--body2:#D9D5CF;
+  --cr:#9E2222;--cr2:#B82929;--cr3:#C23131;--glow:rgba(184,41,41,.38);--laser:#FF4A3D;
+  --accent:var(--laser);--accent-soft:rgba(184,41,41,.14);--red:var(--cr2);--red-bright:var(--laser);
+  --green:#22c55e;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --quote:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+.nav{position:sticky;top:0;z-index:40;background:rgba(9,10,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.logo img{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid rgba(184,41,41,.45)}
+.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:12.5px;padding:9px 13px;border-radius:8px;white-space:nowrap}
+.logo .logo-words{display:block;line-height:1.2;color:var(--bone)}
+.logo-words span{color:var(--red-bright)}
+
+.hero{padding:30px 0 10px}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(184,41,41,.45);background:var(--accent-soft);padding:5px 10px;border-radius:999px}
+h1{font-size:clamp(28px,7.5vw,44px);line-height:1.06;letter-spacing:-.02em;margin:14px 0 12px;font-weight:900}
+h1 em{font-family:var(--quote);font-style:italic;font-weight:400;color:var(--laser)}
+.lead{color:var(--body2);font-size:17px;margin:0 0 8px}
+.steps{display:grid;gap:8px;margin:18px 0 4px;counter-reset:s}
+.steps div{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--body2)}
+.steps div::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px;margin:18px 0}
+.card h2{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:800;font-size:15px;padding:13px 16px;border:1px solid transparent;cursor:pointer;font-family:var(--sans);text-align:center;min-height:48px}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 24px var(--glow)}
+.btn-primary:hover{background:var(--red-bright)}
+.btn-secondary{background:var(--surface2);color:var(--bone);border-color:var(--hair2)}
+.btn-ghost{background:transparent;color:var(--body2);border-color:var(--hair2);font-size:13.5px;padding:9px 13px;min-height:40px}
+.btn-big{width:100%;font-size:18px;min-height:58px;margin-top:6px}
+.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.sample-flag{display:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--bone);background:var(--accent-soft);border:1px solid rgba(184,41,41,.55);border-radius:8px;padding:7px 10px;margin:0 0 12px}
+.sample-flag.on{display:block}
+
+.cuts{display:grid;gap:8px}
+.cut{display:block;background:var(--ob);border:1px solid var(--hair2);border-radius:12px;padding:12px;cursor:pointer}
+.cut.on{border-color:rgba(184,41,41,.75);background:linear-gradient(180deg,#17141a,#111318)}
+.cut-top{display:flex;gap:12px;align-items:flex-start}
+.cut input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--cr2);cursor:pointer}
+.cut .t{font-weight:700;font-size:15.5px;display:block}
+.cut .d{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cut-amt{display:none;margin:10px 0 0 34px}
+.cut.on .cut-amt{display:block}
+.cut-amt label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
+
+.field{margin:0 0 14px}
+.field label{display:block;font-weight:700;font-size:15px;margin:0 0 3px}
+.field small{display:block;color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.inp{display:flex;align-items:center;background:var(--ob);border:1px solid var(--hair2);border-radius:10px;overflow:hidden}
+.inp:focus-within{border-color:var(--laser);box-shadow:0 0 0 3px rgba(255,74,61,.18)}
+.inp span{font-family:var(--mono);color:var(--muted);padding:0 0 0 12px;font-size:15px}
+.inp input,.inp textarea{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--bone);font-size:17px;font-family:var(--sans);padding:12px}
+.inp textarea{resize:vertical;min-height:70px;line-height:1.45}
+.grid2{display:grid;gap:0 12px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;padding-top:12px;border-top:1px solid var(--hair)}
+.err{color:var(--laser);font-size:14px;font-weight:700;margin:10px 0 0;display:none}
+.err.on{display:block}
+
+.results{background:linear-gradient(180deg,#14161c,#0f1116);border:1px solid rgba(184,41,41,.45)}
+.demo-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--bone);background:var(--accent-soft);border:1px solid rgba(184,41,41,.55);border-radius:8px;padding:8px 10px;margin:0 0 14px}
+.out{background:var(--ob);border:1px solid var(--hair2);border-radius:14px;margin:0 0 14px;overflow:hidden}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--hair)}
+.out-head h3{margin:0;font-size:16.5px}
+.out-head small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.copy{flex:none;background:var(--red);color:#fff;border:0;border-radius:8px;font-weight:800;font-size:13.5px;padding:10px 14px;min-height:42px;cursor:pointer;font-family:var(--sans)}
+.copy.done{background:var(--green);color:#04140a}
+.out pre{margin:0;padding:14px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--sans);font-size:14.5px;line-height:1.55;color:var(--body2)}
+.out ul{margin:0;padding:14px 14px 14px 34px;font-size:14.5px;line-height:1.55;color:var(--body2)}
+.out li{margin:0 0 7px}
+.out li.grp{list-style:none;margin:12px 0 6px -20px;font-weight:800;color:var(--bone)}
+.locked{border:1px dashed rgba(184,41,41,.6);border-radius:14px;padding:18px 16px;text-align:center;margin:0 0 14px}
+.locked h3{margin:0 0 6px;font-size:18px}
+.locked p{margin:0;color:var(--body2);font-size:14.5px}
+
+.offer{background:linear-gradient(180deg,#1a1216,#111318);border:1px solid rgba(184,41,41,.7);border-radius:16px;padding:20px 16px;margin:18px 0;text-align:center}
+.offer h2{font-size:24px;margin:12px 0 4px;font-weight:900}
+.offer .price{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:8px 0 2px}
+.offer .price small{font-size:14px;font-family:var(--mono);color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+.offer ul{list-style:none;padding:0;margin:14px auto;max-width:460px;text-align:left;display:grid;gap:8px}
+.offer li{padding-left:26px;position:relative;color:var(--body2);font-size:15px}
+.offer li::before{content:"";position:absolute;left:4px;top:8px;width:10px;height:6px;border-left:2px solid var(--laser);border-bottom:2px solid var(--laser);transform:rotate(-45deg)}
+.offer .btn{width:100%;max-width:460px;font-size:17px;min-height:56px}
+.offer .fine{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.paid-banner{display:none;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);border-radius:12px;padding:12px 14px;margin:18px 0;font-size:15px}
+.paid-banner.on{display:block}
+
+.faq details{background:var(--ob);border:1px solid var(--hair);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px}
+.faq p{margin:8px 0 2px;color:var(--body2);font-size:14.5px}
+footer{padding:26px 16px 40px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer img{width:72px;height:72px;border-radius:12px;margin:0 auto 10px;border:1px solid rgba(184,41,41,.35)}
+footer a{text-decoration:underline}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="https://collisioncloser.com/"><img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 logo"> <span class="logo-words">The Collision <span>Closer</span> 2027</span></a>
+    <a class="nav-cta" href="#access">$79/mo Access</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">One-Click Supplement Tool</span>
+    <h1>The insurance company cut your bill. <em>Get the finished reply in 30 seconds.</em></h1>
+    <p class="lead">Check what they cut, type the claim details, and tap one button. You get a ready-to-send supplement email, a calm 30-second phone script, and the exact photos and proof to back it up.</p>
+    <div class="steps">
+      <div>Check every item the insurance company cut or paid short.</div>
+      <div>Type the claim details: insurance company, claim number, vehicle, and the dollar gap.</div>
+      <div>Tap Build Supplement Packet. Copy each piece and send it.</div>
+    </div>
+  </header>
+
+  <div class="paid-banner" id="paidBanner" role="status">Thank you. Unlimited Shop Access is on for this browser. Build as many supplement packets as your shop needs.</div>
+
+  <section class="card" id="builder" aria-labelledby="b-h">
+    <h2 id="b-h">Build Your Supplement Packet</h2>
+    <p class="sub">Your first packet is free. Nothing you type is sent anywhere. It stays on your phone or computer.</p>
+    <div class="tools">
+      <button type="button" class="btn btn-ghost" id="loadSample">Try a Sample Claim</button>
+      <button type="button" class="btn btn-ghost" id="clearAll">Clear</button>
+    </div>
+    <p class="sample-flag" id="sampleFlag">SAMPLE CLAIM: made-up details to show how the tool works. Tap Clear and enter your own.</p>
+
+    <div class="group-title" style="margin-top:4px;border-top:0;padding-top:0">1. What did they cut?</div>
+    <div class="cuts" id="cuts"></div>
+
+    <div class="group-title">2. Claim details</div>
+    <div class="grid2">
+      <div class="field">
+        <label for="insurer">Insurance company</label>
+        <div class="inp"><input id="insurer" autocomplete="off" placeholder="Name of the insurance company"></div>
+      </div>
+      <div class="field">
+        <label for="claim">Claim number</label>
+        <div class="inp"><input id="claim" autocomplete="off" placeholder="Claim number"></div>
+      </div>
+      <div class="field">
+        <label for="vehicle">Vehicle</label>
+        <small>Year, make, and model.</small>
+        <div class="inp"><input id="vehicle" autocomplete="off" placeholder="Example: 2021 Honda CR-V"></div>
+      </div>
+      <div class="field">
+        <label for="gap">Total dollar gap</label>
+        <small>What your final bill says minus what they paid. Leave blank to add up the item amounts above.</small>
+        <div class="inp"><span>$</span><input id="gap" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+      </div>
+      <div class="field">
+        <label for="shop">Your shop name (optional)</label>
+        <div class="inp"><input id="shop" autocomplete="organization" placeholder="Shop name"></div>
+      </div>
+      <div class="field">
+        <label for="estimator">Your name (optional)</label>
+        <div class="inp"><input id="estimator" autocomplete="name" placeholder="Estimator name"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="notes">Anything else the adjuster should know (optional)</label>
+      <small>Plain facts only, like a date you sent photos or a part that was backordered.</small>
+      <div class="inp"><textarea id="notes" placeholder="Optional notes"></textarea></div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-big" id="buildBtn">Build Supplement Packet</button>
+    <p class="err" id="errBox" role="alert"></p>
+  </section>
+
+  <section class="card results" id="results" aria-live="polite" aria-labelledby="r-h" hidden>
+    <h2 id="r-h">Your Supplement Packet</h2>
+    <p class="sub">Read it, change anything that does not match your file, then copy and send.</p>
+    <p class="demo-note" id="demoNote">FREE DEMO PACKET. This is the real finished output. Unlimited packets for every estimator in your shop are $79 a month, below.</p>
+
+    <div id="packetBox">
+      <div class="out">
+        <div class="out-head">
+          <h3>1. Supplement Email<small>Ready to paste and send</small></h3>
+          <button type="button" class="copy" data-copy="emailOut">Copy</button>
+        </div>
+        <pre id="emailOut"></pre>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>2. 30-Second Phone Script<small>Word for word, calm and firm</small></h3>
+          <button type="button" class="copy" data-copy="phoneOut">Copy</button>
+        </div>
+        <pre id="phoneOut"></pre>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>3. Proof and Photo Checklist<small>Matched to the items you picked</small></h3>
+          <button type="button" class="copy" data-copy="checkOut">Copy</button>
+        </div>
+        <ul id="checkOut"></ul>
+      </div>
+    </div>
+
+    <div class="locked" id="lockedBox" hidden>
+      <h3>Your free demo packet is used.</h3>
+      <p>Your free packet is still saved below. To build packets for every new estimate, turn on Unlimited Shop Access.</p>
+    </div>
+    <div id="savedBox" hidden></div>
+  </section>
+
+  <section class="offer" id="access" aria-labelledby="a-h">
+    <span class="eyebrow">Unlimited Shop Access</span>
+    <h2 id="a-h">Stop writing supplement emails from scratch.</h2>
+    <div class="price">$79<small>per month</small></div>
+    <ul>
+      <li>Unlimited supplement packets for every estimate the insurance company cuts.</li>
+      <li>Every estimator in your shop can use it. No per-seat fee.</li>
+      <li>Email, phone script, and proof checklist in one tap, every time.</li>
+      <li>Cancel anytime.</li>
+    </ul>
+    <a class="btn btn-primary" id="buyBtn" href="https://buy.stripe.com/00w7sD4XNbkt37hamb2Fa0j">Get Unlimited Shop Access ($79/month)</a>
+    <p class="fine">Secure checkout by Stripe. After you pay, you come right back here and unlimited packets turn on.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>Plain Answers</h2>
+    <p class="sub">What shop owners ask before they use it.</p>
+    <details>
+      <summary>What is a supplement?</summary>
+      <p>A supplement is a request to the insurance company to pay for repair work or parts that were left off or paid short on their estimate.</p>
+    </details>
+    <details>
+      <summary>Does this send anything to the insurance company?</summary>
+      <p>No. It writes the email, script, and checklist for you. You read them, fix anything that does not match your file, and send them yourself.</p>
+    </details>
+    <details>
+      <summary>Is this legal advice?</summary>
+      <p>No. It helps your shop write clear, factual notes and messages about the repair. It does not tell you what the law requires.</p>
+    </details>
+    <details>
+      <summary>Want to see how much short-pays cost your shop first?</summary>
+      <p>Use the free <a href="/short-pay-calculator/" style="text-decoration:underline">Short-Pay Calculator</a> to see your monthly and yearly leak in dollars.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 logo">
+  <div>The Collision Closer 2027. Shop tools for collision repair shops nationwide.</div>
+  <div>Built for shop paperwork and clear messages to insurance companies. Not legal, accounting, or tax advice.</div>
+  <div><a href="/short-pay-calculator/">Free Short-Pay Calculator</a></div>
+</footer>
+
+<script>
+(function () {
+  var PAY_LINK = "https://buy.stripe.com/00w7sD4XNbkt37hamb2Fa0j";
+  var K_USED = "cc_spt_demo_used";
+  var K_PAID = "cc_spt_access";
+  var K_LAST = "cc_spt_last_packet";
+
+  var CUTS = [
+    { id: "rate", label: "Labor rate cut", plain: "They paid less per hour than your posted labor rate.",
+      email: "Labor rate: the estimate pays a lower hourly labor rate than our posted rate.",
+      say: "the labor rate",
+      proof: ["A copy of your posted labor rate, or your rate sheet.", "The insurance estimate showing the lower rate they paid.", "Your final bill showing the rate you charged."] },
+    { id: "fpb", label: "Feather, prime, and block denied", plain: "The sanding and smoothing work needed before paint was not paid.",
+      email: "Feather, prime, and block: the sanding and smoothing work needed to prepare the panel for paint was not paid.",
+      say: "the feather, prime, and block time",
+      proof: ["Photos of the repair area sanded and feathered before primer.", "Photos of the panel after primer and block sanding.", "The repair procedure or estimate line showing this step was needed."] },
+    { id: "scan", label: "Pre-repair or post-repair scan denied", plain: "The computer check of the car's safety systems before or after repair was not paid.",
+      email: "Pre-repair and post-repair scan: the computer check of the vehicle's safety systems was not paid.",
+      say: "the pre-repair and post-repair scan",
+      proof: ["The scan report from before the repair, showing the date and vehicle.", "The scan report from after the repair.", "The scan invoice, if an outside company did the scan."] },
+    { id: "blend", label: "Blend time cut", plain: "They paid less time than needed to blend paint into the next panel so the color matches.",
+      email: "Blend time: the time paid to blend paint into the next panel for a color match is less than the time needed.",
+      say: "the blend time",
+      proof: ["Photos showing the panels that needed blending for a color match.", "Your estimate line showing the blend time needed.", "The insurance estimate showing the lower blend time they paid."] },
+    { id: "materials", label: "Paint and materials capped", plain: "They paid less for paint and materials than the job actually used.",
+      email: "Paint and materials: the amount paid for paint and materials is less than what the repair used.",
+      say: "the paint and materials",
+      proof: ["Your paint and materials invoice or mixing system report for this job.", "The insurance estimate showing the capped amount.", "Your final bill showing the paint and materials charged."] },
+    { id: "aftermarket", label: "Aftermarket part used instead of factory part", plain: "They priced a copy part when the repair called for the part made by the car maker.",
+      email: "Parts: the estimate prices an aftermarket part where the repair calls for the factory part made by the vehicle maker.",
+      say: "the part choice",
+      proof: ["The parts invoice showing which part was installed and what it cost.", "Photos of the part label or box.", "Any note from the customer or repair plan about the part the repair called for."] },
+    { id: "ri", label: "Remove and reinstall line denied", plain: "Taking a part off and putting it back on to do the repair was not paid.",
+      email: "Remove and reinstall: taking a part off and putting it back on, which the repair required, was not paid.",
+      say: "the remove and reinstall line",
+      proof: ["Photos of the part removed during the repair.", "The estimate line naming the part that had to come off.", "Tech notes explaining why it had to come off."] }
+  ];
+
+  var cutsEl = document.getElementById("cuts");
+  CUTS.forEach(function (c) {
+    var lab = document.createElement("label");
+    lab.className = "cut";
+    lab.innerHTML = '<span class="cut-top"><input type="checkbox" id="cut_' + c.id + '"><span><span class="t"></span><span class="d"></span></span></span>' +
+      '<span class="cut-amt"><label for="amt_' + c.id + '">Dollars cut on this item (optional)</label><span class="inp"><span>$</span><input id="amt_' + c.id + '" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></span>';
+    lab.querySelector(".t").textContent = c.label;
+    lab.querySelector(".d").textContent = c.plain;
+    cutsEl.appendChild(lab);
+  });
+  var customLab = document.createElement("label");
+  customLab.className = "cut";
+  customLab.innerHTML = '<span class="cut-top"><input type="checkbox" id="cut_custom"><span><span class="t">Something else they cut</span><span class="d">Type the item in your own words.</span></span></span>' +
+    '<span class="cut-amt"><label for="customText">What did they cut?</label><span class="inp"><input id="customText" autocomplete="off" placeholder="Example: corrosion protection not paid"></span>' +
+    '<label for="amt_custom" style="margin-top:8px">Dollars cut on this item (optional)</label><span class="inp"><span>$</span><input id="amt_custom" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></span>';
+  cutsEl.appendChild(customLab);
+
+  function $(id) { return document.getElementById(id); }
+  function ls(get, key, val) { try { if (get) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(v) { var n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
+  function clean(v) { return String(v || "").replace(/[\u2012\u2013\u2014\u2015]/g, "-").trim(); }
+
+  var allBoxes = CUTS.map(function (c) { return $("cut_" + c.id); }).concat([$("cut_custom")]);
+  allBoxes.forEach(function (b) {
+    b.addEventListener("change", function () { b.closest(".cut").classList.toggle("on", b.checked); });
+  });
+
+  // Access state
+  var params = new URLSearchParams(location.search);
+  if (params.get("paid") === "1") {
+    ls(false, K_PAID, "1");
+    history.replaceState(null, "", location.pathname);
+  }
+  function hasAccess() { return ls(true, K_PAID) === "1"; }
+  function demoUsed() { return ls(true, K_USED) === "1"; }
+  function refreshAccessUI() {
+    if (hasAccess()) {
+      $("paidBanner").classList.add("on");
+      $("access").hidden = true;
+      document.querySelector(".nav-cta").textContent = "Access On";
+    }
+  }
+  refreshAccessUI();
+
+  function selected() {
+    var list = [];
+    CUTS.forEach(function (c) {
+      if ($("cut_" + c.id).checked) list.push({ c: c, amt: num($("amt_" + c.id).value) });
+    });
+    if ($("cut_custom").checked) {
+      var t = clean($("customText").value) || "Another item";
+      list.push({ custom: true, text: t, amt: num($("amt_custom").value),
+        c: { label: t, email: t.charAt(0).toUpperCase() + t.slice(1) + ": this item was cut or paid short.", say: t.toLowerCase(),
+          proof: ["Photos or paperwork showing the work or part for: " + t + ".", "Your estimate line for this item.", "The insurance estimate showing it cut or paid short."] } });
+    }
+    return list;
+  }
+
+  function joinSay(items) {
+    var names = items.map(function (i) { return i.c.say; });
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  }
+
+  function build() {
+    var items = selected();
+    var insurer = clean($("insurer").value);
+    var claim = clean($("claim").value);
+    var vehicle = clean($("vehicle").value);
+    var shop = clean($("shop").value);
+    var est = clean($("estimator").value);
+    var notes = clean($("notes").value);
+    var gapTyped = num($("gap").value);
+    var sumItems = items.reduce(function (s, i) { return s + i.amt; }, 0);
+    var gap = gapTyped || sumItems;
+
+    var errs = [];
+    if (!items.length) errs.push("Check at least one item the insurance company cut.");
+    if ($("cut_custom").checked && !clean($("customText").value)) errs.push("Type what the other cut item is.");
+    if (!insurer) errs.push("Type the insurance company name.");
+    if (!claim) errs.push("Type the claim number.");
+    if (!vehicle) errs.push("Type the vehicle.");
+    var err = $("errBox");
+    if (errs.length) { err.textContent = errs.join(" "); err.classList.add("on"); return null; }
+    err.classList.remove("on");
+
+    var shopName = shop || "[Your shop name]";
+    var who = est || "[Your name]";
+    var gapText = gap ? money(gap) : "[dollar gap]";
+
+    // Email
+    var e = [];
+    e.push("Subject: Supplement request for claim " + claim + ", " + vehicle);
+    e.push("");
+    e.push("Hello " + insurer + " claims team,");
+    e.push("");
+    e.push("We are requesting a supplement on claim " + claim + " for the " + vehicle + ". The payment on this repair is short by " + gapText + ".");
+    e.push("");
+    e.push("Here is what was cut or paid short:");
+    items.forEach(function (i, n) {
+      e.push((n + 1) + ". " + i.c.email + (i.amt ? " Amount cut: " + money(i.amt) + "." : ""));
+    });
+    e.push("");
+    if (notes) { e.push("Additional notes: " + notes); e.push(""); }
+    e.push("We have attached the photos, reports, and paperwork that show this work was done and what it cost. Please review them and send a revised payment for the items listed above.");
+    e.push("");
+    e.push("Please confirm you received this and let us know if you need anything else from our file.");
+    e.push("");
+    e.push("Thank you,");
+    e.push(who);
+    e.push(shopName);
+    var email = e.join("\n");
+
+    // Phone script
+    var p = [];
+    p.push("\"Hi, this is " + who + " from " + shopName + ". I'm calling about claim " + claim + ", the " + vehicle + ".");
+    p.push("");
+    p.push("The payment came in short by " + gapText + ". The items cut were " + joinSay(items) + ".");
+    p.push("");
+    p.push("This work was done, and we have the photos, reports, and paperwork to show it. I'm sending a supplement email today with everything attached.");
+    p.push("");
+    p.push("Can you review it and tell me what you need from us to release the difference? And when should I expect to hear back?\"");
+    p.push("");
+    p.push("If they say no: \"I understand. Can you put in writing which items are not being paid and why, so we can add it to the file?\"");
+    p.push("");
+    p.push("If they ask for more proof: \"Sure. Tell me exactly what you need and I'll send it today.\"");
+    var phone = p.join("\n");
+
+    // Checklist
+    var groups = [{ h: "Every claim", items: [
+      "The insurance company's estimate, showing what they paid.",
+      "Your final bill or supplement estimate, showing what the repair cost.",
+      "Photos of the vehicle: front, back, both sides, and the VIN or dash label.",
+      "A note of every call and email with the adjuster: date, name, and what was said."
+    ] }];
+    items.forEach(function (i) { groups.push({ h: i.c.label, items: i.c.proof }); });
+    groups.push({ h: "Before you send", items: [
+      "Check that the claim number and vehicle match on every page.",
+      "Make sure every photo is clear and shows the damage or the work.",
+      "Save a copy of the email and attachments in the job file."
+    ] });
+
+    return { email: email, phone: phone, groups: groups };
+  }
+
+  function renderChecklist(ul, groups) {
+    ul.innerHTML = "";
+    groups.forEach(function (g) {
+      var h = document.createElement("li"); h.className = "grp"; h.textContent = g.h; ul.appendChild(h);
+      g.items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    });
+  }
+  function checklistText(groups) {
+    return groups.map(function (g) { return g.h.toUpperCase() + "\n" + g.items.map(function (t) { return "[ ] " + t; }).join("\n"); }).join("\n\n");
+  }
+
+  function showPacket(pk, isDemo) {
+    $("results").hidden = false;
+    $("packetBox").hidden = false;
+    $("lockedBox").hidden = true;
+    $("savedBox").hidden = true;
+    $("emailOut").textContent = pk.email;
+    $("phoneOut").textContent = pk.phone;
+    renderChecklist($("checkOut"), pk.groups);
+    $("demoNote").style.display = (isDemo && !hasAccess()) ? "block" : "none";
+  }
+
+  function showLocked(saved) {
+    $("results").hidden = false;
+    $("packetBox").hidden = true;
+    $("lockedBox").hidden = false;
+    $("demoNote").style.display = "none";
+    var sb = $("savedBox");
+    sb.innerHTML = "";
+    if (saved) {
+      sb.hidden = false;
+      var h = document.createElement("p"); h.className = "sub"; h.textContent = "Your free demo packet:"; sb.appendChild(h);
+      [["1. Supplement Email", saved.email], ["2. 30-Second Phone Script", saved.phone]].forEach(function (pair) {
+        var d = document.createElement("div"); d.className = "out";
+        var hd = document.createElement("div"); hd.className = "out-head";
+        var t = document.createElement("h3"); t.textContent = pair[0]; hd.appendChild(t); d.appendChild(hd);
+        var pre = document.createElement("pre"); pre.textContent = pair[1]; d.appendChild(pre); sb.appendChild(d);
+      });
+      var d3 = document.createElement("div"); d3.className = "out";
+      var hd3 = document.createElement("div"); hd3.className = "out-head";
+      var t3 = document.createElement("h3"); t3.textContent = "3. Proof and Photo Checklist"; hd3.appendChild(t3); d3.appendChild(hd3);
+      var ul = document.createElement("ul"); renderChecklist(ul, saved.groups); d3.appendChild(ul); sb.appendChild(d3);
+    }
+    $("access").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function getSaved() { try { return JSON.parse(ls(true, K_LAST) || "null"); } catch (e) { return null; } }
+
+  $("buildBtn").addEventListener("click", function () {
+    var access = hasAccess();
+    if (!access && demoUsed()) {
+      // Validate nothing; just show the gate, but only if the form has something so a stray tap is not confusing.
+      showLocked(getSaved());
+      return;
+    }
+    var pk = build();
+    if (!pk) { $("errBox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!access) {
+      ls(false, K_USED, "1");
+      ls(false, K_LAST, JSON.stringify(pk));
+    }
+    showPacket(pk, !access);
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-copy");
+      var el = $(id);
+      var text = id === "checkOut" ? checklistText(currentGroups()) : el.textContent;
+      function done() { var old = btn.textContent; btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+  });
+  function currentGroups() {
+    var groups = [], cur = null;
+    Array.prototype.forEach.call($("checkOut").children, function (li) {
+      if (li.className === "grp") { cur = { h: li.textContent, items: [] }; groups.push(cur); }
+      else if (cur) { cur.items.push(li.textContent); }
+    });
+    return groups;
+  }
+  function fallback(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+
+  var sampleFlag = $("sampleFlag");
+  $("loadSample").addEventListener("click", function () {
+    allBoxes.forEach(function (b) { b.checked = false; b.closest(".cut").classList.remove("on"); });
+    ["rate", "scan", "blend"].forEach(function (id) { var b = $("cut_" + id); b.checked = true; b.closest(".cut").classList.add("on"); });
+    $("amt_rate").value = "120"; $("amt_scan").value = "150"; $("amt_blend").value = "85";
+    $("insurer").value = "Sample Insurance"; $("claim").value = "SAMPLE-12345"; $("vehicle").value = "2021 Honda CR-V";
+    $("gap").value = "355"; $("shop").value = "Sample Collision"; $("estimator").value = "Sample Estimator"; $("notes").value = "";
+    $("customText").value = ""; $("amt_custom").value = "";
+    sampleFlag.classList.add("on");
+  });
+  $("clearAll").addEventListener("click", function () {
+    allBoxes.forEach(function (b) { b.checked = false; b.closest(".cut").classList.remove("on"); });
+    ["insurer", "claim", "vehicle", "gap", "shop", "estimator", "notes", "customText", "amt_custom"].forEach(function (id) { $(id).value = ""; });
+    CUTS.forEach(function (c) { $("amt_" + c.id).value = ""; });
+    sampleFlag.classList.remove("on");
+    $("errBox").classList.remove("on");
+  });
+
+  // If the free demo is already used, keep the saved packet reachable.
+  if (!hasAccess() && demoUsed()) {
+    $("buildBtn").textContent = "Build Supplement Packet (Unlimited Access)";
+  }
+  if (hasAccess()) { $("buildBtn").textContent = "Build Supplement Packet"; }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
