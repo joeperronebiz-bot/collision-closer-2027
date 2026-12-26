@@ -4,573 +4,1272 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090A0D">
+<meta name="theme-color" content="#0A0B0D">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://collisioncloser.com/short-pay-tool/">
 <link rel="stylesheet" href="fonts/closer-fonts.css">
-<title>One-Click Short-Pay Supplement Tool | The Collision Closer 2027</title>
-<meta name="description" content="Pick what the insurance company cut, tap one button, and get a ready-to-send supplement email, a 30-second adjuster phone script, and a proof and photo checklist. First packet free.">
+<title>Car Owner Leverage Short-Pay Tool | The Collision Closer 2027</title>
+<meta name="description" content="Stop arguing with adjusters alone. Put the car owner on your side in 30 seconds. Get a 1-page Car Owner Notice, a Timestamped Written Refusal Record, a hold-the-line script, and a proof checklist. 3 free runs, no card.">
 <style>
 :root{
-  --ob:#090A0D;--c1:#111318;--c2:#161920;--c3:#1C2029;
-  --hair:rgba(247,241,234,.10);--hair2:rgba(247,241,234,.18);
-  --bg:var(--ob);--surface:var(--c1);--surface2:var(--c2);--border:var(--hair2);
-  --bone:#F7F1EA;--muted:#A6AAB4;--body2:#D9D5CF;
-  --cr:#9E2222;--cr2:#B82929;--cr3:#C23131;--glow:rgba(184,41,41,.38);--laser:#FF4A3D;
-  --accent:var(--laser);--accent-soft:rgba(184,41,41,.14);--red:var(--cr2);--red-bright:var(--laser);
-  --green:#22c55e;
+  --ob:#0A0B0D;--bone:#F6F2EA;--plat:#C9CDD4;--cr:#C81E2B;
+  --s1:#0A0B0D;--s2:#0A0B0D;
+  --hair:rgba(201,205,212,.16);--hair2:rgba(201,205,212,.30);
+  --crsoft:rgba(200,30,43,.14);--crline:rgba(200,30,43,.55);
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --quote:"Instrument Serif",Georgia,serif;
+  --serif:"Instrument Serif",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding:0;background:var(--bg);color:var(--bone);font-family:var(--sans);line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+body{margin:0;background:var(--ob);color:var(--bone);font-family:var(--sans);font-size:18px;line-height:1.55;letter-spacing:-.004em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font-family:var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
 
-.nav{position:sticky;top:0;z-index:40;background:rgba(9,10,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
-.logo img{width:38px;height:38px;border-radius:8px;object-fit:cover;border:1px solid rgba(184,41,41,.45)}
-.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:12.5px;padding:9px 13px;border-radius:8px;white-space:nowrap}
-.logo .logo-words{display:block;line-height:1.2;color:var(--bone)}
-.logo-words span{color:var(--red-bright)}
+/* Top bar */
+.nav{position:sticky;top:0;z-index:40;background:rgba(10,11,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid var(--crline)}
+.logo-words span{color:var(--cr)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;letter-spacing:.03em;color:var(--bone);background:var(--crsoft);border:1px solid var(--crline);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cr)}
+.pill.paid{background:rgba(201,205,212,.10);border-color:var(--hair2)}
+.pill.paid::before{background:var(--plat)}
+.pill.zero{background:var(--cr);border-color:var(--cr)}
 
-.hero{padding:30px 0 10px}
-.eyebrow{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(184,41,41,.45);background:var(--accent-soft);padding:5px 10px;border-radius:999px}
-h1{font-size:clamp(28px,7.5vw,44px);line-height:1.06;letter-spacing:-.02em;margin:14px 0 12px;font-weight:900}
-h1 em{font-family:var(--quote);font-style:italic;font-weight:400;color:var(--laser)}
-.lead{color:var(--body2);font-size:17px;margin:0 0 8px}
-.steps{display:grid;gap:8px;margin:18px 0 4px;counter-reset:s}
-.steps div{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--body2)}
-.steps div::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+/* Hero */
+.hero{padding:44px 0 8px}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);border:1px solid var(--crline);background:var(--crsoft);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(34px,6.4vw,60px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 16px;font-weight:900}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bone);display:block}
+.lead{color:var(--bone);font-size:20px;margin:0 0 12px;max-width:820px}
+.lead.soft{color:var(--plat);font-size:18px}
+.hero-pill{margin-top:18px}
+.hero-pill .pill{font-size:16px;padding:10px 18px}
+.steps{display:grid;gap:12px;margin:26px 0 6px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--s1);border:1px solid var(--hair);border-radius:16px;padding:18px}
+.step b{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cr);margin-bottom:6px}
+.step span{display:block;font-size:18px;font-weight:700;line-height:1.35}
+.step small{display:block;color:var(--plat);font-size:16px;margin-top:4px;font-weight:400}
 
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 16px;margin:18px 0}
-.card h2{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
-.card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:800;font-size:15px;padding:13px 16px;border:1px solid transparent;cursor:pointer;font-family:var(--sans);text-align:center;min-height:48px}
-.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 24px var(--glow)}
-.btn-primary:hover{background:var(--red-bright)}
-.btn-secondary{background:var(--surface2);color:var(--bone);border-color:var(--hair2)}
-.btn-ghost{background:transparent;color:var(--body2);border-color:var(--hair2);font-size:13.5px;padding:9px 13px;min-height:40px}
-.btn-big{width:100%;font-size:18px;min-height:58px;margin-top:6px}
-.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
-.sample-flag{display:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--bone);background:var(--accent-soft);border:1px solid rgba(184,41,41,.55);border-radius:8px;padding:7px 10px;margin:0 0 12px}
+/* Cards */
+.card{background:var(--s1);border:1px solid var(--hair);border-radius:20px;padding:26px 22px;margin:22px 0}
+.card-h{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--cr);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.card h2{font-size:26px;margin:0;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+.card .sub{color:var(--plat);font-size:17px;margin:4px 0 18px}
+.opt{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--plat);border:1px solid var(--hair2);border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:800;font-size:18px;padding:15px 20px;border:1px solid transparent;cursor:pointer;text-align:center;min-height:58px;text-decoration:none;line-height:1.25}
+.btn-primary{background:var(--cr);color:#fff;box-shadow:0 10px 30px rgba(200,30,43,.30)}
+.btn-primary:hover{background:#C81E2B}
+.btn-secondary{background:var(--s2);color:var(--bone);border-color:var(--hair2)}
+.btn-secondary:hover{border-color:var(--plat)}
+.btn-big{width:100%;font-size:21px;min-height:68px;margin-top:10px}
+.btn:focus-visible,.copy:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+
+/* Drop zones */
+.drops{display:grid;gap:14px}
+@media(min-width:760px){.drops{grid-template-columns:repeat(3,1fr)}}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:170px;padding:20px 14px;border:2px dashed var(--hair2);border-radius:16px;background:var(--ob);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--cr);background:var(--crsoft)}
+.drop.filled{border-style:solid;border-color:var(--plat)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--hair2);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--bone);margin-bottom:4px}
+.drop .t{font-weight:800;font-size:18px}
+.drop .d{color:var(--plat);font-size:16px}
+.drop .f{font-family:var(--mono);font-size:14px;color:var(--bone);word-break:break-word;margin-top:4px}
+.private{display:flex;gap:10px;align-items:flex-start;color:var(--plat);font-size:16px;margin:14px 0 0}
+.private b{color:var(--bone)}
+.filemsg{display:none;margin:14px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--hair2);background:var(--ob);font-size:17px}
+.filemsg.on{display:block}
+
+.diff{display:none;margin-top:18px;border:1px solid var(--hair2);border-radius:16px;overflow:hidden}
+.diff.on{display:block}
+.diff h3{margin:0;padding:14px 16px;font-size:19px;background:var(--s2);border-bottom:1px solid var(--hair)}
+.diff table{width:100%;border-collapse:collapse;font-size:17px}
+.diff th,.diff td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--hair)}
+.diff th:first-child,.diff td:first-child{text-align:left}
+.diff th{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--plat);font-weight:400}
+.diff td.gap{color:var(--bone);font-weight:800}
+.diff tr.total td{font-weight:900;background:var(--crsoft)}
+.diff .note{padding:12px 16px;color:var(--plat);font-size:16px;margin:0}
+.diffwrap{overflow-x:auto}
+
+/* Samples */
+.samples{display:grid;gap:10px;margin:0 0 8px}
+@media(min-width:760px){.samples{grid-template-columns:repeat(3,1fr)}}
+.sample{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--ob);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px;color:var(--bone);cursor:pointer;min-height:76px}
+.sample:hover{border-color:var(--cr)}
+.sample b{font-size:17px}
+.sample span{color:var(--plat);font-size:15px}
+.sample-flag{display:none;font-size:16px;color:var(--bone);background:var(--crsoft);border:1px solid var(--crline);border-radius:10px;padding:10px 14px;margin:12px 0 0}
 .sample-flag.on{display:block}
 
-.cuts{display:grid;gap:8px}
-.cut{display:block;background:var(--ob);border:1px solid var(--hair2);border-radius:12px;padding:12px;cursor:pointer}
-.cut.on{border-color:rgba(184,41,41,.75);background:linear-gradient(180deg,#17141a,#111318)}
-.cut-top{display:flex;gap:12px;align-items:flex-start}
-.cut input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--cr2);cursor:pointer}
-.cut .t{font-weight:700;font-size:15.5px;display:block}
-.cut .d{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.cut-amt{display:none;margin:10px 0 0 34px}
-.cut.on .cut-amt{display:block}
-.cut-amt label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
-
-.field{margin:0 0 14px}
-.field label{display:block;font-weight:700;font-size:15px;margin:0 0 3px}
-.field small{display:block;color:var(--muted);font-size:12.5px;margin:0 0 6px}
-.inp{display:flex;align-items:center;background:var(--ob);border:1px solid var(--hair2);border-radius:10px;overflow:hidden}
-.inp:focus-within{border-color:var(--laser);box-shadow:0 0 0 3px rgba(255,74,61,.18)}
-.inp span{font-family:var(--mono);color:var(--muted);padding:0 0 0 12px;font-size:15px}
-.inp input,.inp textarea{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--bone);font-size:17px;font-family:var(--sans);padding:12px}
-.inp textarea{resize:vertical;min-height:70px;line-height:1.45}
-.grid2{display:grid;gap:0 12px}
-@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
-.group-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;padding-top:12px;border-top:1px solid var(--hair)}
-.err{color:var(--laser);font-size:14px;font-weight:700;margin:10px 0 0;display:none}
+/* Fields */
+.group-title{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--plat);margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--hair)}
+.grid2{display:grid;gap:0 16px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.field{margin:0 0 18px}
+.field label{display:block;font-weight:800;font-size:17px;margin:0 0 6px}
+.field small{display:block;color:var(--plat);font-size:15px;margin:-2px 0 6px}
+.inp{display:flex;align-items:stretch;background:var(--ob);border:1px solid var(--hair2);border-radius:12px;overflow:hidden}
+.inp:focus-within{border-color:var(--bone);box-shadow:0 0 0 3px rgba(246,242,234,.14)}
+.inp .pre{display:flex;align-items:center;font-family:var(--mono);color:var(--plat);padding:0 0 0 14px;font-size:18px}
+.inp input,.inp select,.inp textarea{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--bone);font-size:18px;padding:15px 14px;min-height:58px}
+.inp select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#C9CDD4 50%),linear-gradient(135deg,#C9CDD4 50%,transparent 50%);background-position:calc(100% - 22px) 26px,calc(100% - 15px) 26px;background-size:7px 7px;background-repeat:no-repeat;padding-right:40px}
+.inp select option{background:var(--ob);color:var(--bone)}
+.inp textarea{resize:vertical;min-height:96px;line-height:1.45}
+.inp.dt input{padding-right:6px}
+.stamp{flex:none;border:0;border-left:1px solid var(--hair2);background:var(--s2);color:var(--bone);font-weight:800;font-size:16px;padding:0 16px;cursor:pointer}
+.stamp:hover{background:var(--crsoft)}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--ob);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px;margin:0 0 6px}
+.clock .k{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--plat)}
+.clock .v{font-size:24px;font-weight:900;letter-spacing:-.01em}
+.clock .n{flex-basis:100%;color:var(--plat);font-size:16px}
+.err{color:var(--bone);background:var(--crsoft);border:1px solid var(--cr);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;margin:12px 0 0;display:none}
 .err.on{display:block}
+.runs-note{color:var(--plat);font-size:16px;text-align:center;margin:10px 0 0}
 
-.results{background:linear-gradient(180deg,#14161c,#0f1116);border:1px solid rgba(184,41,41,.45)}
-.demo-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--bone);background:var(--accent-soft);border:1px solid rgba(184,41,41,.55);border-radius:8px;padding:8px 10px;margin:0 0 14px}
-.out{background:var(--ob);border:1px solid var(--hair2);border-radius:14px;margin:0 0 14px;overflow:hidden}
-.out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--hair)}
-.out-head h3{margin:0;font-size:16.5px}
-.out-head small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-.copy{flex:none;background:var(--red);color:#fff;border:0;border-radius:8px;font-weight:800;font-size:13.5px;padding:10px 14px;min-height:42px;cursor:pointer;font-family:var(--sans)}
-.copy.done{background:var(--green);color:#04140a}
-.out pre{margin:0;padding:14px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--sans);font-size:14.5px;line-height:1.55;color:var(--body2)}
-.out ul{margin:0;padding:14px 14px 14px 34px;font-size:14.5px;line-height:1.55;color:var(--body2)}
-.out li{margin:0 0 7px}
-.out li.grp{list-style:none;margin:12px 0 6px -20px;font-weight:800;color:var(--bone)}
-.locked{border:1px dashed rgba(184,41,41,.6);border-radius:14px;padding:18px 16px;text-align:center;margin:0 0 14px}
-.locked h3{margin:0 0 6px;font-size:18px}
-.locked p{margin:0;color:var(--body2);font-size:14.5px}
+/* Results */
+.results{border-color:var(--crline);background:linear-gradient(180deg,#0A0B0D,#0A0B0D)}
+.run-note{font-size:16px;color:var(--bone);background:var(--crsoft);border:1px solid var(--crline);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+.out{background:var(--ob);border:1px solid var(--hair2);border-radius:16px;margin:0 0 18px;overflow:hidden}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.out-head h3{margin:0;font-size:20px;line-height:1.25}
+.out-head small{display:block;color:var(--plat);font-size:15px;font-weight:400;margin-top:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.copy,.printbtn{flex:none;background:var(--cr);color:#fff;border:0;border-radius:10px;font-weight:800;font-size:16px;padding:12px 16px;min-height:48px;cursor:pointer}
+.printbtn{background:var(--bone);color:var(--ob)}
+.copy.done{background:var(--bone);color:var(--ob)}
+.out pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--bone)}
+.out ul{margin:0;padding:16px 16px 16px 38px;font-size:17px;line-height:1.6}
+.out li{margin:0 0 8px}
+.thumbs{display:none;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+.thumbs.on{display:flex}
+.thumbs figure{margin:0;width:140px}
+.thumbs img{width:140px;height:105px;object-fit:cover;border-radius:10px;border:1px solid var(--hair2)}
+.thumbs figcaption{font-size:13px;color:var(--plat);margin-top:4px;word-break:break-word}
+.printopt{display:none;align-items:center;gap:10px;padding:0 16px 16px;font-size:16px}
+.printopt.on{display:flex}
+.printopt input{width:22px;height:22px;accent-color:var(--cr)}
 
-.offer{background:linear-gradient(180deg,#1a1216,#111318);border:1px solid rgba(184,41,41,.7);border-radius:16px;padding:20px 16px;margin:18px 0;text-align:center}
-.offer h2{font-size:24px;margin:12px 0 4px;font-weight:900}
-.offer .price{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:8px 0 2px}
-.offer .price small{font-size:14px;font-family:var(--mono);color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
-.offer ul{list-style:none;padding:0;margin:14px auto;max-width:460px;text-align:left;display:grid;gap:8px}
-.offer li{padding-left:26px;position:relative;color:var(--body2);font-size:15px}
-.offer li::before{content:"";position:absolute;left:4px;top:8px;width:10px;height:6px;border-left:2px solid var(--laser);border-bottom:2px solid var(--laser);transform:rotate(-45deg)}
-.offer .btn{width:100%;max-width:460px;font-size:17px;min-height:56px}
-.offer .fine{color:var(--muted);font-size:12.5px;margin:10px 0 0}
-.paid-banner{display:none;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.5);border-radius:12px;padding:12px 14px;margin:18px 0;font-size:15px}
+/* Notice preview (white paper) */
+.paper-wrap{padding:16px;background:#0A0B0D}
+.paper{background:#fff;color:#0A0B0D;border-radius:6px;padding:30px 30px 26px;font-size:15px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.45);max-width:760px;margin:0 auto}
+.paper h4{margin:0;font-size:22px;letter-spacing:-.01em}
+.paper .p-top{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #C81E2B;padding-bottom:10px;margin-bottom:12px}
+.paper .p-shop{font-weight:900;font-size:19px}
+.paper .p-shop small{display:block;font-weight:600;font-size:15px}
+.paper .p-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:0 0 12px}
+.paper .p-meta div{border-bottom:1px solid #C9CDD4;padding:3px 0}
+.paper .p-meta b{font-weight:800}
+.paper .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#C81E2B;font-weight:700;margin:12px 0 3px}
+.paper p{margin:0 0 6px}
+.paper .gapbox{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F6F2EA;border-left:5px solid #C81E2B;padding:10px 14px;margin:8px 0}
+.paper .gapbox .amt{font-size:26px;font-weight:900;white-space:nowrap}
+.paper .send{border:2px solid #0A0B0D;border-radius:8px;padding:10px 14px;margin-top:4px}
+.paper .send .lbl{margin-top:0}
+.paper .delay{background:#F6F2EA;border:1px solid #C9CDD4;border-radius:8px;padding:10px 14px;margin-top:4px}
+.paper .delay table{width:100%;border-collapse:collapse}
+.paper .delay td{padding:2px 0;vertical-align:top}
+.paper .delay td:last-child{text-align:right;font-weight:700}
+.paper .doi{border:1px solid #C9CDD4;border-radius:8px;padding:10px 14px;margin-top:4px}
+.paper .doi a{color:#0A0B0D;font-weight:800;word-break:break-all}
+.paper .fine{font-size:12px;color:#0A0B0D;margin-top:10px;border-top:1px solid #C9CDD4;padding-top:6px}
+.complaint{margin:14px auto 0;max-width:760px;background:var(--ob);border:1px solid var(--hair2);border-radius:14px;overflow:hidden}
+.complaint .out-head{background:var(--s2)}
+.doi-link{display:block;padding:12px 16px 0;font-size:17px}
+.doi-link a{color:var(--bone);font-weight:800;text-decoration:underline;word-break:break-all}
+
+/* Locked and offer */
+.locked{border:1px dashed var(--crline);border-radius:16px;padding:22px 18px;text-align:center;margin:0 0 14px}
+.locked h3{margin:0 0 6px;font-size:22px}
+.locked p{margin:0;color:var(--plat);font-size:17px}
+.offer{background:linear-gradient(180deg,#0A0B0D,#0A0B0D);border:1px solid var(--crline);border-radius:20px;padding:28px 20px;margin:22px 0;text-align:center}
+.offer h2{font-size:28px;margin:14px 0 4px;font-weight:900}
+.offer .price{font-size:52px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:10px 0 2px}
+.offer .price small{font-size:15px;font-family:var(--mono);color:var(--plat);font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+.offer ul{list-style:none;padding:0;margin:16px auto;max-width:520px;text-align:left;display:grid;gap:10px}
+.offer li{padding-left:30px;position:relative;color:var(--bone);font-size:17px}
+.offer li::before{content:"";position:absolute;left:4px;top:9px;width:11px;height:6px;border-left:3px solid var(--cr);border-bottom:3px solid var(--cr);transform:rotate(-45deg)}
+.offer .btn{width:100%;max-width:520px;font-size:19px;min-height:62px}
+.offer .fine{color:var(--plat);font-size:15px;margin:12px 0 0}
+.guarantee{display:inline-block;margin-top:12px;border:1px solid var(--hair2);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px}
+.paid-banner{display:none;background:rgba(201,205,212,.10);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px;margin:20px 0;font-size:17px}
 .paid-banner.on{display:block}
 
-.faq details{background:var(--ob);border:1px solid var(--hair);border-radius:10px;padding:10px 14px;margin:0 0 8px}
-.faq summary{cursor:pointer;font-weight:700;font-size:15px}
-.faq p{margin:8px 0 2px;color:var(--body2);font-size:14.5px}
-footer{padding:26px 16px 40px;text-align:center;font-size:12.5px;color:var(--muted)}
-footer img{width:72px;height:72px;border-radius:12px;margin:0 auto 10px;border:1px solid rgba(184,41,41,.35)}
+.faq details{background:var(--ob);border:1px solid var(--hair);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:800;font-size:18px}
+.faq p{margin:8px 0 2px;color:var(--plat);font-size:17px}
+.faq a{text-decoration:underline}
+footer{padding:30px 18px 44px;text-align:center;font-size:15px;color:var(--plat)}
+footer img{width:72px;height:72px;border-radius:12px;margin:0 auto 10px;border:1px solid var(--crline)}
 footer a{text-decoration:underline}
+
+#printPhotos{display:none}
+
+@media(max-width:560px){
+  .card{padding:22px 16px}
+  .nav-in{padding:8px 12px}
+  .logo-words{display:none}
+  .pill{font-size:13px;padding:7px 11px}
+  .paper{padding:20px 16px;font-size:14.5px}
+  .paper .p-meta{grid-template-columns:1fr}
+  .paper .p-top{flex-direction:column}
+  .paper .p-top > div:last-child{text-align:left !important}
+  .paper .gapbox{flex-direction:column;align-items:flex-start}
+  .out-head{align-items:flex-start}
+}
+
+/* Print: only the 1-page Car Owner Notice (plus attached photos on later pages) */
+@media print{
+  @page{size:letter;margin:0.45in}
+  html,body{background:#fff !important;color:#0A0B0D !important}
+  body > *:not(main), main > *:not(#results), #results > *:not(#packetBox), #packetBox > *:not(#noticeOut), #noticeOut > *:not(.paper-wrap){display:none !important}
+  #results,#packetBox,#noticeOut{display:block !important;border:0 !important;background:#fff !important;margin:0 !important;padding:0 !important}
+  .paper-wrap{padding:0 !important;background:#fff !important}
+  .paper{box-shadow:none;border-radius:0;max-width:none;padding:0;font-size:10.5pt;line-height:1.35;color:#0A0B0D;background:#fff}
+  .paper .p-top{flex-direction:row}
+  .paper .p-top > div:last-child{text-align:right !important}
+  .paper .p-meta{grid-template-columns:1fr 1fr}
+  .paper .gapbox{flex-direction:row;align-items:center}
+  .paper h4{font-size:16pt}
+  .paper .p-shop{font-size:13pt}
+  .paper .gapbox .amt{font-size:18pt}
+  .paper .lbl{font-size:8.5pt}
+  .paper .fine{font-size:8pt}
+  #noticeOut > #printPhotos.on{display:block !important;page-break-before:always;background:#fff;color:#0A0B0D}
+  #printPhotos h3{font-size:16pt;margin:0 0 10px;border-bottom:3px solid #C81E2B;padding-bottom:6px}
+  #printPhotos .pg{display:flex;flex-wrap:wrap;gap:12px}
+  #printPhotos figure{margin:0;width:46%}
+  #printPhotos img{width:100%;height:auto;max-height:3.2in;object-fit:contain;border:1px solid #C9CDD4}
+  #printPhotos figcaption{font-size:9pt}
+}
 </style>
 </head>
 <body>
 <nav class="nav">
   <div class="nav-in">
     <a class="logo" href="https://collisioncloser.com/"><img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 logo"> <span class="logo-words">The Collision <span>Closer</span> 2027</span></a>
-    <a class="nav-cta" href="#access">$79/mo Access</a>
+    <div class="nav-right">
+      <span class="pill" id="runsPillNav" aria-live="polite">3 of 3 free runs left</span>
+    </div>
   </div>
 </nav>
 
 <main class="wrap">
   <header class="hero">
-    <span class="eyebrow">One-Click Supplement Tool</span>
-    <h1>The insurance company cut your bill. <em>Get the finished reply in 30 seconds.</em></h1>
-    <p class="lead">Check what they cut, type the claim details, and tap one button. You get a ready-to-send supplement email, a calm 30-second phone script, and the exact photos and proof to back it up.</p>
+    <span class="eyebrow">Car Owner Leverage</span>
+    <h1>Stop arguing with adjusters alone. <em>Put the car owner on your side in 30 seconds.</em></h1>
+    <p class="lead">Every other tool hands your estimator a thicker manual to argue with an adjuster who is paid to say no. This one does something they never prepared for.</p>
+    <p class="lead soft">It hands the car owner a clean 1-page notice that shows what their own insurer refused to pay for on their car. Adjusters ignore body shops all day. They cannot ignore their own paying customer asking why a safety step was refused.</p>
+    <div class="hero-pill"><span class="pill" id="runsPillHero">3 of 3 free runs left</span></div>
     <div class="steps">
-      <div>Check every item the insurance company cut or paid short.</div>
-      <div>Type the claim details: insurance company, claim number, vehicle, and the dollar gap.</div>
-      <div>Tap Build Supplement Packet. Copy each piece and send it.</div>
+      <div class="step"><b>Step 1</b><span>Drop in the estimates</span><small>Optional. Or just type the cut, or tap a sample.</small></div>
+      <div class="step"><b>Step 2</b><span>Check the details</span><small>Shop, car, insurer, state, and what they cut.</small></div>
+      <div class="step"><b>Step 3</b><span>Tap Build</span><small>Get all 4 finished pieces. Copy, print, send.</small></div>
     </div>
   </header>
 
-  <div class="paid-banner" id="paidBanner" role="status">Thank you. Unlimited Shop Access is on for this browser. Build as many supplement packets as your shop needs.</div>
+  <div class="paid-banner" id="paidBanner" role="status">Thank you. Unlimited Shop Access is on for this browser. Build as many as your shop needs.</div>
 
-  <section class="card" id="builder" aria-labelledby="b-h">
-    <h2 id="b-h">Build Your Supplement Packet</h2>
-    <p class="sub">Your first packet is free. Nothing you type is sent anywhere. It stays on your phone or computer.</p>
-    <div class="tools">
-      <button type="button" class="btn btn-ghost" id="loadSample">Try a Sample Claim</button>
-      <button type="button" class="btn btn-ghost" id="clearAll">Clear</button>
+  <section class="card" id="step1" aria-labelledby="s1-h">
+    <div class="card-h"><span class="num">1</span><h2 id="s1-h">Drop in the estimates <span class="opt">Optional</span></h2></div>
+    <p class="sub">Add your estimate and the insurer's cut estimate, and the tool finds the dollar gap for you. No files? Skip this step. Nothing leaves your phone or computer. Every file is read right here in your browser.</p>
+    <div class="drops">
+      <label class="drop" id="dropShop">
+        <input type="file" id="fileShop" accept=".pdf,.txt,application/pdf,text/plain">
+        <span class="ic">+</span>
+        <span class="t">Your Shop Estimate</span>
+        <span class="d">Tap to choose a PDF or text file</span>
+        <span class="f" id="nameShop"></span>
+      </label>
+      <label class="drop" id="dropIns">
+        <input type="file" id="fileIns" accept=".pdf,.txt,application/pdf,text/plain">
+        <span class="ic">+</span>
+        <span class="t">Insurer Cut Estimate</span>
+        <span class="d">Tap to choose a PDF or text file</span>
+        <span class="f" id="nameIns"></span>
+      </label>
+      <label class="drop" id="dropPhotos">
+        <input type="file" id="filePhotos" accept="image/jpeg,image/png,image/webp" multiple>
+        <span class="ic">+</span>
+        <span class="t">Shop Damage Photos</span>
+        <span class="d">Tap to choose one or more photos</span>
+        <span class="f" id="namePhotos"></span>
+      </label>
     </div>
-    <p class="sample-flag" id="sampleFlag">SAMPLE CLAIM: made-up details to show how the tool works. Tap Clear and enter your own.</p>
+    <p class="private"><b>Private:</b> files are never uploaded to any server. Close the page and they are gone.</p>
+    <p class="filemsg" id="fileMsg" role="status"></p>
 
-    <div class="group-title" style="margin-top:4px;border-top:0;padding-top:0">1. What did they cut?</div>
-    <div class="cuts" id="cuts"></div>
+    <div class="diff" id="diffPanel" aria-live="polite">
+      <h3>Side-by-Side Cut Diff</h3>
+      <div class="diffwrap">
+        <table>
+          <thead><tr><th>Line</th><th>Your estimate</th><th>Insurer estimate</th><th>Gap</th></tr></thead>
+          <tbody id="diffBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="diffNote">Check these numbers against your file before you send anything.</p>
+    </div>
+  </section>
 
-    <div class="group-title">2. Claim details</div>
+  <section class="card" id="builder" aria-labelledby="s2-h">
+    <div class="card-h"><span class="num">2</span><h2 id="s2-h">Check the details</h2></div>
+    <p class="sub">Want to see a finished result first? Tap a sample. Samples are free and do not use up your 3 free runs.</p>
+    <div class="samples">
+      <button type="button" class="sample" data-sample="0"><b>Load Sample Cut: ADAS Scan</b><span>$150 post-repair scan denied</span></button>
+      <button type="button" class="sample" data-sample="1"><b>Load Sample Cut: Blend</b><span>$185 blend time cut in half</span></button>
+      <button type="button" class="sample" data-sample="2"><b>Load Sample Cut: Labor Rate</b><span>$320 posted labor rate cut</span></button>
+    </div>
+    <p class="sample-flag" id="sampleFlag">SAMPLE: made-up details to show how the tool works. Type over them with your own.</p>
+
+    <div class="group-title">Your shop and the car</div>
     <div class="grid2">
       <div class="field">
-        <label for="insurer">Insurance company</label>
-        <div class="inp"><input id="insurer" autocomplete="off" placeholder="Name of the insurance company"></div>
+        <label for="shop">Shop name</label>
+        <div class="inp"><input id="shop" autocomplete="organization" placeholder="Your shop name"></div>
       </div>
       <div class="field">
-        <label for="claim">Claim number</label>
-        <div class="inp"><input id="claim" autocomplete="off" placeholder="Claim number"></div>
+        <label for="phone">Shop phone <span class="opt">Optional</span></label>
+        <div class="inp"><input id="phone" type="tel" autocomplete="tel" placeholder="Shop phone"></div>
       </div>
       <div class="field">
         <label for="vehicle">Vehicle</label>
         <small>Year, make, and model.</small>
-        <div class="inp"><input id="vehicle" autocomplete="off" placeholder="Example: 2021 Honda CR-V"></div>
+        <div class="inp"><input id="vehicle" autocomplete="off" placeholder="Example: 2022 Toyota RAV4"></div>
       </div>
       <div class="field">
-        <label for="gap">Total dollar gap</label>
-        <small>What your final bill says minus what they paid. Leave blank to add up the item amounts above.</small>
-        <div class="inp"><span>$</span><input id="gap" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+        <label for="insurer">Insurer name</label>
+        <div class="inp"><input id="insurer" autocomplete="off" placeholder="The insurance company"></div>
       </div>
       <div class="field">
-        <label for="shop">Your shop name (optional)</label>
-        <div class="inp"><input id="shop" autocomplete="organization" placeholder="Shop name"></div>
+        <label for="claim">Claim or RO number <span class="opt">Optional</span></label>
+        <div class="inp"><input id="claim" autocomplete="off" placeholder="Claim or repair order number"></div>
       </div>
       <div class="field">
-        <label for="estimator">Your name (optional)</label>
-        <div class="inp"><input id="estimator" autocomplete="name" placeholder="Estimator name"></div>
+        <label for="state">State</label>
+        <small>Where the car owner lives or the car is insured. Sets the state insurance department link.</small>
+        <div class="inp"><select id="state"><option value="">Choose the state</option></select></div>
+      </div>
+    </div>
+
+    <div class="group-title">What the insurer cut</div>
+    <div class="grid2">
+      <div class="field">
+        <label for="system">Estimating system</label>
+        <div class="inp"><select id="system">
+          <option value="ccc">CCC ONE (MOTOR)</option>
+          <option value="mitchell">Mitchell (P-Pages)</option>
+          <option value="audatex">Audatex / Qapter (DBRM)</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="cut">Cut type</label>
+        <div class="inp"><select id="cut">
+          <option value="scan">Pre/Post ADAS Scan</option>
+          <option value="blend">Blend / Refinish Cut</option>
+          <option value="oem">OEM / Factory Repair Procedure</option>
+          <option value="rate">Posted Labor Rate Cut</option>
+          <option value="ri">R&amp;I / Calibration / Aiming</option>
+          <option value="parts">Parts Price / Aftermarket Push</option>
+          <option value="storage">Storage / Admin / Teardown</option>
+          <option value="custom">Custom / Multiple Lines</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="amount">Dollar amount cut</label>
+        <div class="inp"><span class="pre">$</span><input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
       </div>
     </div>
     <div class="field">
-      <label for="notes">Anything else the adjuster should know (optional)</label>
-      <small>Plain facts only, like a date you sent photos or a part that was backordered.</small>
-      <div class="inp"><textarea id="notes" placeholder="Optional notes"></textarea></div>
+      <label for="notes">Notes or specific cut line <span class="opt">Optional</span></label>
+      <small>Plain facts, like the exact line they cut or a date you sent photos.</small>
+      <div class="inp"><textarea id="notes" placeholder="Example: Post-repair scan, line 42, marked included"></textarea></div>
     </div>
 
-    <button type="button" class="btn btn-primary btn-big" id="buildBtn">Build Supplement Packet</button>
+    <div class="group-title">Delay clock <span class="opt">Optional</span></div>
+    <div class="grid2">
+      <div class="field">
+        <label for="sentAt">Initial estimate sent to insurer</label>
+        <div class="inp dt"><input id="sentAt" type="datetime-local"><button type="button" class="stamp" data-stamp="sentAt">Stamp Now</button></div>
+      </div>
+      <div class="field">
+        <label for="cutAt">Insurer cut estimate received</label>
+        <div class="inp dt"><input id="cutAt" type="datetime-local"><button type="button" class="stamp" data-stamp="cutAt">Stamp Now</button></div>
+      </div>
+    </div>
+    <div class="clock" aria-live="polite">
+      <span class="k">Total insurer stall time</span>
+      <span class="v" id="stallLive">Add both dates</span>
+      <span class="n">This gets stamped on the Car Owner Notice and the Written Refusal Record.</span>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-big" id="buildBtn">Step 3: Build the Car Owner Leverage Packet</button>
+    <p class="runs-note" id="runsNote">Each real build uses 1 of your 3 free runs. No card needed.</p>
     <p class="err" id="errBox" role="alert"></p>
   </section>
 
-  <section class="card results" id="results" aria-live="polite" aria-labelledby="r-h" hidden>
-    <h2 id="r-h">Your Supplement Packet</h2>
-    <p class="sub">Read it, change anything that does not match your file, then copy and send.</p>
-    <p class="demo-note" id="demoNote">FREE DEMO PACKET. This is the real finished output. Unlimited packets for every estimator in your shop are $79 a month, below.</p>
+  <section class="card results" id="results" aria-live="polite" aria-labelledby="s3-h" hidden>
+    <div class="card-h"><span class="num">3</span><h2 id="s3-h">Your Car Owner Leverage Packet</h2></div>
+    <p class="sub">Read each piece. Change anything that does not match your file. Then copy, print, and send.</p>
+    <p class="run-note" id="runNote"></p>
 
     <div id="packetBox">
-      <div class="out">
+      <div class="out" id="noticeOut">
         <div class="out-head">
-          <h3>1. Supplement Email<small>Ready to paste and send</small></h3>
-          <button type="button" class="copy" data-copy="emailOut">Copy</button>
+          <h3>1. 1-Page Car Owner Notice<small>Print it and hand it to the car owner</small></h3>
+          <div class="acts">
+            <button type="button" class="copy" data-copy="notice">Copy</button>
+            <button type="button" class="printbtn" id="printBtn">Print / Save 1-Page PDF</button>
+          </div>
         </div>
-        <pre id="emailOut"></pre>
-      </div>
-      <div class="out">
-        <div class="out-head">
-          <h3>2. 30-Second Phone Script<small>Word for word, calm and firm</small></h3>
-          <button type="button" class="copy" data-copy="phoneOut">Copy</button>
+        <div class="paper-wrap">
+          <article class="paper" id="noticeSheet"></article>
         </div>
-        <pre id="phoneOut"></pre>
+        <div id="printPhotos"><h3>Shop Damage Photos</h3><div class="pg" id="printPhotosGrid"></div></div>
+        <div class="complaint" id="complaintBox">
+          <div class="out-head">
+            <h3>1-Click Pre-Loaded State Department of Insurance Complaint Summary<small>Factual claim record for the car owner to use if they choose to file</small></h3>
+            <div class="acts"><button type="button" class="copy" data-copy="complaint">Copy</button></div>
+          </div>
+          <p class="doi-link" id="doiLinkLine"></p>
+          <pre id="complaintOut"></pre>
+        </div>
       </div>
+
       <div class="out">
         <div class="out-head">
-          <h3>3. Proof and Photo Checklist<small>Matched to the items you picked</small></h3>
-          <button type="button" class="copy" data-copy="checkOut">Copy</button>
+          <h3>2. Timestamped Written Refusal Record<small>Hard written demand to the adjuster. No polite fluff.</small></h3>
+          <div class="acts"><button type="button" class="copy" data-copy="recordOut">Copy</button></div>
+        </div>
+        <pre id="recordOut"></pre>
+      </div>
+
+      <div class="out">
+        <div class="out-head">
+          <h3>3. What to Expect &amp; How to Hold the Line<small>The stalls they will try, and your exact reply</small></h3>
+          <div class="acts"><button type="button" class="copy" data-copy="holdOut">Copy</button></div>
+        </div>
+        <pre id="holdOut"></pre>
+      </div>
+
+      <div class="out">
+        <div class="out-head">
+          <h3>4. Airtight Photo &amp; Proof Checklist<small>Matched to the cut, plus your uploaded photos</small></h3>
+          <div class="acts"><button type="button" class="copy" data-copy="checkOut">Copy</button></div>
         </div>
         <ul id="checkOut"></ul>
+        <div class="thumbs" id="thumbs"></div>
+        <label class="printopt" id="printOpt"><input type="checkbox" id="printPhotosChk" checked> Print attached photos on extra pages after the notice</label>
       </div>
     </div>
 
     <div class="locked" id="lockedBox" hidden>
-      <h3>Your free demo packet is used.</h3>
-      <p>Your free packet is still saved below. To build packets for every new estimate, turn on Unlimited Shop Access.</p>
+      <h3>Your 3 free runs are used.</h3>
+      <p>You tested it on 3 real cars. Turn on Unlimited Shop Access below to keep building. Samples still work.</p>
     </div>
-    <div id="savedBox" hidden></div>
   </section>
 
   <section class="offer" id="access" aria-labelledby="a-h">
     <span class="eyebrow">Unlimited Shop Access</span>
-    <h2 id="a-h">Stop writing supplement emails from scratch.</h2>
+    <h2 id="a-h">Put every car owner on your side.</h2>
     <div class="price">$79<small>per month</small></div>
     <ul>
-      <li>Unlimited supplement packets for every estimate the insurance company cuts.</li>
+      <li>Unlimited Car Owner Leverage packets for every cut estimate.</li>
+      <li>1-page Car Owner Notice, Timestamped Written Refusal Record, hold-the-line script, and proof checklist.</li>
       <li>Every estimator in your shop can use it. No per-seat fee.</li>
-      <li>Email, phone script, and proof checklist in one tap, every time.</li>
       <li>Cancel anytime.</li>
     </ul>
-    <a class="btn btn-primary" id="buyBtn" href="https://buy.stripe.com/00w7sD4XNbkt37hamb2Fa0j">Get Unlimited Shop Access ($79/month)</a>
-    <p class="fine">Secure checkout by Stripe. After you pay, you come right back here and unlimited packets turn on.</p>
+    <a class="btn btn-primary" id="buyBtn" href="https://buy.stripe.com/00w7sD4XNbkt37hamb2Fa0j">Unlock Unlimited Shop Access ($79/month)</a>
+    <div><span class="guarantee">30-day money-back guarantee</span></div>
+    <p class="fine">Secure checkout by Stripe. After you pay, you come right back here and unlimited access turns on.</p>
   </section>
 
   <section class="card faq">
     <h2>Plain Answers</h2>
     <p class="sub">What shop owners ask before they use it.</p>
     <details>
-      <summary>What is a supplement?</summary>
-      <p>A supplement is a request to the insurance company to pay for repair work or parts that were left off or paid short on their estimate.</p>
+      <summary>How is this different from supplement software?</summary>
+      <p>Supplement tools help your estimator argue with the adjuster. This tool puts the facts in the car owner's hands, in plain English, so the policyholder can ask their own insurer why a needed step was not paid.</p>
     </details>
     <details>
-      <summary>Does this send anything to the insurance company?</summary>
-      <p>No. It writes the email, script, and checklist for you. You read them, fix anything that does not match your file, and send them yourself.</p>
+      <summary>Does this send anything to the insurer or the car owner?</summary>
+      <p>No. It writes the notice, record, script, and checklist. You read them, fix anything that does not match your file, and send or hand them over yourself.</p>
+    </details>
+    <details>
+      <summary>Are my files uploaded?</summary>
+      <p>No. Estimates and photos are read only in your browser. Nothing is sent to a server.</p>
     </details>
     <details>
       <summary>Is this legal advice?</summary>
-      <p>No. It helps your shop write clear, factual notes and messages about the repair. It does not tell you what the law requires.</p>
+      <p>No. This is operational shop communication and factual claim documentation. It does not tell you what the law requires.</p>
     </details>
     <details>
       <summary>Want to see how much short-pays cost your shop first?</summary>
-      <p>Use the free <a href="/short-pay-calculator/" style="text-decoration:underline">Short-Pay Calculator</a> to see your monthly and yearly leak in dollars.</p>
+      <p>Use the free <a href="/short-pay-calculator/">Short-Pay Calculator</a> to see your monthly and yearly leak in dollars.</p>
     </details>
   </section>
 </main>
 
+
 <footer>
   <img src="assets/collision-closer-logo.png" alt="The Collision Closer 2027 logo">
   <div>The Collision Closer 2027. Shop tools for collision repair shops nationwide.</div>
-  <div>Built for shop paperwork and clear messages to insurance companies. Not legal, accounting, or tax advice.</div>
+  <div>Operational shop communication and factual claim documentation. Not legal, accounting, or tax advice.</div>
   <div><a href="/short-pay-calculator/">Free Short-Pay Calculator</a></div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script>
 (function () {
   var PAY_LINK = "https://buy.stripe.com/00w7sD4XNbkt37hamb2Fa0j";
-  var K_USED = "cc_spt_demo_used";
-  var K_PAID = "cc_spt_access";
-  var K_LAST = "cc_spt_last_packet";
-
-  var CUTS = [
-    { id: "rate", label: "Labor rate cut", plain: "They paid less per hour than your posted labor rate.",
-      email: "Labor rate: the estimate pays a lower hourly labor rate than our posted rate.",
-      say: "the labor rate",
-      proof: ["A copy of your posted labor rate, or your rate sheet.", "The insurance estimate showing the lower rate they paid.", "Your final bill showing the rate you charged."] },
-    { id: "fpb", label: "Feather, prime, and block denied", plain: "The sanding and smoothing work needed before paint was not paid.",
-      email: "Feather, prime, and block: the sanding and smoothing work needed to prepare the panel for paint was not paid.",
-      say: "the feather, prime, and block time",
-      proof: ["Photos of the repair area sanded and feathered before primer.", "Photos of the panel after primer and block sanding.", "The repair procedure or estimate line showing this step was needed."] },
-    { id: "scan", label: "Pre-repair or post-repair scan denied", plain: "The computer check of the car's safety systems before or after repair was not paid.",
-      email: "Pre-repair and post-repair scan: the computer check of the vehicle's safety systems was not paid.",
-      say: "the pre-repair and post-repair scan",
-      proof: ["The scan report from before the repair, showing the date and vehicle.", "The scan report from after the repair.", "The scan invoice, if an outside company did the scan."] },
-    { id: "blend", label: "Blend time cut", plain: "They paid less time than needed to blend paint into the next panel so the color matches.",
-      email: "Blend time: the time paid to blend paint into the next panel for a color match is less than the time needed.",
-      say: "the blend time",
-      proof: ["Photos showing the panels that needed blending for a color match.", "Your estimate line showing the blend time needed.", "The insurance estimate showing the lower blend time they paid."] },
-    { id: "materials", label: "Paint and materials capped", plain: "They paid less for paint and materials than the job actually used.",
-      email: "Paint and materials: the amount paid for paint and materials is less than what the repair used.",
-      say: "the paint and materials",
-      proof: ["Your paint and materials invoice or mixing system report for this job.", "The insurance estimate showing the capped amount.", "Your final bill showing the paint and materials charged."] },
-    { id: "aftermarket", label: "Aftermarket part used instead of factory part", plain: "They priced a copy part when the repair called for the part made by the car maker.",
-      email: "Parts: the estimate prices an aftermarket part where the repair calls for the factory part made by the vehicle maker.",
-      say: "the part choice",
-      proof: ["The parts invoice showing which part was installed and what it cost.", "Photos of the part label or box.", "Any note from the customer or repair plan about the part the repair called for."] },
-    { id: "ri", label: "Remove and reinstall line denied", plain: "Taking a part off and putting it back on to do the repair was not paid.",
-      email: "Remove and reinstall: taking a part off and putting it back on, which the repair required, was not paid.",
-      say: "the remove and reinstall line",
-      proof: ["Photos of the part removed during the repair.", "The estimate line naming the part that had to come off.", "Tech notes explaining why it had to come off."] }
-  ];
-
-  var cutsEl = document.getElementById("cuts");
-  CUTS.forEach(function (c) {
-    var lab = document.createElement("label");
-    lab.className = "cut";
-    lab.innerHTML = '<span class="cut-top"><input type="checkbox" id="cut_' + c.id + '"><span><span class="t"></span><span class="d"></span></span></span>' +
-      '<span class="cut-amt"><label for="amt_' + c.id + '">Dollars cut on this item (optional)</label><span class="inp"><span>$</span><input id="amt_' + c.id + '" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></span>';
-    lab.querySelector(".t").textContent = c.label;
-    lab.querySelector(".d").textContent = c.plain;
-    cutsEl.appendChild(lab);
-  });
-  var customLab = document.createElement("label");
-  customLab.className = "cut";
-  customLab.innerHTML = '<span class="cut-top"><input type="checkbox" id="cut_custom"><span><span class="t">Something else they cut</span><span class="d">Type the item in your own words.</span></span></span>' +
-    '<span class="cut-amt"><label for="customText">What did they cut?</label><span class="inp"><input id="customText" autocomplete="off" placeholder="Example: corrosion protection not paid"></span>' +
-    '<label for="amt_custom" style="margin-top:8px">Dollars cut on this item (optional)</label><span class="inp"><span>$</span><input id="amt_custom" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></span>';
-  cutsEl.appendChild(customLab);
+  var K_RUNS = "cc_shortpay_v2_runs";
+  var K_PAID = "cc_shortpay_v2_access";
+  var K_PAID_OLD = "cc_spt_access";
+  var MAX_FREE = 3;
 
   function $(id) { return document.getElementById(id); }
   function ls(get, key, val) { try { if (get) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
-  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function money(n) { return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function num(v) { var n = parseFloat(String(v || "").replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
   function clean(v) { return String(v || "").replace(/[\u2012\u2013\u2014\u2015]/g, "-").trim(); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  var allBoxes = CUTS.map(function (c) { return $("cut_" + c.id); }).concat([$("cut_custom")]);
-  allBoxes.forEach(function (b) {
-    b.addEventListener("change", function () { b.closest(".cut").classList.toggle("on", b.checked); });
-  });
+  // Official state insurance department websites (homepages on official state domains).
+  var NAIC = "https://content.naic.org/state-insurance-departments";
+  var STATES = [
+    ["Alabama", "Alabama Department of Insurance", "https://insurance.alabama.gov/"],
+    ["Alaska", "Alaska Division of Insurance", "https://www.commerce.alaska.gov/web/ins/"],
+    ["Arizona", "Arizona Department of Insurance and Financial Institutions", "https://difi.az.gov/"],
+    ["Arkansas", "Arkansas Insurance Department", "https://insurance.arkansas.gov/"],
+    ["California", "California Department of Insurance", "https://www.insurance.ca.gov/"],
+    ["Colorado", "Colorado Division of Insurance", "https://doi.colorado.gov/"],
+    ["Connecticut", "Connecticut Insurance Department", "https://portal.ct.gov/cid"],
+    ["Delaware", "Delaware Department of Insurance", "https://insurance.delaware.gov/"],
+    ["District of Columbia", "DC Department of Insurance, Securities and Banking", "https://disb.dc.gov/"],
+    ["Florida", "Florida Office of Insurance Regulation", "https://floir.gov/"],
+    ["Georgia", "Georgia Office of the Commissioner of Insurance", "https://oci.georgia.gov/"],
+    ["Hawaii", "Hawaii Insurance Division", "https://cca.hawaii.gov/ins/"],
+    ["Idaho", "Idaho Department of Insurance", "https://doi.idaho.gov/"],
+    ["Illinois", "Illinois Department of Insurance", "https://idoi.illinois.gov/"],
+    ["Indiana", "Indiana Department of Insurance", "https://www.in.gov/idoi/"],
+    ["Iowa", "Iowa Insurance Division", "https://iid.iowa.gov/"],
+    ["Kansas", "Kansas Insurance Department", "https://insurance.kansas.gov/"],
+    ["Kentucky", "Kentucky Department of Insurance", "https://insurance.ky.gov/"],
+    ["Louisiana", "Louisiana Department of Insurance", "https://www.ldi.la.gov/"],
+    ["Maine", "Maine Bureau of Insurance", "https://www.maine.gov/pfr/insurance/"],
+    ["Maryland", "Maryland Insurance Administration", "https://insurance.maryland.gov/"],
+    ["Massachusetts", "Massachusetts Division of Insurance", "https://www.mass.gov/orgs/division-of-insurance"],
+    ["Michigan", "Michigan Department of Insurance and Financial Services", "https://www.michigan.gov/difs"],
+    ["Minnesota", "Minnesota Department of Commerce, Insurance Division", "https://mn.gov/commerce/insurance/"],
+    ["Mississippi", "Mississippi Insurance Department", "https://www.mid.ms.gov/"],
+    ["Missouri", "Missouri Department of Commerce and Insurance", "https://insurance.mo.gov/"],
+    ["Montana", "Montana Commissioner of Securities and Insurance", "https://csimt.gov/"],
+    ["Nebraska", "Nebraska Department of Insurance", "https://doi.nebraska.gov/"],
+    ["Nevada", "Nevada Division of Insurance", "https://doi.nv.gov/"],
+    ["New Hampshire", "New Hampshire Insurance Department", "https://www.insurance.nh.gov/"],
+    ["New Jersey", "New Jersey Department of Banking and Insurance", "https://www.nj.gov/dobi/"],
+    ["New Mexico", "New Mexico Office of Superintendent of Insurance", "https://www.osi.state.nm.us/"],
+    ["New York", "New York Department of Financial Services", "https://www.dfs.ny.gov/"],
+    ["North Carolina", "North Carolina Department of Insurance", "https://www.ncdoi.gov/"],
+    ["North Dakota", "North Dakota Insurance Department", "https://www.insurance.nd.gov/"],
+    ["Ohio", "Ohio Department of Insurance", "https://insurance.ohio.gov/"],
+    ["Oklahoma", "Oklahoma Insurance Department", "https://www.oid.ok.gov/"],
+    ["Oregon", "Oregon Division of Financial Regulation", "https://dfr.oregon.gov/"],
+    ["Pennsylvania", "Pennsylvania Insurance Department", "https://www.pa.gov/agencies/insurance"],
+    ["Rhode Island", "Rhode Island Insurance Division", "https://dbr.ri.gov/insurance"],
+    ["South Carolina", "South Carolina Department of Insurance", "https://doi.sc.gov/"],
+    ["South Dakota", "South Dakota Division of Insurance", "https://dlr.sd.gov/insurance/"],
+    ["Tennessee", "Tennessee Department of Commerce and Insurance", "https://www.tn.gov/commerce/insurance-division.html"],
+    ["Texas", "Texas Department of Insurance", "https://www.tdi.texas.gov/"],
+    ["Utah", "Utah Insurance Department", "https://insurance.utah.gov/"],
+    ["Vermont", "Vermont Department of Financial Regulation", "https://dfr.vermont.gov/"],
+    ["Virginia", "Virginia State Corporation Commission, Bureau of Insurance", "https://www.scc.virginia.gov/"],
+    ["Washington", "Washington Office of the Insurance Commissioner", "https://www.insurance.wa.gov/"],
+    ["West Virginia", "West Virginia Offices of the Insurance Commissioner", "https://www.wvinsurance.gov/"],
+    ["Wisconsin", "Wisconsin Office of the Commissioner of Insurance", "https://oci.wi.gov/"],
+    ["Wyoming", "Wyoming Department of Insurance", "https://doi.wyo.gov/"]
+  ];
+  var stateSel = $("state");
+  STATES.forEach(function (s) { var o = document.createElement("option"); o.value = s[0]; o.textContent = s[0]; stateSel.appendChild(o); });
+  function stateInfo(name) {
+    for (var i = 0; i < STATES.length; i++) if (STATES[i][0] === name) return { name: name, dept: STATES[i][1], url: STATES[i][2] };
+    return { name: "your state", dept: "State insurance department directory (NAIC)", url: NAIC };
+  }
 
-  // Access state
+  var SYSTEMS = {
+    ccc: { name: "CCC ONE (MOTOR)", rule: "The CCC ONE estimating system, which uses MOTOR labor and procedure data, lists this as a not-included operation. It is not part of the base repair or refinish time." },
+    mitchell: { name: "Mitchell (P-Pages)", rule: "The Mitchell P-Pages list this as a not-included operation. It is not part of the base repair or refinish time." },
+    audatex: { name: "Audatex / Qapter (DBRM)", rule: "The Audatex / Qapter Database Reference Manual (DBRM) lists this as a not-included operation. It is not part of the base repair or refinish time." }
+  };
+
+  var SUPP_STALL = "We'll get you on the supplement.";
+  var SUPP_REPLY = "This operation is known, visible, and factory-required. It belongs on the initial approval, not deferred to a supplement. Approve it in writing within 24 hours, or state the refusal in writing for the policyholder's claim record.";
+
+  var CUTS = {
+    scan: {
+      label: "Pre/Post ADAS Scan", short: "the pre-repair and post-repair scan of the car's safety systems",
+      plain: "the computer scan that checks the car's safety systems before and after the repair",
+      why: "Modern cars hide crash damage inside sensors and safety computers. A scan finds faults you cannot see. Skipping it can leave airbags, cameras, or emergency braking not working right after the car is returned.",
+      stalls: [
+        ["That is included in the repair time.", "The scan is a separate diagnostic step with its own equipment and report. It is listed as not included. Please approve it in writing, or state in writing that you are directing us to skip it."],
+        ["Our guidelines do not pay for scans.", "Company guidelines do not replace the car maker's repair requirements. Please approve the scan in writing, or put the refusal in writing for the policyholder's claim record."]
+      ],
+      proof: ["Pre-repair scan report showing the date, VIN, and any fault codes.", "Post-repair scan report showing the date, VIN, and results.", "Scan invoice, if an outside company did the scan.", "The car maker's position statement or repair procedure calling for a scan.", "The insurer estimate showing the scan denied or marked included."]
+    },
+    blend: {
+      label: "Blend / Refinish Cut", short: "the blend time needed to match the paint on the next panel",
+      plain: "the time needed to blend new paint into the next panel so the color matches",
+      why: "Paint rarely matches perfectly from panel to panel. Blending fades the new paint into the next panel. Cutting blend time leads to a visible color mismatch, a repaint, and a car worth less.",
+      stalls: [
+        ["The blend is included with the refinish.", "Blending an adjacent panel is a separate refinish operation. Please approve the full blend time in writing, or state the refusal in writing."],
+        ["Nobody else in the area needs that much blend time.", "The blend time comes from the estimating system for this panel, not from what other shops bill. Please approve it in writing, or state the refusal in writing."]
+      ],
+      proof: ["Photos of the repaired panel and the next panel that needs blending.", "Your estimate line showing the blend time needed.", "The insurer estimate showing the lower blend time paid.", "Paint code photo from the vehicle label.", "Photos of any color match test panel, if one was sprayed."]
+    },
+    oem: {
+      label: "OEM / Factory Repair Procedure", short: "the factory repair procedure required by the car maker",
+      plain: "a repair step the car maker requires for this vehicle",
+      why: "Car makers publish repair steps for a reason. Skipping a required step can weaken the structure, affect safety systems, and lower the car's value.",
+      stalls: [
+        ["That procedure is not necessary on this repair.", "The car maker lists this procedure for this repair. Please approve it in writing, or state in writing that you are directing us to skip a factory-required step."],
+        ["Send us the procedure and we will review it.", "The procedure is attached to this record. Please approve it in writing within 24 hours, or state the refusal in writing for the policyholder's claim record."]
+      ],
+      proof: ["The car maker's repair procedure page for this operation, with the vehicle identified.", "Photos of the damage or repair area the procedure applies to.", "Your estimate line for the procedure.", "The insurer estimate showing the procedure cut or denied.", "Tech notes on why the procedure was required."]
+    },
+    rate: {
+      label: "Posted Labor Rate Cut", short: "the difference between the posted labor rate and the rate paid",
+      plain: "part of the shop's posted hourly labor rate",
+      why: "The labor rate pays for trained technicians, equipment, and safe repairs. Paying under the posted rate leaves a gap the car owner may be asked to cover, or pushes shops to rush work.",
+      stalls: [
+        ["Nobody else in the area charges that.", "Our posted rate is our posted rate, and it is on file. Please approve the posted rate in writing, or state in writing why it is not being paid."],
+        ["That is the prevailing rate we pay.", "Please send in writing how that rate was set and approve or refuse our posted rate in writing for the claim record."]
+      ],
+      proof: ["A copy of your posted labor rate or rate sheet.", "The insurer estimate showing the lower rate paid.", "Your final bill showing the rate charged.", "Photos of the posted rate sign, if you post one.", "The claim or RO number matching on each page."]
+    },
+    ri: {
+      label: "R&I / Calibration / Aiming", short: "the remove and reinstall, calibration, or aiming work",
+      plain: "taking parts off and putting them back, or calibrating and aiming cameras and sensors",
+      why: "Cameras, radar, and sensors must be aimed and calibrated after parts come off. If they are not, safety features like automatic braking and lane keeping may not work when the driver needs them.",
+      stalls: [
+        ["That is included in the replacement time.", "Removing and reinstalling, aiming, and calibrating are separate not-included operations. Please approve them in writing, or state the refusal in writing."],
+        ["The calibration is not needed if no warning light is on.", "A missing warning light does not prove a sensor is aimed right. The car maker calls for calibration after this work. Please approve it in writing, or state the refusal in writing."]
+      ],
+      proof: ["Photos of the parts removed during the repair.", "Calibration or aiming report showing the date and results.", "Calibration invoice, if an outside company did it.", "The car maker's procedure calling for calibration or aiming.", "The insurer estimate showing the line cut or denied."]
+    },
+    parts: {
+      label: "Parts Price / Aftermarket Push", short: "the parts price difference or the push to use a non-factory part",
+      plain: "the difference in parts price, or the push to use a copy part instead of the factory part",
+      why: "Parts that do not fit or perform like the factory part can affect safety, fit, finish, and the car's value. The car owner should know when a non-factory part was chosen for their car.",
+      stalls: [
+        ["The aftermarket part is the same quality.", "Please state in writing that the insurer chose the non-factory part, and approve the factory part if the repair calls for it."],
+        ["That is the best price we found.", "Our parts invoice shows the actual price. Please approve the invoiced price in writing, or state the refusal in writing."]
+      ],
+      proof: ["The parts invoice showing which part was installed and what it cost.", "Photos of the part label or box.", "The insurer estimate showing the part priced or substituted.", "Any car maker note about part type or fit for this repair.", "Photos of fit or finish problems, if any."]
+    },
+    storage: {
+      label: "Storage / Admin / Teardown", short: "the storage, admin, or teardown charges",
+      plain: "storage, admin, or teardown charges on the repair",
+      why: "Teardown shows hidden damage. Admin work documents the claim. Storage adds up while a claim waits. When these are cut, the cost can land on the car owner.",
+      stalls: [
+        ["Storage is the owner's problem.", "Please state in writing which dates and charges are not being paid, so the policyholder has a clear record."],
+        ["Teardown is part of writing the estimate.", "Teardown is needed to find hidden damage and write an accurate repair plan. Please approve it in writing, or state the refusal in writing."]
+      ],
+      proof: ["Photos of the vehicle torn down, showing hidden damage.", "Storage log with dates in and out.", "Admin or documentation records for the claim.", "Your final bill showing the charges.", "The insurer estimate or payment showing the charges cut."]
+    },
+    custom: {
+      label: "Custom / Multiple Lines", short: "the lines the insurer cut or refused to pay",
+      plain: "one or more repair lines the insurer cut or refused to pay",
+      why: "Every cut line is work the repair needs. When needed steps are skipped or left unpaid, the car owner can end up with an unsafe repair, a lower value car, or a bill they did not expect.",
+      stalls: [
+        ["Those lines are included.", "Please list in writing which lines you say are included and why. Each line is documented in our file."],
+        ["We need more documentation.", "Tell us exactly what you need and we will send it today. Please approve or refuse each line in writing within 24 hours."]
+      ],
+      proof: ["Photos of the damage or work for each cut line.", "Your estimate lines for each cut item.", "The insurer estimate showing each line cut or denied.", "Any car maker procedure that supports the cut lines.", "A note of every call and email with the adjuster: date, name, and what was said."]
+    }
+  };
+
+  // Access and free runs
   var params = new URLSearchParams(location.search);
   if (params.get("paid") === "1") {
     ls(false, K_PAID, "1");
-    history.replaceState(null, "", location.pathname);
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
   }
-  function hasAccess() { return ls(true, K_PAID) === "1"; }
-  function demoUsed() { return ls(true, K_USED) === "1"; }
+  function hasAccess() { return ls(true, K_PAID) === "1" || ls(true, K_PAID_OLD) === "1"; }
+  function runsUsed() { var n = parseInt(ls(true, K_RUNS) || "0", 10); return isFinite(n) && n > 0 ? Math.min(n, MAX_FREE) : 0; }
+  function runsLeft() { return Math.max(0, MAX_FREE - runsUsed()); }
   function refreshAccessUI() {
+    var pills = [$("runsPillNav"), $("runsPillHero")];
+    var txt, cls = "pill";
     if (hasAccess()) {
+      txt = "Unlimited access on"; cls = "pill paid";
       $("paidBanner").classList.add("on");
       $("access").hidden = true;
-      document.querySelector(".nav-cta").textContent = "Access On";
+      $("runsNote").textContent = "Unlimited access is on for this browser.";
+    } else {
+      var left = runsLeft();
+      txt = left + " of 3 free runs left";
+      if (left === 0) cls = "pill zero";
+      $("runsNote").textContent = left > 0 ? "Each real build uses 1 of your 3 free runs. No card needed." : "Your 3 free runs are used. Samples still work. Unlock unlimited access below.";
     }
+    pills.forEach(function (p) { p.textContent = txt; p.className = cls; });
   }
   refreshAccessUI();
 
-  function selected() {
-    var list = [];
-    CUTS.forEach(function (c) {
-      if ($("cut_" + c.id).checked) list.push({ c: c, amt: num($("amt_" + c.id).value) });
+  // Dates and delay clock
+  function toLocalInput(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function parseLocal(v) { if (!v) return null; var d = new Date(v); return isNaN(d.getTime()) ? null : d; }
+  function fmtDT(d) {
+    if (!d) return "Not entered";
+    return d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function stall(a, b) {
+    if (!a || !b) return null;
+    var ms = b.getTime() - a.getTime();
+    if (ms < 0) return { bad: true, text: "Check the dates: the cut date is before the sent date" };
+    var mins = Math.floor(ms / 60000);
+    var days = Math.floor(mins / 1440);
+    var hours = Math.floor((mins % 1440) / 60);
+    var m = mins % 60;
+    var parts = [];
+    parts.push(days + (days === 1 ? " day" : " days"));
+    parts.push(hours + (hours === 1 ? " hour" : " hours"));
+    if (days === 0 && hours === 0) parts.push(m + (m === 1 ? " minute" : " minutes"));
+    return { days: days, hours: hours, text: parts.join(", ") };
+  }
+  function setDefaults() {
+    var now = new Date();
+    var sent = new Date(now.getTime() - 3 * 86400000); sent.setHours(9, 0, 0, 0);
+    var cut = new Date(now.getTime() - 1 * 86400000); cut.setHours(14, 30, 0, 0);
+    $("sentAt").value = toLocalInput(sent);
+    $("cutAt").value = toLocalInput(cut);
+    updateClock();
+  }
+  function updateClock() {
+    var s = stall(parseLocal($("sentAt").value), parseLocal($("cutAt").value));
+    $("stallLive").textContent = s ? s.text : "Add both dates";
+  }
+  $("sentAt").addEventListener("input", updateClock);
+  $("cutAt").addEventListener("input", updateClock);
+  document.querySelectorAll(".stamp").forEach(function (b) {
+    b.addEventListener("click", function () { $(b.getAttribute("data-stamp")).value = toLocalInput(new Date()); updateClock(); });
+  });
+  setDefaults();
+
+  // Samples
+  var SAMPLES = [
+    { shop: "Sample Collision Center", phone: "(555) 010-2200", vehicle: "2022 Toyota RAV4", insurer: "Sample Insurance", claim: "SAMPLE-48213", state: "Texas", system: "ccc", cut: "scan", amount: "150", notes: "Post-repair scan, marked as included by the insurer." },
+    { shop: "Sample Collision Center", phone: "(555) 010-2200", vehicle: "2021 Honda CR-V", insurer: "Sample Insurance", claim: "SAMPLE-77310", state: "Ohio", system: "mitchell", cut: "blend", amount: "185", notes: "Blend into the right rear door cut from 2.0 hours to 1.0 hour." },
+    { shop: "Sample Collision Center", phone: "(555) 010-2200", vehicle: "2020 Ford F-150", insurer: "Sample Insurance", claim: "SAMPLE-19055", state: "Georgia", system: "audatex", cut: "rate", amount: "320", notes: "Body labor paid at $8 per hour under our posted rate." }
+  ];
+  var isSample = false;
+  document.querySelectorAll(".sample").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = SAMPLES[+b.getAttribute("data-sample")];
+      ["shop", "phone", "vehicle", "insurer", "claim", "state", "system", "cut", "amount", "notes"].forEach(function (k) { $(k).value = s[k]; });
+      setDefaults();
+      isSample = true;
+      $("sampleFlag").classList.add("on");
+      $("errBox").classList.remove("on");
+      run(true);
     });
-    if ($("cut_custom").checked) {
-      var t = clean($("customText").value) || "Another item";
-      list.push({ custom: true, text: t, amt: num($("amt_custom").value),
-        c: { label: t, email: t.charAt(0).toUpperCase() + t.slice(1) + ": this item was cut or paid short.", say: t.toLowerCase(),
-          proof: ["Photos or paperwork showing the work or part for: " + t + ".", "Your estimate line for this item.", "The insurance estimate showing it cut or paid short."] } });
+  });
+  ["shop", "vehicle", "insurer", "claim", "amount", "notes"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if (isSample) { isSample = false; $("sampleFlag").classList.remove("on"); } });
+  });
+
+  // File drops: read in the browser only
+  var photos = [];
+  var autoNotes = "";
+  var estText = { shop: "", ins: "" };
+  function fileMsg(t) { var m = $("fileMsg"); m.textContent = t; m.classList.toggle("on", !!t); }
+
+  function readPdf(file) {
+    return new Promise(function (resolve, reject) {
+      if (!window.pdfjsLib) { reject(new Error("nolib")); return; }
+      try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+      file.arrayBuffer().then(function (buf) {
+        return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+      }).then(function (pdf) {
+        var pages = [];
+        for (var i = 1; i <= pdf.numPages; i++) pages.push(i);
+        return pages.reduce(function (chain, n) {
+          return chain.then(function (acc) {
+            return pdf.getPage(n).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+              // Keep lines: group items by vertical position
+              var rows = {};
+              tc.items.forEach(function (it) {
+                var y = Math.round(it.transform[5]);
+                var key = Object.keys(rows).find(function (k) { return Math.abs(+k - y) <= 2; }) || String(y);
+                (rows[key] = rows[key] || []).push(it);
+              });
+              var lines = Object.keys(rows).sort(function (a, b) { return b - a; }).map(function (k) {
+                return rows[k].sort(function (a, b) { return a.transform[4] - b.transform[4]; }).map(function (it) { return it.str; }).join(" ");
+              });
+              return acc + lines.join("\n") + "\n";
+            });
+          });
+        }, Promise.resolve(""));
+      }).then(resolve, reject);
+    });
+  }
+  function readAny(file) {
+    var name = (file.name || "").toLowerCase();
+    if (name.slice(-4) === ".txt" || file.type === "text/plain") return file.text();
+    return readPdf(file);
+  }
+
+  var CATS = [
+    { key: "scan", label: "Scan", re: /\b(scan|pre[\s-]?repair scan|post[\s-]?repair scan|diagnostic)\b/i },
+    { key: "blend", label: "Blend / refinish", re: /\bblend/i },
+    { key: "rate", label: "Labor rate (per hour)", re: /(labor rate|body labor|rate\s*\/?\s*hr|per hour|\/hr)/i, rate: true },
+    { key: "oem", label: "OEM procedure", re: /\b(oem|procedure|factory)\b/i },
+    { key: "ri", label: "R&I / calibration / aiming", re: /(r&i|r & i|remove and install|remove\/install|calibrat|aiming|\baim\b)/i },
+    { key: "parts", label: "Parts", re: /\b(part|parts|aftermarket|a\/m|lkq)\b/i }
+  ];
+  function amounts(line) {
+    var out = [];
+    var re = /\$?\s?(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})\b/g, m;
+    while ((m = re.exec(line))) out.push(parseFloat(m[1].replace(/,/g, "") + "." + m[2]));
+    return out;
+  }
+  function findTotal(text) {
+    var lines = text.split(/\n/), best = 0;
+    lines.forEach(function (l) {
+      if (/(grand total|net total|total cost of repairs|total estimate|net cost|total\b)/i.test(l) && !/subtotal|total loss/i.test(l)) {
+        amounts(l).forEach(function (a) { if (a > best) best = a; });
+      }
+    });
+    return best;
+  }
+  function catAmount(text, cat) {
+    var lines = text.split(/\n/), sum = 0, found = false;
+    lines.forEach(function (l) {
+      if (!cat.re.test(l)) return;
+      var a = amounts(l);
+      if (!a.length) return;
+      found = true;
+      if (cat.rate) { sum = Math.max(sum, a[0]); }
+      else { sum += a[a.length - 1]; }
+    });
+    return found ? sum : null;
+  }
+  function analyze() {
+    var body = $("diffBody"); body.innerHTML = "";
+    if (!estText.shop && !estText.ins) { $("diffPanel").classList.remove("on"); return; }
+    var rows = [];
+    var ts = findTotal(estText.shop), ti = findTotal(estText.ins);
+    CATS.forEach(function (c) {
+      var a = estText.shop ? catAmount(estText.shop, c) : null;
+      var b = estText.ins ? catAmount(estText.ins, c) : null;
+      if (a === null && b === null) return;
+      var gap = (a || 0) - (b || 0);
+      rows.push({ c: c, a: a, b: b, gap: gap });
+    });
+    function cell(v) { return v === null || v === undefined ? "Not found" : money(v); }
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      [r.c.label, cell(r.a), cell(r.b), r.gap > 0.009 ? money(r.gap) : (r.gap < -0.009 ? "Insurer higher" : "$0.00")].forEach(function (t, i) {
+        var td = document.createElement("td"); td.textContent = t; if (i === 3) td.className = "gap"; tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    var totalGap = (ts && ti) ? ts - ti : 0;
+    if (ts || ti) {
+      var tr = document.createElement("tr"); tr.className = "total";
+      ["Estimate total", cell(ts || null), cell(ti || null), totalGap > 0.009 ? money(totalGap) : "Check totals"].forEach(function (t, i) {
+        var td = document.createElement("td"); td.textContent = t; if (i === 3) td.className = "gap"; tr.appendChild(td);
+      });
+      body.appendChild(tr);
     }
-    return list;
+    $("diffPanel").classList.add("on");
+    if (!rows.length && !ts && !ti) {
+      $("diffNote").textContent = "We read the files but could not find dollar lines. Type the cut below. That works just as well.";
+      return;
+    }
+    $("diffNote").textContent = "Auto-detected from your files, read only in your browser. Check these numbers against your file before you send anything.";
+    // Populate the form
+    if (totalGap > 0.009) $("amount").value = totalGap.toFixed(2);
+    var biggest = null;
+    rows.forEach(function (r) { if (r.gap > 0.009 && (!biggest || r.gap > biggest.gap)) biggest = r; });
+    var cutLines = rows.filter(function (r) { return r.gap > 0.009; });
+    var autoNotesNext = cutLines.map(function (r) { return r.c.label + " short by " + money(r.gap); }).join("; ");
+    if (cutLines.length > 1) $("cut").value = "custom";
+    else if (biggest) $("cut").value = biggest.c.key;
+    if (cutLines.length && (!clean($("notes").value) || $("notes").value === autoNotes)) {
+      $("notes").value = autoNotesNext; autoNotes = autoNotesNext;
+    }
+    if (!(totalGap > 0.009) && biggest && !num($("amount").value)) $("amount").value = biggest.gap.toFixed(2);
+    isSample = false; $("sampleFlag").classList.remove("on");
   }
 
-  function joinSay(items) {
-    var names = items.map(function (i) { return i.c.say; });
-    if (names.length === 1) return names[0];
-    if (names.length === 2) return names[0] + " and " + names[1];
-    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  function handleEstimate(which, file) {
+    if (!file) return;
+    var nameEl = $(which === "shop" ? "nameShop" : "nameIns");
+    var drop = $(which === "shop" ? "dropShop" : "dropIns");
+    nameEl.textContent = file.name;
+    drop.classList.add("filled");
+    fileMsg("Reading " + file.name + " in your browser...");
+    readAny(file).then(function (text) {
+      estText[which] = clean(text);
+      if (!estText[which]) {
+        fileMsg("We could not find readable words in " + file.name + ". It may be a scanned image. Type the cut in Step 2. That works just as well.");
+      } else {
+        fileMsg("Read " + file.name + ". " + (estText.shop && estText.ins ? "Both estimates compared below." : "Add the other estimate to compare."));
+      }
+      analyze();
+    }, function () {
+      estText[which] = "";
+      fileMsg("We could not read " + file.name + " here. The PDF reader may be offline, or the file may be a scan. Type the cut in Step 2. That works just as well.");
+    });
+  }
+  function handlePhotos(files) {
+    Array.prototype.forEach.call(files || [], function (f) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return;
+      photos.push({ name: f.name, url: URL.createObjectURL(f) });
+    });
+    $("namePhotos").textContent = photos.length ? photos.length + (photos.length === 1 ? " photo added" : " photos added") : "";
+    $("dropPhotos").classList.toggle("filled", photos.length > 0);
+    if (photos.length) fileMsg(photos.length + (photos.length === 1 ? " photo" : " photos") + " ready. They will show in the Photo & Proof Checklist.");
+    if (!$("results").hidden && !$("packetBox").hidden) renderPhotos();
+  }
+  function wireDrop(dropId, inputId, handler) {
+    var d = $(dropId), inp = $(inputId);
+    inp.addEventListener("change", function () { handler(inp.files); });
+    ["dragenter", "dragover"].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.remove("over"); }); });
+    d.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files) handler(e.dataTransfer.files); });
+  }
+  wireDrop("dropShop", "fileShop", function (fl) { handleEstimate("shop", fl[0]); });
+  wireDrop("dropIns", "fileIns", function (fl) { handleEstimate("ins", fl[0]); });
+  wireDrop("dropPhotos", "filePhotos", function (fl) { handlePhotos(fl); });
+
+  function renderPhotos() {
+    var t = $("thumbs"), g = $("printPhotosGrid");
+    t.innerHTML = ""; g.innerHTML = "";
+    photos.forEach(function (p, i) {
+      var f = document.createElement("figure");
+      var im = document.createElement("img"); im.src = p.url; im.alt = "Shop damage photo " + (i + 1);
+      var c = document.createElement("figcaption"); c.textContent = "Photo " + (i + 1) + ": " + p.name;
+      f.appendChild(im); f.appendChild(c); t.appendChild(f);
+      g.appendChild(f.cloneNode(true));
+    });
+    t.classList.toggle("on", photos.length > 0);
+    $("printOpt").classList.toggle("on", photos.length > 0);
   }
 
-  function build() {
-    var items = selected();
-    var insurer = clean($("insurer").value);
-    var claim = clean($("claim").value);
-    var vehicle = clean($("vehicle").value);
-    var shop = clean($("shop").value);
-    var est = clean($("estimator").value);
-    var notes = clean($("notes").value);
-    var gapTyped = num($("gap").value);
-    var sumItems = items.reduce(function (s, i) { return s + i.amt; }, 0);
-    var gap = gapTyped || sumItems;
-
+  // Build
+  var lastPacket = null;
+  function gather() {
+    var d = {
+      shop: clean($("shop").value), phone: clean($("phone").value), vehicle: clean($("vehicle").value),
+      insurer: clean($("insurer").value), claim: clean($("claim").value), state: $("state").value,
+      system: $("system").value, cut: $("cut").value, amount: num($("amount").value), notes: clean($("notes").value),
+      sent: parseLocal($("sentAt").value), cutAt: parseLocal($("cutAt").value)
+    };
     var errs = [];
-    if (!items.length) errs.push("Check at least one item the insurance company cut.");
-    if ($("cut_custom").checked && !clean($("customText").value)) errs.push("Type what the other cut item is.");
-    if (!insurer) errs.push("Type the insurance company name.");
-    if (!claim) errs.push("Type the claim number.");
-    if (!vehicle) errs.push("Type the vehicle.");
+    if (!d.shop) errs.push("Type your shop name.");
+    if (!d.vehicle) errs.push("Type the vehicle.");
+    if (!d.insurer) errs.push("Type the insurer name.");
+    if (!d.state) errs.push("Choose the state.");
+    if (!d.amount) errs.push("Type the dollar amount cut.");
     var err = $("errBox");
     if (errs.length) { err.textContent = errs.join(" "); err.classList.add("on"); return null; }
     err.classList.remove("on");
+    d.shopName = d.shop;
+    d.claimText = d.claim || "Not listed";
+    d.amt = money(d.amount);
+    d.sys = SYSTEMS[d.system] || SYSTEMS.ccc;
+    d.c = CUTS[d.cut] || CUTS.custom;
+    d.st = stateInfo(d.state);
+    d.stall = stall(d.sent, d.cutAt);
+    d.now = new Date();
+    d.cutDesc = d.c.short + (d.notes ? " (" + d.notes + ")" : "");
+    return d;
+  }
 
-    var shopName = shop || "[Your shop name]";
-    var who = est || "[Your name]";
-    var gapText = gap ? money(gap) : "[dollar gap]";
+  function delayLines(d) {
+    var L = [];
+    L.push("Initial estimate sent to insurer: " + fmtDT(d.sent));
+    L.push("Insurer cut estimate received: " + fmtDT(d.cutAt));
+    L.push("Total insurer stall time: " + (d.stall ? d.stall.text : "Not calculated (dates not entered)"));
+    return L;
+  }
 
-    // Email
-    var e = [];
-    e.push("Subject: Supplement request for claim " + claim + ", " + vehicle);
-    e.push("");
-    e.push("Hello " + insurer + " claims team,");
-    e.push("");
-    e.push("We are requesting a supplement on claim " + claim + " for the " + vehicle + ". The payment on this repair is short by " + gapText + ".");
-    e.push("");
-    e.push("Here is what was cut or paid short:");
-    items.forEach(function (i, n) {
-      e.push((n + 1) + ". " + i.c.email + (i.amt ? " Amount cut: " + money(i.amt) + "." : ""));
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function renderNotice(d) {
+    var p = $("noticeSheet"); p.innerHTML = "";
+    var top = el("div", "p-top");
+    var sh = el("div", "p-shop", d.shopName);
+    if (d.phone) sh.appendChild(el("small", "", d.phone));
+    top.appendChild(sh);
+    var tt = el("div", ""); tt.style.textAlign = "right";
+    tt.appendChild(el("h4", "", "Car Owner Notice"));
+    tt.appendChild(el("small", "", "What your insurer did not pay on your car"));
+    top.appendChild(tt);
+    p.appendChild(top);
+
+    var meta = el("div", "p-meta");
+    [["Vehicle: ", d.vehicle], ["Claim or RO #: ", d.claimText], ["Your insurer: ", d.insurer], ["Notice date: ", fmtDT(d.now)]].forEach(function (m) {
+      var x = el("div", ""); x.appendChild(el("b", "", m[0])); x.appendChild(document.createTextNode(m[1])); meta.appendChild(x);
     });
-    e.push("");
-    if (notes) { e.push("Additional notes: " + notes); e.push(""); }
-    e.push("We have attached the photos, reports, and paperwork that show this work was done and what it cost. Please review them and send a revised payment for the items listed above.");
-    e.push("");
-    e.push("Please confirm you received this and let us know if you need anything else from our file.");
-    e.push("");
-    e.push("Thank you,");
-    e.push(who);
-    e.push(shopName);
-    var email = e.join("\n");
+    p.appendChild(meta);
 
-    // Phone script
-    var p = [];
-    p.push("\"Hi, this is " + who + " from " + shopName + ". I'm calling about claim " + claim + ", the " + vehicle + ".");
-    p.push("");
-    p.push("The payment came in short by " + gapText + ". The items cut were " + joinSay(items) + ".");
-    p.push("");
-    p.push("This work was done, and we have the photos, reports, and paperwork to show it. I'm sending a supplement email today with everything attached.");
-    p.push("");
-    p.push("Can you review it and tell me what you need from us to release the difference? And when should I expect to hear back?\"");
-    p.push("");
-    p.push("If they say no: \"I understand. Can you put in writing which items are not being paid and why, so we can add it to the file?\"");
-    p.push("");
-    p.push("If they ask for more proof: \"Sure. Tell me exactly what you need and I'll send it today.\"");
-    var phone = p.join("\n");
+    p.appendChild(el("div", "lbl", "What your insurer refused to pay"));
+    var gb = el("div", "gapbox");
+    gb.appendChild(el("div", "", "Your insurer did not pay for " + d.c.plain + " on your " + d.vehicle + "." + (d.notes ? " Detail: " + d.notes : "")));
+    gb.appendChild(el("div", "amt", d.amt));
+    p.appendChild(gb);
 
-    // Checklist
-    var groups = [{ h: "Every claim", items: [
-      "The insurance company's estimate, showing what they paid.",
-      "Your final bill or supplement estimate, showing what the repair cost.",
-      "Photos of the vehicle: front, back, both sides, and the VIN or dash label.",
-      "A note of every call and email with the adjuster: date, name, and what was said."
-    ] }];
-    items.forEach(function (i) { groups.push({ h: i.c.label, items: i.c.proof }); });
-    groups.push({ h: "Before you send", items: [
-      "Check that the claim number and vehicle match on every page.",
-      "Make sure every photo is clear and shows the damage or the work.",
-      "Save a copy of the email and attachments in the job file."
-    ] });
+    p.appendChild(el("div", "lbl", "Why this step matters"));
+    p.appendChild(el("p", "", d.c.why));
 
-    return { email: email, phone: phone, groups: groups };
-  }
+    p.appendChild(el("div", "lbl", "Send this to your insurer today"));
+    var sb = el("div", "send");
+    sb.appendChild(el("p", "", "My repair shop told me " + d.insurer + " did not pay " + d.amt + " for " + d.c.short + " on my " + d.vehicle + (d.claim ? ", claim " + d.claim : "") + "."));
+    sb.appendChild(el("p", "", "Please approve this in writing, or tell me in writing why you are refusing to pay for it on my car."));
+    p.appendChild(sb);
 
-  function renderChecklist(ul, groups) {
-    ul.innerHTML = "";
-    groups.forEach(function (g) {
-      var h = document.createElement("li"); h.className = "grp"; h.textContent = g.h; ul.appendChild(h);
-      g.items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    p.appendChild(el("div", "lbl", "Rental & Delay Timeline: Who Caused the Wait"));
+    var dl = el("div", "delay");
+    var tb = el("table", "");
+    [["Initial estimate sent to insurer", fmtDT(d.sent)], ["Insurer cut estimate received", fmtDT(d.cutAt)], ["Total insurer stall time", d.stall ? d.stall.text : "Not calculated"]].forEach(function (r) {
+      var tr = el("tr", ""); tr.appendChild(el("td", "", r[0])); tr.appendChild(el("td", "", r[1])); tb.appendChild(tr);
     });
-  }
-  function checklistText(groups) {
-    return groups.map(function (g) { return g.h.toUpperCase() + "\n" + g.items.map(function (t) { return "[ ] " + t; }).join("\n"); }).join("\n\n");
+    dl.appendChild(tb);
+    dl.appendChild(el("p", "", "This timeline shows when the shop sent the estimate and when the insurer's cut estimate came back. Extra days waiting on the insurer can add rental days."));
+    p.appendChild(dl);
+
+    p.appendChild(el("div", "lbl", "If your insurer refuses to cover this repair"));
+    var doi = el("div", "doi");
+    doi.appendChild(el("p", "", "You can contact your state's insurance department with questions about your claim. " + d.st.dept + ":"));
+    var a = el("a", "", d.st.url); a.href = d.st.url; a.target = "_blank"; a.rel = "noopener";
+    doi.appendChild(a);
+    doi.appendChild(el("p", "", "Summary you can paste if needed: \"I own the " + d.vehicle + ". " + d.insurer + " did not pay " + d.amt + " for " + d.c.short + (d.claim ? " on claim " + d.claim : "") + ". I would like information on how to file a consumer complaint about this unpaid repair item.\""));
+    p.appendChild(doi);
+
+    p.appendChild(el("div", "fine", "Prepared by " + d.shopName + " as a plain summary of the repair file for the vehicle owner. Operational shop communication and factual claim documentation. Not legal advice."));
+
+    // Text version for Copy
+    var T = [];
+    T.push(d.shopName + (d.phone ? " | " + d.phone : ""));
+    T.push("CAR OWNER NOTICE: What your insurer did not pay on your car");
+    T.push("");
+    T.push("Vehicle: " + d.vehicle);
+    T.push("Claim or RO #: " + d.claimText);
+    T.push("Your insurer: " + d.insurer);
+    T.push("Notice date: " + fmtDT(d.now));
+    T.push("");
+    T.push("WHAT YOUR INSURER REFUSED TO PAY");
+    T.push("Your insurer did not pay for " + d.c.plain + " on your " + d.vehicle + "." + (d.notes ? " Detail: " + d.notes : ""));
+    T.push("Dollar gap: " + d.amt);
+    T.push("");
+    T.push("WHY THIS STEP MATTERS");
+    T.push(d.c.why);
+    T.push("");
+    T.push("SEND THIS TO YOUR INSURER TODAY");
+    T.push("My repair shop told me " + d.insurer + " did not pay " + d.amt + " for " + d.c.short + " on my " + d.vehicle + (d.claim ? ", claim " + d.claim : "") + ". Please approve this in writing, or tell me in writing why you are refusing to pay for it on my car.");
+    T.push("");
+    T.push("RENTAL & DELAY TIMELINE: WHO CAUSED THE WAIT");
+    delayLines(d).forEach(function (l) { T.push(l); });
+    T.push("");
+    T.push("IF YOUR INSURER REFUSES TO COVER THIS REPAIR");
+    T.push(d.st.dept + ": " + d.st.url);
+    T.push("Summary you can paste if needed: \"I own the " + d.vehicle + ". " + d.insurer + " did not pay " + d.amt + " for " + d.c.short + (d.claim ? " on claim " + d.claim : "") + ". I would like information on how to file a consumer complaint about this unpaid repair item.\"");
+    T.push("");
+    T.push("Operational shop communication and factual claim documentation. Not legal advice.");
+    return T.join("\n");
   }
 
-  function showPacket(pk, isDemo) {
+  function buildComplaint(d) {
+    var T = [];
+    T.push("STATE DEPARTMENT OF INSURANCE COMPLAINT SUMMARY");
+    T.push("Factual claim record prepared for the vehicle owner. Not legal advice.");
+    T.push("");
+    T.push("State: " + d.st.name);
+    T.push("State insurance department: " + d.st.dept);
+    T.push("Official website: " + d.st.url);
+    T.push("");
+    T.push("Insurer: " + d.insurer);
+    T.push("Claim or RO #: " + d.claimText);
+    T.push("Vehicle: " + d.vehicle);
+    T.push("Repair shop: " + d.shopName + (d.phone ? ", " + d.phone : ""));
+    T.push("");
+    T.push("Initial estimate sent to insurer: " + fmtDT(d.sent));
+    T.push("Insurer cut estimate received: " + fmtDT(d.cutAt));
+    T.push("Insurer delay: " + (d.stall ? d.stall.text : "Not calculated (dates not entered)"));
+    T.push("");
+    T.push("Omitted or cut line: " + d.c.label + ". " + d.c.plain.charAt(0).toUpperCase() + d.c.plain.slice(1) + ".");
+    if (d.notes) T.push("Detail: " + d.notes);
+    T.push("Dollar gap: " + d.amt);
+    T.push("");
+    T.push("Record: The shop asked for this known repair operation to be paid on the claim. It was cut, deferred to a supplement, or refused without a written factory justification in the file. The shop sent a Timestamped Written Refusal Record on " + fmtDT(d.now) + " asking the insurer to approve it in writing within 24 hours or state the refusal in writing.");
+    T.push("");
+    T.push("The vehicle owner may attach the shop estimate, the insurer estimate, photos, and scan or procedure reports.");
+    return T.join("\n");
+  }
+
+  function buildRecord(d) {
+    var T = [];
+    T.push("TIMESTAMPED WRITTEN REFUSAL RECORD");
+    T.push("Record created: " + fmtDT(d.now) + " (local time)");
+    T.push("");
+    T.push("To: " + d.insurer + " claims");
+    T.push("From: " + d.shopName + (d.phone ? ", " + d.phone : ""));
+    T.push("Vehicle: " + d.vehicle);
+    T.push("Claim or RO #: " + d.claimText);
+    T.push("Estimating system: " + d.sys.name);
+    T.push("Item cut or refused: " + d.c.label + ", " + d.amt);
+    if (d.notes) T.push("Detail: " + d.notes);
+    T.push("");
+    T.push("TIMESTAMPED CASE & DELAY LOG");
+    delayLines(d).forEach(function (l) { T.push(l); });
+    T.push("This record stamped: " + fmtDT(d.now));
+    T.push("");
+    T.push("YOUR ANSWER IS DUE IN WRITING WITHIN 24 HOURS. CHOOSE ONE:");
+    T.push("A. Approve " + d.c.short + " in writing, and pay the unpaid " + d.amt + ".");
+    T.push("OR");
+    T.push("B. Confirm in writing that " + d.insurer + " is directing this shop to omit this factory-required repair or safety step on your policyholder's " + d.vehicle + ", and that " + d.insurer + " accepts responsibility for that direction.");
+    T.push("A phone call is not an answer. We need it in writing.");
+    T.push("");
+    T.push("THE RECORD");
+    T.push("1. Estimating system rule: " + d.sys.rule + " Please pay it as a separate line.");
+    T.push("2. Written car maker safety refusal: If you will not pay it, state in writing that " + d.insurer + " is directing this shop to skip a factory-required repair or safety step, and that " + d.insurer + " accepts responsibility for that direction.");
+    T.push("3. Third-party desk review: This shop will not negotiate this line with an unlicensed third-party review vendor. We request a licensed adjuster or supervisor with written settlement authority.");
+    T.push("4. Policyholder notice: The car owner is receiving a 1-page written notice of this unpaid " + d.amt + " gap today, " + fmtDT(d.now) + ".");
+    T.push("");
+    T.push("Known, visible, factory-required operations belong on the initial approval, not deferred to a supplement.");
+    T.push("");
+    T.push(d.shopName);
+    T.push("");
+    T.push("Operational shop communication. Not legal advice.");
+    return T.join("\n");
+  }
+
+  function buildHold(d) {
+    var T = [];
+    T.push("WHAT TO EXPECT & HOW TO HOLD THE LINE");
+    T.push("Cut type: " + d.c.label + " (" + d.amt + ")");
+    T.push("");
+    T.push("Expect these 3 stalls back from the adjuster. Here is your exact reply.");
+    T.push("");
+    T.push("STALL 1: \"" + SUPP_STALL + "\"");
+    T.push("YOU SAY: \"" + SUPP_REPLY + "\"");
+    T.push("");
+    d.c.stalls.forEach(function (s, i) {
+      T.push("STALL " + (i + 2) + ": \"" + s[0] + "\"");
+      T.push("YOU SAY: \"" + s[1] + "\"");
+      T.push("");
+    });
+    T.push("48-HOUR HOLD-THE-LINE TIMELINE");
+    T.push("Step 1: Send the Timestamped Written Refusal Record today. Keep a copy in the file.");
+    T.push("Step 2: At 24 hours without written approval, hand the 1-Page Car Owner Notice to the customer.");
+    T.push("Step 3: Let the policyholder call their own insurer. Do not discount the line.");
+    T.push("");
+    T.push("Do not argue on the phone. Ask for every answer in writing.");
+    return T.join("\n");
+  }
+
+  function buildCheck(d) {
+    var items = d.c.proof.slice(0, 5);
+    var ul = $("checkOut"); ul.innerHTML = "";
+    var h = el("li", "", "For this cut: " + d.c.label); h.style.fontWeight = "800"; h.style.listStyle = "none"; h.style.marginLeft = "-20px"; ul.appendChild(h);
+    items.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    var T = ["AIRTIGHT PHOTO & PROOF CHECKLIST", "Cut type: " + d.c.label, ""];
+    items.forEach(function (t) { T.push("[ ] " + t); });
+    T.push("[ ] Claim or RO number and vehicle match on every page.");
+    T.push("[ ] Copy of the Timestamped Written Refusal Record saved in the file.");
+    if (photos.length) T.push("[ ] " + photos.length + " shop damage photo" + (photos.length === 1 ? "" : "s") + " attached.");
+    renderPhotos();
+    return T.join("\n");
+  }
+
+  function showPacket(pk, note) {
     $("results").hidden = false;
     $("packetBox").hidden = false;
     $("lockedBox").hidden = true;
-    $("savedBox").hidden = true;
-    $("emailOut").textContent = pk.email;
-    $("phoneOut").textContent = pk.phone;
-    renderChecklist($("checkOut"), pk.groups);
-    $("demoNote").style.display = (isDemo && !hasAccess()) ? "block" : "none";
+    $("noticeText").value = pk.notice;
+    $("complaintOut").textContent = pk.complaint;
+    $("recordOut").textContent = pk.record;
+    $("holdOut").textContent = pk.hold;
+    $("runNote").textContent = note;
+    $("runNote").style.display = note ? "block" : "none";
   }
 
-  function showLocked(saved) {
-    $("results").hidden = false;
-    $("packetBox").hidden = true;
-    $("lockedBox").hidden = false;
-    $("demoNote").style.display = "none";
-    var sb = $("savedBox");
-    sb.innerHTML = "";
-    if (saved) {
-      sb.hidden = false;
-      var h = document.createElement("p"); h.className = "sub"; h.textContent = "Your free demo packet:"; sb.appendChild(h);
-      [["1. Supplement Email", saved.email], ["2. 30-Second Phone Script", saved.phone]].forEach(function (pair) {
-        var d = document.createElement("div"); d.className = "out";
-        var hd = document.createElement("div"); hd.className = "out-head";
-        var t = document.createElement("h3"); t.textContent = pair[0]; hd.appendChild(t); d.appendChild(hd);
-        var pre = document.createElement("pre"); pre.textContent = pair[1]; d.appendChild(pre); sb.appendChild(d);
-      });
-      var d3 = document.createElement("div"); d3.className = "out";
-      var hd3 = document.createElement("div"); hd3.className = "out-head";
-      var t3 = document.createElement("h3"); t3.textContent = "3. Proof and Photo Checklist"; hd3.appendChild(t3); d3.appendChild(hd3);
-      var ul = document.createElement("ul"); renderChecklist(ul, saved.groups); d3.appendChild(ul); sb.appendChild(d3);
-    }
-    $("access").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function getSaved() { try { return JSON.parse(ls(true, K_LAST) || "null"); } catch (e) { return null; } }
-
-  $("buildBtn").addEventListener("click", function () {
+  function run(sample) {
+    var d = gather();
+    if (!d) { $("errBox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     var access = hasAccess();
-    if (!access && demoUsed()) {
-      // Validate nothing; just show the gate, but only if the form has something so a stray tap is not confusing.
-      showLocked(getSaved());
+    if (!sample && !access && runsLeft() === 0) {
+      $("results").hidden = false;
+      $("packetBox").hidden = true;
+      $("lockedBox").hidden = false;
+      $("runNote").style.display = "none";
+      $("access").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    var pk = build();
-    if (!pk) { $("errBox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    if (!access) {
-      ls(false, K_USED, "1");
-      ls(false, K_LAST, JSON.stringify(pk));
-    }
-    showPacket(pk, !access);
-    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+    var pk = {
+      d: d,
+      notice: renderNotice(d),
+      complaint: buildComplaint(d),
+      record: buildRecord(d),
+      hold: buildHold(d),
+      check: buildCheck(d)
+    };
+    var dl = $("doiLinkLine"); dl.innerHTML = "";
+    dl.appendChild(document.createTextNode(d.st.dept + ": "));
+    var a = el("a", "", d.st.url); a.href = d.st.url; a.target = "_blank"; a.rel = "noopener"; dl.appendChild(a);
 
+    var note;
+    if (sample) {
+      note = "SAMPLE RESULT. Samples are free and do not use a free run. " + (access ? "" : "You have " + runsLeft() + " of 3 free runs left for real cars.");
+    } else if (access) {
+      note = "Unlimited access is on.";
+    } else {
+      ls(false, K_RUNS, String(runsUsed() + 1));
+      var left = runsLeft();
+      note = "Free run used. " + left + " of 3 free runs left." + (left === 0 ? " This was your last free run. Unlock unlimited access below to keep building." : " Copy and print everything on this run.");
+    }
+    lastPacket = pk;
+    refreshAccessUI();
+    showPacket(pk, note);
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("buildBtn").addEventListener("click", function () { run(isSample); });
+
+  // Hidden holder for notice text
+  var nt = document.createElement("textarea"); nt.id = "noticeText"; nt.hidden = true; document.body.appendChild(nt);
+
+  function fallback(text) {
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
   document.querySelectorAll(".copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-copy");
-      var el = $(id);
-      var text = id === "checkOut" ? checklistText(currentGroups()) : el.textContent;
-      function done() { var old = btn.textContent; btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
-      } else { fallback(text); done(); }
+      if (!lastPacket) return;
+      var k = btn.getAttribute("data-copy");
+      var text = k === "notice" ? lastPacket.notice : k === "complaint" ? lastPacket.complaint : k === "recordOut" ? lastPacket.record : k === "holdOut" ? lastPacket.hold : lastPacket.check;
+      function done() { var old = btn.getAttribute("data-label") || btn.textContent; btn.setAttribute("data-label", old); btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      else { fallback(text); done(); }
     });
   });
-  function currentGroups() {
-    var groups = [], cur = null;
-    Array.prototype.forEach.call($("checkOut").children, function (li) {
-      if (li.className === "grp") { cur = { h: li.textContent, items: [] }; groups.push(cur); }
-      else if (cur) { cur.items.push(li.textContent); }
-    });
-    return groups;
-  }
-  function fallback(text) {
-    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
-  }
 
-  var sampleFlag = $("sampleFlag");
-  $("loadSample").addEventListener("click", function () {
-    allBoxes.forEach(function (b) { b.checked = false; b.closest(".cut").classList.remove("on"); });
-    ["rate", "scan", "blend"].forEach(function (id) { var b = $("cut_" + id); b.checked = true; b.closest(".cut").classList.add("on"); });
-    $("amt_rate").value = "120"; $("amt_scan").value = "150"; $("amt_blend").value = "85";
-    $("insurer").value = "Sample Insurance"; $("claim").value = "SAMPLE-12345"; $("vehicle").value = "2021 Honda CR-V";
-    $("gap").value = "355"; $("shop").value = "Sample Collision"; $("estimator").value = "Sample Estimator"; $("notes").value = "";
-    $("customText").value = ""; $("amt_custom").value = "";
-    sampleFlag.classList.add("on");
+  $("printBtn").addEventListener("click", function () {
+    var pp = $("printPhotos");
+    pp.classList.toggle("on", photos.length > 0 && $("printPhotosChk").checked);
+    window.print();
   });
-  $("clearAll").addEventListener("click", function () {
-    allBoxes.forEach(function (b) { b.checked = false; b.closest(".cut").classList.remove("on"); });
-    ["insurer", "claim", "vehicle", "gap", "shop", "estimator", "notes", "customText", "amt_custom"].forEach(function (id) { $(id).value = ""; });
-    CUTS.forEach(function (c) { $("amt_" + c.id).value = ""; });
-    sampleFlag.classList.remove("on");
-    $("errBox").classList.remove("on");
-  });
-
-  // If the free demo is already used, keep the saved packet reachable.
-  if (!hasAccess() && demoUsed()) {
-    $("buildBtn").textContent = "Build Supplement Packet (Unlimited Access)";
-  }
-  if (hasAccess()) { $("buildBtn").textContent = "Build Supplement Packet"; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
