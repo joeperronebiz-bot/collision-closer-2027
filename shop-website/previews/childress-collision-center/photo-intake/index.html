@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Send Damage Photos | Childress Collision Center</title>
+<meta name="description" content="Send damage photos to Childress Collision Center in about 60 seconds.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="pvbar" role="note"><div class="wrap"><span>Preview built for Childress Collision Center. Want this live on your domain in 48 hours?</span> <a href="https://collisioncloser.com/shop-website/">Activate for $997 + $197/mo</a></div></div>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../"><span>Childress Collision Center</span></a>
+    <a class="btn" href="tel:+16152664441">Call (615) 266-4441</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" id="sent">
+    <h1>Send damage photos in about 60 seconds.</h1>
+    <p>Add at least one photo, then your name and mobile number. The photos go to Childress Collision Center by email.</p>
+  </section>
+  <p class="pi-err" id="pi-err" role="alert"></p>
+  <p class="pvnote">This is a preview, so the Send My Photos button does not email anyone yet. When the site is live on your domain, every photo packet goes straight to your shop inbox.</p>
+  <form class="pi-form" id="photo-form" method="POST" action="#" data-preview="true" enctype="multipart/form-data" data-sending="Sending photos..." data-err-phone="Please enter a mobile number we can call." data-err-photo="Please add at least one photo of the damage." data-err-size="Those photos are too large to send together. Remove one, or call the shop.">
+    <input type="hidden" name="_subject" value="New 60-second photo intake: Childress Collision Center">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://www.childresscollisioncenter.com/photo-intake/#sent">
+    <input type="hidden" name="page" value="https://www.childresscollisioncenter.com/photo-intake/">
+    <input type="hidden" name="source" value="60-second photo intake">
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="card">
+      <h2>Snap 4 photos</h2>
+      <p class="muted">Tap a box to shoot or upload. Even 1 photo works.</p>
+      <div class="pi-grid"><label class="pi-tile" data-tile>
+  <input type="file" name="photo_1_wide" accept="image/*" aria-label="Wide corner view">
+  <span class="pi-txt"><b>01. Wide corner view</b><br><small>The whole damaged side plus the panel next to it.</small></span>
+  <span class="pi-prev"><img alt="" data-thumb><span data-meta></span><span class="pi-acts"><button type="button" data-retake>Retake</button><button type="button" data-remove>Remove</button></span></span>
+</label><label class="pi-tile" data-tile>
+  <input type="file" name="photo_2_closeup" accept="image/*" aria-label="Close-up of damage">
+  <span class="pi-txt"><b>02. Close-up of damage</b><br><small>Dents, cracks, a broken light, or a bumper.</small></span>
+  <span class="pi-prev"><img alt="" data-thumb><span data-meta></span><span class="pi-acts"><button type="button" data-retake>Retake</button><button type="button" data-remove>Remove</button></span></span>
+</label><label class="pi-tile" data-tile>
+  <input type="file" name="photo_3_opposite" accept="image/*" aria-label="Opposite angle">
+  <span class="pi-txt"><b>03. Opposite angle</b><br><small>Shows the gaps and how the panels line up.</small></span>
+  <span class="pi-prev"><img alt="" data-thumb><span data-meta></span><span class="pi-acts"><button type="button" data-retake>Retake</button><button type="button" data-remove>Remove</button></span></span>
+</label><label class="pi-tile" data-tile>
+  <input type="file" name="photo_4_vin_plate" accept="image/*" aria-label="VIN or plate">
+  <span class="pi-txt"><b>04. VIN or plate</b><br><small>Sticker in the driver door jamb, or the license plate.</small></span>
+  <span class="pi-prev"><img alt="" data-thumb><span data-meta></span><span class="pi-acts"><button type="button" data-retake>Retake</button><button type="button" data-remove>Remove</button></span></span>
+</label></div>
+      <p class="muted" data-total aria-live="polite"></p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Where should the shop reach you?</h2>
+      <label for="pi-name">Your name</label>
+      <input id="pi-name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <label for="pi-phone">Mobile phone</label>
+      <input id="pi-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30">
+      <label for="pi-email">Email (optional)</label>
+      <input id="pi-email" name="email" type="email" autocomplete="email" maxlength="120">
+      <fieldset class="pills"><legend>Can you drive the car?</legend>
+        <label><input type="radio" name="driveable" value="Yes"> Yes</label>
+        <label><input type="radio" name="driveable" value="No"> No</label>
+        <label><input type="radio" name="driveable" value="Not sure"> Not sure</label>
+      </fieldset>
+      <label for="pi-note">Anything else? (optional)</label>
+      <textarea id="pi-note" name="notes" maxlength="800"></textarea>
+      <p><button class="btn btn-main" type="submit">Send My Photos</button></p>
+      <p class="muted">Trouble sending? Call <a href="tel:+16152664441">(615) 266-4441</a> or email photos to <a href="mailto:cfarris@childresscollisioncenter.com">cfarris@childresscollisioncenter.com</a>.</p>
+    </div>
+  </form>
+</main>
+<footer><div class="wrap"><p>Childress Collision Center</p><p><a href="../">Back to home</a></p></div></footer>
+<script src="../assets/photo-intake.js" defer></script>
+
+<script>
+(function(){
+  var f = document.getElementById('photo-form'); if (!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = document.getElementById('pi-err');
+    var btn = f.querySelector('button[type=submit]');
+    setTimeout(function(){
+      if (err && err.className.indexOf('show') !== -1) return;
+      if (btn) { btn.disabled = false; btn.textContent = 'Send My Photos'; }
+      if (err) { err.textContent = 'Preview only: nothing was sent. On your live site, this photo packet goes straight to your shop inbox.'; err.className = 'pi-err show'; }
+    }, 50);
+  }, true);
+})();
+</script>
+</body>
+</html>
