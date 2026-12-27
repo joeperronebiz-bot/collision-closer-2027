@@ -712,6 +712,7 @@
     $("startShortPayBtn").addEventListener("click", function(){
       $("startShortPayBtn").classList.add("on");
       if($("startTotalLossBtn")) $("startTotalLossBtn").classList.remove("on");
+      if($("startCourseBtn")) $("startCourseBtn").classList.remove("on");
       switchTab("short-pay");
       setSpMode(2);
       setTimeout(function(){
@@ -724,11 +725,22 @@
     $("startTotalLossBtn").addEventListener("click", function(){
       $("startTotalLossBtn").classList.add("on");
       if($("startShortPayBtn")) $("startShortPayBtn").classList.remove("on");
+      if($("startCourseBtn")) $("startCourseBtn").classList.remove("on");
       switchTab("total-loss");
       setTimeout(function(){
         var el = $("tlShop");
         if(el){ el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
       }, 120);
+    });
+  }
+  if($("startCourseBtn")){
+    $("startCourseBtn").addEventListener("click", function(){
+      $("startCourseBtn").classList.add("on");
+      if($("startShortPayBtn")) $("startShortPayBtn").classList.remove("on");
+      if($("startTotalLossBtn")) $("startTotalLossBtn").classList.remove("on");
+      switchTab("training");
+      var tr = $("panel-training");
+      if(tr) tr.scrollIntoView({behavior:"smooth", block:"start"});
     });
   }
   document.querySelectorAll(".js-go-training").forEach(function(btn){
