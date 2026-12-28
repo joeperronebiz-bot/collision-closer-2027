@@ -271,6 +271,20 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   .wheel-floor{width:240px;height:22px}
   .btn-one{padding:17px 32px}
 }
+
+.hookline{margin:10px auto 0;max-width:760px;font-size:clamp(16px,2.4vw,20px);font-weight:800;color:var(--bone)}
+.checkline{margin:8px auto 0}
+.checkline a{color:var(--plat);font-weight:700}
+.nav-check{color:var(--plat);text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}
+.nav-check:hover{color:var(--bone)}
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.asset{display:block;background:var(--ob2);border:1px solid var(--hair2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--bone)}
+.asset b{display:block;font-size:16px;margin-bottom:4px}
+.asset span{display:block;color:var(--plat);font-size:14px;line-height:1.4}
+.asset:hover{border-color:var(--cr)}
+.video-box{margin-top:22px}
+.video-box h3{margin:0 0 10px;font-size:18px}
+.video-box video{width:100%;max-width:860px;border-radius:12px;background:#040506;border:1px solid var(--hair2)}
 @media (prefers-reduced-motion:reduce){
   .wl-rotor,.wl-rim,.spoke-btn{transition:none}
 }
@@ -282,7 +296,8 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
     <a class="logo" href="/"><img src="/assets/collision-closer-logo.png" alt="The Collision Closer logo"><span>The Collision Closer 2027</span></a>
     <div class="topbar-right">
       <span class="pill">ALL 50 STATES</span>
-      <a class="nav-open" href="/app/">Open Program / Sign In</a>
+      <a class="nav-check" href="/check/">Shop Check</a>
+      <a class="nav-open" href="/app/?mode=2#short-pay">Run 1 Car Free</a>
     </div>
   </div>
 </header>
@@ -293,6 +308,8 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
       <div class="eyebrow">For Independent Auto Body Shop Owners &middot; Free on Your First 3 Cars</div>
       <h1>Tired of everyone making money but you...?</h1>
       <p class="sub">Writes insurance short-pay letters, total-loss storage notices, and daily counter scripts for independent body shops.</p>
+      <p class="hookline">1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
+      <p class="checkline"><a href="/check/">Not sure which leak is costing you? Take the shop headache check</a></p>
 
       <div class="wheel-stage" id="wheel-stage">
         <div class="wheel-glow" aria-hidden="true"></div>
@@ -324,7 +341,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 
         <div class="cta-wrap">
           <a class="btn-one" id="mainCtaBtn" href="/app/?mode=2#short-pay"><span id="mainCtaLabel">Build Your Short-Pay Notice</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-          <p class="fine" id="mainCtaFine">Free on your first 3 cars. No card. No login. 1 job in 2027 pays for this.</p>
+          <p class="fine" id="mainCtaFine">Free on your first 3 cars. No card. No login. 1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
         </div>
 
         <div class="wheel-pills" role="group" aria-label="Pick 1 of the 5 shop problems">
@@ -384,13 +401,44 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
     </div>
   </section>
 
+
+  <section class="sec" id="included">
+    <div class="wrap">
+      <h2>Inside Your License</h2>
+      <p class="lead">Every real tool is listed here. Nothing is buried. Start with 1 free car before you spend a dime. 1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
+      <div class="asset-grid">
+        <a class="asset" href="/app/?mode=2#short-pay"><b>Short-Pay Gap Letter</b><span>Build the written notice for a short-paid estimate. Free on your first 3 cars.</span></a>
+        <a class="asset" href="/app/#total-loss"><b>Total Loss Storage Notice</b><span>Shut down phone haggling with the licensed-adjuster-only written notice.</span></a>
+        <a class="asset" href="/app/#training"><b>Daily Eric Training</b><span>One counter play a day, with the written script and Eric's narration.</span></a>
+        <a class="asset" href="/app/#wins"><b>Shop Wins Wall</b><span>Real anonymized recoveries, free forever.</span></a>
+        <a class="asset" href="/short-pay-calculator/short-pay-paperwork-checklist.html"><b>1-Page Short-Pay Paperwork Checklist</b><span>The 5 stages to run on every job, ready to print for the estimator desk.</span></a>
+        <a class="asset" href="/downloads/short-pay-paperwork-checklist.pdf"><b>Checklist PDF</b><span>Download the printable 1-page checklist.</span></a>
+        <a class="asset" href="/bonuses/recovery-vault.html"><b>Bonus: 24-Hour Recovery Script Vault</b><span>Word-for-word calls and texts for open estimates.</span></a>
+        <a class="asset" href="/bonuses/morning-huddle.html"><b>Bonus: 10-Minute Morning Huddle</b><span>Run one play with the team before the phones start.</span></a>
+        <a class="asset" href="/bonuses/story-builder.html"><b>Bonus: Counter Story Builder</b><span>Turn real shop stories into short counter closers.</span></a>
+        <a class="asset" href="/check/"><b>Shop Headache Check</b><span>Check every headache hitting your shop, then run 1 free car.</span></a>
+        <a class="asset" href="/blog/"><b>Daily 2027 Blog</b><span>Plain dispatches on short-pays, total losses, and walk-out estimates.</span></a>
+      </div>
+      <div class="video-box">
+        <h3>Watch the Collision Closer walkthrough</h3>
+        <video controls preload="none" poster="/vsl-poster.png" playsinline>
+          <source src="/vsl-eric.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="guarantee-actions">
+        <a class="btn-one" href="/app/?mode=2#short-pay">Run 1 Car Free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap">
       <div class="guarantee">
-        <h3>1 Job in 2027 Pays for This. Plain 30-Day Money-Back Guarantee.</h3>
+        <h3>1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</h3>
+        <p class="lead" style="margin-bottom:10px">Plain 30-day money-back guarantee.</p>
         <p>Run your first 3 cars completely free before you spend a dime. When you unlock the Whole-Shop License ($197/month or $1,970/year paid in full, save 2 months), you get unlimited Short-Pay notices, Total Loss notices, 1 Daily Eric Training play, and the Live Shop Wins Wall on phone and office PC. If 1 job does not pay for it inside 30 days, cancel self-serve in two taps or contact support for a full refund.</p>
         <div class="guarantee-actions">
-          <a class="btn-one" href="/app/">Open Collision Closer Program <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn-one" href="/app/?mode=2#short-pay">Run 1 Car Free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="guarantee-actions">
           <a class="btn-sub" href="https://buy.stripe.com/14A5kvbmb1JT9vF2TJ2Fa0l">Unlock Monthly ($197/mo)</a>
@@ -405,7 +453,9 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 <footer>
   <div class="wrap">
     <div class="flinks">
-      <a href="/app/">Open Tool Free</a>
+      <a href="/app/?mode=2#short-pay">Run 1 Car Free</a>
+      <a href="/check/">Shop Headache Check</a>
+      <a href="/#included">Inside Your License</a>
       <a href="/blog/">Daily 2027 Blog</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -445,7 +495,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
       q:"Why are people walking in with a smashed car, grabbing your free estimate, and driving straight to the guy down the street?",
       gap:"Because your counter is acting like a free quote machine instead of taking the lead when a rattled driver just wants someone they trust to take the keys.",
       fix:"One 60-second counter line a day. No fake sales pitch, just plain talk that stops insurer steering and gets the keys in your hand before they leave the lot.",
-      proof:"Pulled straight from $35M+ in real body shop sales at one independent shop over 28 years."
+      proof:"Pulled straight from $35M in sales over 20 years."
     },
     {
       t:"Adjuster Lied on Phone",

@@ -105,10 +105,24 @@
     }
   }
 
+  function showDay1Welcome(verified){
+    var box = $("day1Welcome");
+    if(!box) return;
+    box.hidden = false;
+    var status = $("day1Status");
+    if(!status) return;
+    if(verified){
+      status.textContent = "Your Whole-Shop License is active. Use these 3 steps on a real car today.";
+    } else {
+      status.textContent = "If this device is not unlocked yet, tap Account and enter the billing email from checkout. Use these 3 steps on a real car today.";
+    }
+  }
+
   async function initAuth(){
     var params = new URLSearchParams(location.search);
     var sessionId = params.get("session_id");
     var magic = params.get("magic");
+    var paidReturn = params.get("paid") === "1";
 
     if(sessionId && sessionId.indexOf("cs_") === 0){
       try{
@@ -160,6 +174,9 @@
       }
     }
     refreshAccessUI();
+    if(paidReturn || (sessionId && memberActive)){
+      showDay1Welcome(memberActive);
+    }
   }
 
   // ---- TAB NAVIGATION ----
@@ -447,7 +464,13 @@
     activePlay = p;
     audioEl.pause();
     audioEl.currentTime = 0;
-    audioBtn.textContent = "Play Eric's Audio Narration (" + p.playId + ")";
+    if(p.playId === "T6-07"){
+      audioBtn.disabled = true;
+      audioBtn.textContent = "Audio is not available for this play. Use the written script below.";
+    } else {
+      audioBtn.disabled = false;
+      audioBtn.textContent = "Play Eric's Audio Narration (" + p.playId + ")";
+    }
     $("trKicker").textContent = (isToday ? "Today's Counter Play" : "Selected Counter Play") + " \u00b7 " + p.playId;
     $("trTitle").textContent = p.title;
     $("trRule").textContent = p.why || p.opener || "Keep it calm, repeatable, and on paper.";
@@ -459,7 +482,7 @@
   }
 
   audioBtn.addEventListener("click", function(){
-    if(!activePlay) return;
+    if(!activePlay || activePlay.playId === "T6-07") return;
     if(!audioEl.paused){
       audioEl.pause();
       audioBtn.textContent = "Resume Eric's Audio (" + activePlay.playId + ")";
@@ -471,7 +494,12 @@
       audioEl.setAttribute("data-pid", activePlay.playId);
       audioEl.src = srcFull;
       audioEl.onerror = function(){
-        if(audioEl.src.indexOf("eric-full") !== -1){ audioEl.src = srcShort; audioEl.play().catch(function(){}); }
+        if(audioEl.src.indexOf("eric-full") !== -1){
+          audioEl.src = srcShort;
+          audioEl.play().catch(function(){});
+          return;
+        }
+        audioBtn.textContent = "Audio is not available for this play. Use the written script below.";
       };
     }
     audioEl.play().then(function(){
