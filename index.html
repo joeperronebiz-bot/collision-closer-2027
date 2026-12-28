@@ -152,7 +152,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   position:relative;
   width:min(248px, 66vw);
   aspect-ratio:1/1;
-  touch-action:pan-y;
+  touch-action:none;
   cursor:grab;
   user-select:none;
   -webkit-user-select:none;
@@ -170,6 +170,10 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 .wl-rim{z-index:3;pointer-events:auto;border-radius:50%}
 .wl-rotor,.wl-rim,.spoke-btn{transition:transform 240ms cubic-bezier(.22,1,.36,1)}
 .wheel.is-dragging .wl-rotor,.wheel.is-dragging .wl-rim,.wheel.is-dragging .spoke-btn{transition:none}
+.wheel.is-live .wl-rotor,.wheel.is-live .wl-rim,.wheel.is-live .spoke-btn{transition:none}
+.wheel-pointer{transform-origin:50% 0}
+.wheel-pointer.peg-kick{animation:pegKick 110ms ease-out}
+@keyframes pegKick{0%{transform:rotate(0deg)}35%{transform:rotate(-13deg) translateY(1px)}100%{transform:rotate(0deg)}}
 .spoke-btn{
   position:absolute;
   width:44px;
@@ -292,6 +296,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 .video-box video{width:100%;max-width:860px;border-radius:12px;background:#040506;border:1px solid var(--hair2)}
 @media (prefers-reduced-motion:reduce){
   .wl-rotor,.wl-rim,.spoke-btn{transition:none}
+  .wheel-pointer.peg-kick{animation:none}
 }
 
 @media (max-width:480px){
@@ -554,47 +559,130 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   var wheel = document.getElementById("turboWheel");
   var rotor = document.getElementById("layerRotor");
   var rim = document.getElementById("layerRim");
+  var pointer = document.querySelector(".wheel-pointer");
   if(!wheel || !rotor || !rim) return;
   var spokes = Array.prototype.slice.call(wheel.querySelectorAll(".spoke-btn"));
   var pills = Array.prototype.slice.call(document.querySelectorAll(".wheel-pill"));
   var ctaBtn = document.getElementById("mainCtaBtn");
   var ctaLabel = document.getElementById("mainCtaLabel");
-  var rotation = 0;
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function reduced(){ return !!(reduceMQ && reduceMQ.matches); }
+
+  var rotation = 0;        // displayed angle (deg)
   var activeIdx = 0;
-  var lastDetent = 0;
+  var audioCtx = null;
+  var noiseBuf = null;
+
+  // drag state
   var tracking = false;
   var dragging = false;
   var pointerId = null;
-  var startX = 0;
-  var startY = 0;
-  var startAngle = 0;
-  var startRot = 0;
-  var audioCtx = null;
+  var startX = 0, startY = 0, downTime = 0;
+  var lastPtrAngle = 0;
+  var startedOnSpoke = false;
+  var suppressSpokeClick = false;
+  var rawAngle = 0;        // finger-driven angle before resistance shaping
+  var samples = [];        // recent {t, a} of displayed rotation for release velocity
+
+  // motion state
+  var raf = null;
+  var mode = "idle";       // idle | coast | settle | tween
+  var vel = 0;             // deg per ms
+  var settleTarget = 0;
+  var lastFrame = 0;
+  var tween = null;
+  var lastTickAt = 0;
+  var pegCount = 0;        // absolute detent index under the pointer, for peg crossings
+
+  var DRAG_RATIO = 0.85;
+  var DETENT_STRENGTH = 4.5;
 
   function mod5(n){ return ((n % 5) + 5) % 5; }
+  function detentFor(rot){ return mod5(Math.round(-rot / STEP)); }
+  function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
-  function playRatchetClick(){
-    try { if (navigator.vibrate) navigator.vibrate(10); } catch(e){}
+  /* ---------- sound: mechanical watch-bezel click, synthesized ---------- */
+  function unlockAudio(){
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
       if(!audioCtx) audioCtx = new AC();
       if(audioCtx.state === "suspended") audioCtx.resume();
-      var now = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(1150, now);
-      osc.frequency.exponentialRampToValueAtTime(240, now + 0.028);
-      gain.gain.setValueAtTime(0.16, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.035);
     } catch(e){}
   }
 
+  function noiseBurst(t0, dur, freq, q, peak){
+    if(!noiseBuf){
+      var len = Math.floor(audioCtx.sampleRate * 0.05);
+      noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for(var i=0;i<len;i++) d[i] = Math.random() * 2 - 1;
+    }
+    var src = audioCtx.createBufferSource();
+    src.buffer = noiseBuf;
+    var bp = audioCtx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(freq, t0);
+    bp.Q.setValueAtTime(q, t0);
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.0015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+    src.start(t0);
+    src.stop(t0 + dur + 0.005);
+  }
+
+  function toneDrop(t0, dur, f0, f1, peak, type){
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = type || "triangle";
+    osc.frequency.setValueAtTime(f0, t0);
+    osc.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.0012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.005);
+  }
+
+  function playTick(){
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch(e){}
+    kickPointer();
+    try {
+      unlockAudio();
+      if(!audioCtx) return;
+      var t0 = audioCtx.currentTime;
+      noiseBurst(t0, 0.018, 2600, 1.1, 0.22);
+      toneDrop(t0, 0.018, 1700, 550, 0.20, "triangle");
+    } catch(e){}
+  }
+
+  function playLock(){
+    try { if (navigator.vibrate) navigator.vibrate(16); } catch(e){}
+    kickPointer();
+    try {
+      unlockAudio();
+      if(!audioCtx) return;
+      var t0 = audioCtx.currentTime;
+      noiseBurst(t0, 0.028, 1200, 0.9, 0.26);
+      toneDrop(t0, 0.028, 850, 240, 0.30, "triangle");
+      toneDrop(t0, 0.020, 170, 90, 0.16, "sine");
+    } catch(e){}
+  }
+
+  function kickPointer(){
+    if(!pointer || reduced()) return;
+    pointer.classList.remove("peg-kick");
+    void pointer.getBoundingClientRect();
+    pointer.classList.add("peg-kick");
+  }
+  if(pointer){
+    pointer.addEventListener("animationend", function(){ pointer.classList.remove("peg-kick"); });
+  }
+
+  /* ---------- rendering ---------- */
   function render(){
     var t = "rotate(" + rotation + "deg)";
     rotor.style.transform = t;
@@ -622,105 +710,304 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
     wheel.setAttribute("aria-valuetext", (idx + 1) + ". " + p.t);
   }
 
-  function detentFor(rot){ return mod5(Math.round(-rot / STEP)); }
-
-  function selectIndex(idx, click){
-    var n = mod5(idx);
-    var desired = -n * STEP;
-    var k = Math.round((rotation - desired) / 360);
-    rotation = desired + 360 * k;
-    if(n !== activeIdx && click) playRatchetClick();
-    activeIdx = n;
-    lastDetent = n;
-    render();
-    showProblem(n);
+  // Peg crossings: a spoke sits under the top pointer at every multiple of 72deg.
+  var lastPegRot = 0;
+  function pegIndex(rot){ return Math.round(rot / STEP); }
+  function checkPegs(playSound){
+    var p = pegIndex(rotation);
+    var moved = rotation - lastPegRot;
+    lastPegRot = rotation;
+    // count a peg only once the spoke has passed the pointer and cleared the notch by ~2.5deg,
+    // so the tick lands on the mechanical snap, not on a wobble right at the notch
+    if(p !== pegCount && moved !== 0 && (p - pegCount) * moved > 0 && Math.abs(rotation - p * STEP) >= 2.5){
+      pegCount = p;
+      if(playSound){
+        var t = now();
+        if(t - lastTickAt > 38){ lastTickAt = t; playTick(); }
+        else kickPointer();
+      }
+    }
+    var n = detentFor(rotation);
+    if(n !== activeIdx){ activeIdx = n; showProblem(n); }
   }
 
+  function setLive(on){
+    if(on) wheel.classList.add("is-live");
+    else wheel.classList.remove("is-live");
+  }
+
+  function stopMotion(){
+    if(raf){ cancelAnimationFrame(raf); raf = null; }
+    mode = "idle";
+    tween = null;
+  }
+
+  function finishLock(target){
+    rotation = target;
+    pegCount = pegIndex(rotation);
+    lastPegRot = rotation;
+    mode = "idle";
+    tween = null;
+    raf = null;
+    vel = 0;
+    setLive(false);
+    render();
+    var n = detentFor(rotation);
+    activeIdx = n;
+    showProblem(n);
+    playLock();
+  }
+
+  function nearestDetent(rot){ return Math.round(rot / STEP) * STEP; }
+
+  function frame(ts){
+    raf = null;
+    var dt = Math.min(40, Math.max(1, ts - lastFrame));
+    lastFrame = ts;
+
+    if(mode === "coast"){
+      // heavy flywheel: smooth damped friction
+      rotation += vel * dt;
+      vel *= Math.exp(-dt / 420);
+      checkPegs(true);
+      render();
+      if(Math.abs(vel) < 0.09){
+        mode = "settle";
+        settleTarget = nearestDetent(rotation);
+      }
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+
+    if(mode === "settle"){
+      // firm spring-damped lock onto the nearest 72deg spoke
+      var w = 0.016, z = 0.82;
+      var x = rotation - settleTarget;
+      var a = -(w * w) * x - 2 * z * w * vel;
+      vel += a * dt;
+      rotation += vel * dt;
+      checkPegs(true);
+      render();
+      if(Math.abs(rotation - settleTarget) < 0.25 && Math.abs(vel) < 0.004){
+        finishLock(settleTarget);
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+
+    if(mode === "tween"){
+      var e = Math.min(1, (ts - tween.t0) / tween.dur);
+      // ease-out with a touch of weight; ends exactly on the detent
+      var k = 1 - Math.pow(1 - e, 3.2);
+      rotation = tween.from + (tween.to - tween.from) * k;
+      checkPegs(true);
+      render();
+      if(e >= 1){
+        // small settle so the lock feels firm, not floaty
+        mode = "settle";
+        settleTarget = tween.to;
+        vel = 0;
+        tween = null;
+      }
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+  }
+
+  function startLoop(m){
+    mode = m;
+    setLive(true);
+    lastFrame = now();
+    if(!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function tweenTo(target, dur){
+    stopMotion();
+    if(reduced() || Math.abs(target - rotation) < 0.01){
+      var moved = Math.abs(target - rotation) >= 0.01;
+      rotation = target;
+      pegCount = pegIndex(rotation);
+      lastPegRot = rotation;
+      setLive(false);
+      render();
+      var n = detentFor(rotation);
+      activeIdx = n;
+      showProblem(n);
+      if(moved) playLock();
+      return;
+    }
+    tween = { from: rotation, to: target, t0: now(), dur: dur };
+    startLoop("tween");
+  }
+
+  // Spin to spoke n. dir: -1 forward (next problems), +1 backward, 0 shortest.
+  function spinToIndex(idx, dir, extraTurns){
+    var n = mod5(idx);
+    unlockAudio();
+    var base = nearestDetent(rotation);
+    var desired = -n * STEP;
+    var target;
+    if(dir === -1){
+      target = desired;
+      while(target > base - 0.01) target -= 360;
+    } else if(dir === 1){
+      target = desired;
+      while(target < base + 0.01) target += 360;
+    } else {
+      var k = Math.round((base - desired) / 360);
+      target = desired + 360 * k;
+    }
+    if(extraTurns) target += extraTurns * (target <= base ? -360 : 360);
+    // keep the visual continuous with the current displayed angle
+    target += (rotation - base) * 0;
+    var dist = Math.abs(target - rotation);
+    var dur = Math.min(1900, 520 + dist * 1.9);
+    tweenTo(target, dur);
+  }
+
+  function tapSpin(){
+    // weighted spin forward: 1 full turn + next spoke
+    var base = nearestDetent(rotation);
+    var target = base - (360 + STEP);
+    unlockAudio();
+    tweenTo(target, 1750);
+  }
+
+  /* ---------- pointer drag with resistance ---------- */
   function pointerAngle(e){
     var r = wheel.getBoundingClientRect();
     return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
   }
+  function nearCenter(e){
+    var r = wheel.getBoundingClientRect();
+    return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < 14;
+  }
+  function shapeDetent(raw){
+    return raw - DETENT_STRENGTH * Math.sin(raw * 5 * Math.PI / 180);
+  }
 
   wheel.addEventListener("pointerdown", function(e){
-    if(e.target && e.target.closest && e.target.closest(".spoke-btn")) return;
-    if(e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    startedOnSpoke = !!(e.target && e.target.closest && e.target.closest(".spoke-btn"));
+    suppressSpokeClick = false;
+    if(e.pointerType === "mouse" && e.button !== 0) return;
+    unlockAudio();
+    stopMotion();
     tracking = true;
-    dragging = (e.pointerType === "mouse");
+    dragging = false;
     pointerId = e.pointerId;
     startX = e.clientX;
     startY = e.clientY;
-    startAngle = pointerAngle(e);
-    startRot = rotation;
-    if(dragging){
-      wheel.classList.add("is-dragging");
-      try { wheel.setPointerCapture(e.pointerId); } catch(err){}
-      e.preventDefault();
-    }
+    downTime = now();
+    lastPtrAngle = pointerAngle(e);
+    rawAngle = rotation;
+    samples = [];
+    if(e.pointerType === "mouse") e.preventDefault();
   });
 
   wheel.addEventListener("pointermove", function(e){
     if(!tracking || e.pointerId !== pointerId) return;
     if(!dragging){
-      var dx = e.clientX - startX;
-      var dy = e.clientY - startY;
-      if(Math.hypot(dx, dy) < 8) return;
-      if(Math.abs(dy) > Math.abs(dx) * 1.15){
-        tracking = false;
-        pointerId = null;
-        return;
-      }
+      if(Math.hypot(e.clientX - startX, e.clientY - startY) < 7) return;
       dragging = true;
-      startAngle = pointerAngle(e);
-      startRot = rotation;
       wheel.classList.add("is-dragging");
       try { wheel.setPointerCapture(e.pointerId); } catch(err){}
+      setLive(true);
+      lastPtrAngle = pointerAngle(e);
+      return;
     }
-    var d = pointerAngle(e) - startAngle;
+    if(nearCenter(e)) return;
+    var a = pointerAngle(e);
+    var d = a - lastPtrAngle;
     while(d > 180) d -= 360;
     while(d < -180) d += 360;
-    rotation = startRot + d;
+    lastPtrAngle = a;
+    rawAngle += d * DRAG_RATIO;
+    rotation = shapeDetent(rawAngle);
+    var t = now();
+    samples.push({ t: t, a: rotation });
+    while(samples.length > 2 && t - samples[0].t > 110) samples.shift();
+    checkPegs(true);
     render();
-    var n = detentFor(rotation);
-    if(n !== lastDetent){
-      playRatchetClick();
-      lastDetent = n;
-      activeIdx = n;
-      showProblem(n);
-    }
+    if(e.cancelable) e.preventDefault();
   });
+
+  function releaseVelocity(){
+    if(samples.length < 2) return 0;
+    var last = samples[samples.length - 1];
+    if(now() - last.t > 90) return 0; // held still before letting go
+    var first = samples[0];
+    var dt = last.t - first.t;
+    if(dt < 8) return 0;
+    var v = (last.a - first.a) / dt;
+    var cap = 0.95;
+    return Math.max(-cap, Math.min(cap, v));
+  }
 
   function endDrag(e){
     if(!tracking || (e && e.pointerId !== pointerId)) return;
     var wasDragging = dragging;
+    if(wasDragging && startedOnSpoke) suppressSpokeClick = true;
+    var cancelled = e && e.type === "pointercancel";
     tracking = false;
     dragging = false;
     pointerId = null;
     wheel.classList.remove("is-dragging");
-    if(!wasDragging) return;
-    var raw = Math.round(-rotation / STEP);
-    rotation = -raw * STEP;
-    var n = mod5(raw);
-    activeIdx = n;
-    lastDetent = n;
-    render();
-    showProblem(n);
+
+    if(!wasDragging){
+      setLive(false);
+      if(cancelled || startedOnSpoke) return;
+      if(Math.hypot((e ? e.clientX : startX) - startX, (e ? e.clientY : startY) - startY) < 7) tapSpin();
+      return;
+    }
+
+    var v = cancelled ? 0 : releaseVelocity();
+    if(reduced()){
+      finishLock(nearestDetent(rotation));
+      return;
+    }
+    if(Math.abs(v) > 0.12){
+      vel = v;
+      startLoop("coast");
+    } else {
+      vel = 0;
+      settleTarget = nearestDetent(rotation);
+      startLoop("settle");
+    }
   }
   wheel.addEventListener("pointerup", endDrag);
   wheel.addEventListener("pointercancel", endDrag);
 
   spokes.forEach(function(b){
-    b.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
     b.addEventListener("click", function(e){
       e.stopPropagation();
-      selectIndex(Number(b.getAttribute("data-idx")), true);
+      if(suppressSpokeClick){ suppressSpokeClick = false; return; }
+      var n = Number(b.getAttribute("data-idx"));
+      if(n === detentFor(nearestDetent(rotation)) && mode === "idle"){ unlockAudio(); playLock(); return; }
+      spinToIndex(n, 0, 0);
     });
   });
   pills.forEach(function(b){
-    b.addEventListener("click", function(){ selectIndex(Number(b.getAttribute("data-idx")), true); });
+    b.addEventListener("click", function(){
+      var n = Number(b.getAttribute("data-idx"));
+      if(n === detentFor(nearestDetent(rotation)) && mode === "idle"){ unlockAudio(); playLock(); return; }
+      spinToIndex(n, 0, 0);
+    });
   });
   wheel.addEventListener("keydown", function(e){
-    if(e.key === "ArrowRight" || e.key === "ArrowDown"){ e.preventDefault(); selectIndex(activeIdx + 1, true); }
-    if(e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); selectIndex(activeIdx - 1, true); }
+    unlockAudio();
+    if(e.key === "ArrowRight" || e.key === "ArrowDown"){
+      e.preventDefault();
+      spinToIndex(detentFor(nearestDetent(rotation)) + 1, -1, 0);
+    }
+    if(e.key === "ArrowLeft" || e.key === "ArrowUp"){
+      e.preventDefault();
+      spinToIndex(detentFor(nearestDetent(rotation)) - 1, 1, 0);
+    }
+    if(e.key === " " || e.key === "Enter"){
+      e.preventDefault();
+      tapSpin();
+    }
   });
   render();
   showProblem(0);
