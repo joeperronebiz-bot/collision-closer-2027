@@ -182,9 +182,17 @@
   // ---- TAB NAVIGATION ----
   var pendingTrainingQuery = "";
 
+  function syncStartButtons(name){
+    var map = { "training": "startCourseBtn", "short-pay": "startShortPayBtn", "total-loss": "startTotalLossBtn" };
+    ["startCourseBtn", "startShortPayBtn", "startTotalLossBtn"].forEach(function(id){
+      var b = $(id);
+      if(b) b.classList.toggle("on", map[name] === id);
+    });
+  }
+
   function switchTab(name, preserveHashQuery){
-    var valid = ["short-pay", "total-loss", "training", "wins"];
-    if(valid.indexOf(name) === -1) name = "short-pay";
+    var valid = ["training", "short-pay", "total-loss", "wins"];
+    if(valid.indexOf(name) === -1) name = "training";
     valid.forEach(function(t){
       var p = $("panel-" + t);
       if(p) p.classList.toggle("on", t === name);
@@ -192,6 +200,7 @@
     document.querySelectorAll(".tab").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-tab") === name);
     });
+    syncStartButtons(name);
     if(!preserveHashQuery && location.hash !== "#" + name){
       history.replaceState(null, "", location.pathname + location.search + "#" + name);
     }
@@ -210,9 +219,19 @@
     var searchParams = new URLSearchParams(location.search);
 
     var q = hashParams.get("q") || searchParams.get("q") || "";
-    if(tabName) switchTab(tabName, Boolean(hashParts[1]));
+    if(tabName){
+      switchTab(tabName, Boolean(hashParts[1]));
+    } else if(searchParams.get("mode") === "1" || searchParams.get("mode") === "2"){
+      // Old links that carry only ?mode= still open the Short-Pay Gap Letter.
+      switchTab("short-pay");
+    } else {
+      // Clean /app/ (with or without ?paid=1) opens Tab 1: The Collision Closer Sales Trainer.
+      switchTab("training");
+    }
     if(searchParams.get("mode") === "2") setSpMode(2);
     if(searchParams.get("mode") === "1") setSpMode(1);
+    // A plain #short-pay link opens the Short-Pay Gap Letter (mode 2) unless mode 1 is asked for.
+    if(tabName === "short-pay" && searchParams.get("mode") !== "1" && searchParams.get("mode") !== "2") setSpMode(2);
 
     if(tabName === "training" && q){
       pendingTrainingQuery = q;
