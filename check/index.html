@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you want to learn AI, or do you simply want the results? | The Collision Closer</title>
+<link rel="canonical" href="https://collisioncloser.com/check/">
+<link rel="icon" href="/assets/collision-closer-logo.png">
+<meta name="description" content="Do you want to learn AI, or do you simply want the results? Check every headache you want gone and get your answer in 60 seconds.">
+<style>
+  :root {
+    --cream: #F7F5F0;
+    --paper: #FFFFFF;
+    --ink: #141414;
+    --muted: #4A4A4A;
+    --line: #D9D4C8;
+    --crimson: #C81E2B;
+    --crimson-dark: #9E1621;
+    --highlight: #FFE58A;
+    --soft: #EFEBE2;
+  }
+  * { box-sizing: border-box; letter-spacing: normal; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; margin-bottom: 18px; }
+  .brand .mark { width: 30px; height: 30px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 900; }
+  .brand small { font-weight: 600; color: var(--muted); }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; font-weight: 900; }
+  h1 .hl { background: linear-gradient(transparent 62%, var(--highlight) 62%); }
+  .sub { font-size: 18px; color: #2A2A2A; margin: 0 0 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--paper); margin-bottom: 26px; }
+  .steps div { padding: 10px 8px; text-align: center; border-right: 2px solid var(--ink); }
+  .steps div:last-child { border-right: 0; }
+  .steps b { display: block; font-size: 20px; font-weight: 900; }
+  .steps span { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 6px; font-weight: 900; }
+  .hint { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+  .grid { display: grid; gap: 10px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--paper); border: 2px solid var(--line); border-radius: 12px;
+    padding: 14px 14px; cursor: pointer; min-height: 56px;
+  }
+  .opt:hover { border-color: #9A948A; }
+  .opt.on { border-color: var(--crimson); background: #FFF7F7; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .box {
+    flex: 0 0 26px; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; background: #fff;
+    font-weight: 900; color: #fff; font-size: 17px; line-height: 1;
+  }
+  .opt.on .box { background: var(--crimson); border-color: var(--crimson); }
+  .opt.on .box::after { content: "\2713"; }
+  .opt:focus-within { outline: 3px solid var(--highlight); outline-offset: 2px; }
+  .opt .t { font-weight: 700; display: block; }
+  .opt .d { display: block; color: var(--muted); font-size: 15px; font-weight: 500; }
+  .count { margin: 10px 0 0; font-weight: 700; font-size: 15px; }
+  .qual { margin-top: 26px; display: grid; gap: 14px; }
+  label.lbl { display: block; font-weight: 800; margin-bottom: 6px; }
+  select, textarea {
+    width: 100%; font: inherit; letter-spacing: normal; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 12px;
+  }
+  select { min-height: 52px; }
+  textarea { min-height: 84px; resize: vertical; }
+  .go {
+    display: block; width: 100%; margin-top: 22px; min-height: 58px;
+    background: var(--crimson); color: #fff; border: 0; border-radius: 12px;
+    font: inherit; font-weight: 900; font-size: 19px; cursor: pointer; letter-spacing: normal;
+  }
+  .go:hover { background: var(--crimson-dark); }
+  .err { display: none; margin-top: 12px; padding: 12px 14px; border: 2px solid var(--crimson); border-radius: 10px; background: #FFF1F2; color: var(--crimson-dark); font-weight: 700; }
+  .err.show { display: block; }
+  .score { display: none; margin-top: 34px; }
+  .score.show { display: block; }
+  .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 18px 16px; }
+  .kicker { font-weight: 800; font-size: 14px; color: var(--crimson); margin: 0 0 4px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin: 14px 0; }
+  .stats div { padding: 12px 8px; text-align: center; border-right: 2px solid var(--ink); background: var(--soft); }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 24px; font-weight: 900; line-height: 1.1; }
+  .stats span { display: block; font-size: 13px; color: #333; font-weight: 600; margin-top: 4px; }
+  .est { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  ol.items { list-style: none; padding: 0; margin: 0; counter-reset: n; }
+  ol.items li { border-top: 2px solid var(--ink); padding: 14px 0 12px; counter-increment: n; }
+  ol.items li h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; display: flex; gap: 10px; align-items: flex-start; }
+  ol.items li h3::before { content: counter(n); flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .row { margin: 4px 0 4px 38px; }
+  .row b { font-weight: 800; }
+  .tag { display: inline-block; margin: 6px 0 0 38px; font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #E6F4EA; color: #14532D; border: 1px solid #9ED0AC; }
+  .tag.part { background: #FFF4D6; color: #6B4A00; border-color: #E6C86A; }
+  .punch { margin: 16px 0 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .punch mark { background: var(--highlight); color: var(--ink); padding: 0 3px; }
+  .note { margin-top: 14px; padding: 12px 14px; background: var(--soft); border-radius: 10px; font-size: 15px; }
+  .note b { display: block; margin-bottom: 2px; }
+  .badge { display: flex; gap: 10px; align-items: center; margin-top: 16px; padding: 12px 14px; border: 2px dashed var(--ink); border-radius: 12px; font-weight: 800; }
+  .badge .shield { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+  .badge small { display: block; font-weight: 600; color: var(--muted); }
+  .split { margin-top: 26px; }
+  .split h2 { text-align: left; }
+  .btns { display: grid; gap: 12px; margin-top: 12px; }
+  .btn {
+    width: 100%; min-height: 60px; border-radius: 12px; font: inherit; font-weight: 900; font-size: 19px;
+    cursor: pointer; letter-spacing: normal; padding: 12px 14px;
+  }
+  .btn.primary { background: var(--crimson); color: #fff; border: 2px solid var(--crimson); }
+  .btn.secondary { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--highlight); }
+  .panel { display: none; margin-top: 16px; border-radius: 14px; padding: 18px 16px; background: var(--paper); border: 2px solid var(--ink); }
+  .panel.show { display: block; }
+  .panel.done { border-color: var(--crimson); border-width: 3px; }
+  .panel h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: 900; }
+  .panel ul { margin: 10px 0 0; padding-left: 22px; }
+  .panel li { margin: 6px 0; }
+  .kit { margin-top: 12px; padding: 0; list-style: none; }
+  .kit li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; background: var(--cream); }
+  .kit li b { display: block; }
+  .preview { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .preview a { color: var(--ink); font-weight: 800; }
+  .brand a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 42px; height: 42px; border-radius: 8px; display: block; background: #000; }
+  .just1 { margin: 16px 0 0; font-size: 18px; font-weight: 800; line-height: 1.35; }
+  .just1 mark { background: var(--highlight); color: var(--ink); padding: 0 3px; }
+  .cta {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    min-height: 56px; border-radius: 12px; font-weight: 900; font-size: 18px;
+    padding: 14px 14px; margin-top: 12px; letter-spacing: normal; box-sizing: border-box;
+  }
+  .cta.primary { background: var(--crimson); color: #fff; border: 2px solid var(--crimson); }
+  .cta.secondary { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .price-row { display: grid; gap: 10px; margin-top: 4px; }
+  @media (min-width: 640px) { .price-row { grid-template-columns: 1fr 1fr; } }
+  .lead-form { margin-top: 14px; display: grid; gap: 10px; position: relative; }
+  .lead-form input[type="email"] {
+    width: 100%; font: inherit; letter-spacing: normal; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 12px; min-height: 52px;
+  }
+  .lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-msg { display: none; margin: 0; padding: 12px 14px; border-radius: 10px; font-weight: 700; }
+  .form-msg.show { display: block; }
+  .form-msg.bad { border: 2px solid var(--crimson); background: #FFF1F2; color: var(--crimson-dark); }
+  .form-msg.ok { border: 2px solid #1F7A3A; background: #E6F4EA; color: #14532D; }
+  footer a { color: var(--ink); font-weight: 700; }
+  footer { margin-top: 36px; font-size: 14px; color: var(--muted); text-align: center; }
+  @media (min-width: 640px) {
+    h1 { font-size: 42px; }
+    .btns { grid-template-columns: 1fr 1fr; }
+    .wrap { padding-top: 32px; }
+  }
+
+  .letter-open {
+    display: block; width: 100%; margin: 16px 0 0; min-height: 56px;
+    background: #111; color: #fff; border: 2px solid #111; border-radius: 12px;
+    font: inherit; font-weight: 900; font-size: 17px; cursor: pointer; letter-spacing: normal; padding: 12px 14px;
+  }
+  .letter-open.top { margin: 14px 0 0; background: #fff; color: #111; }
+  .overlay {
+    display: none; position: fixed; inset: 0; background: rgba(10,10,10,0.72);
+    z-index: 50; padding: 12px; overflow: auto;
+  }
+  .overlay.show { display: block; }
+  .viewer {
+    max-width: 680px; margin: 8px auto 24px; background: #fffdf8; color: #141414;
+    border: 2px solid #111; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    padding: 16px 14px 20px;
+  }
+  .viewer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .viewer h2 { font-size: 20px; margin: 0; }
+  .close {
+    flex: 0 0 auto; min-height: 48px; min-width: 88px; background: #111; color: #fff;
+    border: 0; border-radius: 10px; font: inherit; font-weight: 800; cursor: pointer; letter-spacing: normal;
+  }
+  .sample-label { margin: 10px 0 12px; font-size: 14px; color: #333; font-weight: 600; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    min-height: 52px; border: 2px solid #111; border-radius: 10px; background: #fff; color: #111;
+    font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; letter-spacing: normal; padding: 8px;
+  }
+  .tab[aria-selected="true"] { background: #111; color: #fff; }
+  .paper { background: #fff; border: 1px solid #d9d4c8; padding: 16px 14px; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.55; }
+  .paper p { margin: 0 0 10px; }
+  .paper .subj { font-weight: 700; }
+  .redact {
+    display: inline-block; background: #111; color: #fff; padding: 0 7px; border-radius: 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: normal; line-height: 1.5;
+  }
+
+  .outcome {
+    margin: 0 0 14px; padding: 12px 14px; border: 2px solid #111; border-radius: 10px;
+    background: #fff8d6; color: #141414; letter-spacing: normal;
+  }
+  .outcome b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .outcome span { display: block; font-size: 15px; line-height: 1.45; margin: 3px 0; }
+  .outcome mark { background: #ffe14a; color: #111; font-weight: 900; padding: 0 4px; }
+  .outcome[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><a href="/"><img src="/assets/collision-closer-logo.png" width="42" height="42" alt="The Collision Closer"><span>The Collision Closer <small>Shop headache check</small></span></a></div>
+
+  <h1>Do you want to learn AI, or do you simply want the <span class="hl">results?</span></h1>
+  <p class="sub">See if the results you are looking for can be solved simply by AI. Check every headache you want gone and get your answer in 60 seconds.</p>
+
+  <div class="steps" aria-hidden="true">
+    <div><b>1</b><span>Check your headaches</span></div>
+    <div><b>2</b><span>See your scorecard</span></div>
+    <div><b>3</b><span>Pick your path</span></div>
+  </div>
+
+  <button class="letter-open top" id="letterTop" type="button">Click to see a real letter (customer info redacted)</button>
+
+  <section aria-labelledby="h-check">
+    <h2 id="h-check">Check every headache you want gone</h2>
+    <p class="hint">Tap as many as fit. There is no wrong answer.</p>
+    <div class="grid" id="grid"></div>
+    <p class="count" id="count" aria-live="polite">0 checked</p>
+    <p class="err" id="err" role="alert">Check at least one headache so we can show you your answer.</p>
+  </section>
+
+  <section class="qual" aria-labelledby="h-qual">
+    <h2 id="h-qual" style="margin-bottom:0">Two quick questions (optional)</h2>
+    <div>
+      <label class="lbl" for="rev">What is your business's approximate annual revenue?</label>
+      <select id="rev">
+        <option value="">Select</option>
+        <option>Under $500K</option>
+        <option>$500K to $1M</option>
+        <option>$1M to $3M</option>
+        <option>$3M to $10M</option>
+        <option>$10M+</option>
+      </select>
+    </div>
+    <div>
+      <label class="lbl" for="other">Anything else you want fixed?</label>
+      <textarea id="other" maxlength="400" placeholder="Type it in your own words"></textarea>
+    </div>
+  </section>
+
+  <button class="go" id="go" type="button">Show me my answer</button>
+
+  <section class="score" id="score" aria-labelledby="h-score" aria-live="polite">
+    <div class="card">
+      <p class="kicker">Your AI Results Scorecard</p>
+      <h2 id="h-score">Here is what AI can take off your plate</h2>
+      <div class="stats">
+        <div><b id="s-checked">0</b><span>headaches checked</span></div>
+        <div><b id="s-ai">0</b><span>AI can take on right now</span></div>
+        <div><b id="s-hours">0</b><span>hours a week back (estimate)</span></div>
+      </div>
+      <p class="est">Hours are a rough estimate for a typical collision shop, not a promise. Your real number depends on how busy your shop is and how often each headache hits. The money lines point at bills, short pays, and charges you already see. They do not guess a dollar amount.</p>
+      <ol class="items" id="items"></ol>
+      <div class="note" id="otherNote" style="display:none"><b>You also said you want this fixed:</b><span id="otherText"></span><br>We did not score this one. It gets looked at by a person before anything is recommended.</div>
+      <p class="punch" id="punch"></p>
+      <div class="badge"><span class="shield">&#10003;</span><span>30-day money-back guarantee<small>If it does not help, you get your money back. Plain and simple.</small></span></div>
+      <p class="just1">1 job in 2027 pays for this, and the rest is yours to keep. <mark>Just 1.</mark></p>
+    </div>
+
+      <button class="letter-open" id="letterScore" type="button">Click to see a real letter (customer info redacted)</button>
+
+    <div class="split">
+      <h2>Which one are you?</h2>
+      <p class="hint">Tap either button to see what that path looks like.</p>
+      <div class="btns">
+        <button class="btn primary" id="btnDone" type="button" aria-pressed="false">I want it done and ready to go</button>
+        <button class="btn secondary" id="btnLearn" type="button" aria-pressed="false">I want to learn</button>
+      </div>
+
+      <div class="panel done" id="panelDone">
+        <p class="kicker">Done and ready to go</p>
+        <h3>Collision Closer writes the finished letter. Zero homework.</h3>
+        <p>You put in the file facts. It builds the written short-pay letter or total-loss storage notice, ready to send from your shop email. You do not start from a blank page, and you do not sit through a live call.</p>
+        <ul>
+          <li>Free on your first 3 cars. No card. No login.</li>
+          <li>Whole-shop license is $197/month or $1,970/year.</li>
+          <li>Backed by the plain 30-day money-back guarantee.</li>
+        </ul>
+        <p class="just1">1 job in 2027 pays for this, and the rest is yours to keep. <mark>Just 1.</mark></p>
+        <a class="cta primary" id="doneFree" href="https://collisioncloser.com/app/">Try it free on your first 3 cars</a>
+        <div class="price-row">
+          <a class="cta secondary" id="doneMonthly" href="https://buy.stripe.com/14A5kvbmb1JT9vF2TJ2Fa0l">Unlock Monthly ($197/mo)</a>
+          <a class="cta secondary" id="doneAnnual" href="https://buy.stripe.com/aFa28jcqf0FPbDNfGv2Fa0m">Unlock Full Year ($1,970/yr)</a>
+        </div>
+        <p class="preview"><a href="https://collisioncloser.com/">See the Collision Closer offer</a></p>
+      </div>
+
+      <div class="panel" id="panelLearn">
+        <p class="kicker">Learn it yourself</p>
+        <h3>Start with the daily Collision Closer dispatch.</h3>
+        <p>Read the plain-English daily posts and use the free tools yourself, at your own pace. No course to sit through, and no live call.</p>
+        <a class="cta primary" id="learnBlog" href="https://collisioncloser.com/blog/">Read the daily Collision Closer blog</a>
+        <a class="cta secondary" id="learnTool" href="https://collisioncloser.com/app/">Open the free letter tool</a>
+        <form class="lead-form" id="learnForm" novalidate>
+          <label class="lbl" for="learnEmail">Leave your shop email if you want it saved with this check.</label>
+          <input type="email" id="learnEmail" name="email" autocomplete="email" inputmode="email" placeholder="owner@yourshop.com">
+          <div class="hp" aria-hidden="true">
+            <label for="learnCompany">Company</label>
+            <input type="text" id="learnCompany" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="go" id="learnSubmit" type="submit" style="margin-top:0">Save my email</button>
+          <p class="form-msg" id="learnMsg" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>The Collision Closer. AI is just a tool. You stay in charge.<br><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+
+<div class="overlay" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+  <div class="viewer">
+    <div class="viewer-top">
+      <h2 id="letterTitle">Real sent shop emails</h2>
+      <button class="close" id="letterClose" type="button">Close</button>
+    </div>
+    <p class="sample-label">Real sent shop emails (customer, claim, insurer, and shop info redacted)</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabTotal" type="button" role="tab" aria-selected="true">Total-loss storage pushback</button>
+      <button class="tab" id="tabOem" type="button" role="tab" aria-selected="false">$2,612.87 supplement breakdown</button>
+    </div>
+    <div class="outcome" id="outcomeBadge">
+      <b>Real outcome, the next day</b>
+      <span>They offered $4,923.37 on a $7,555.53 bill.</span>
+      <span>After this email went out, they paid $7,553 the next day.</span>
+      <span><mark>+$2,629.84 above their offer</mark>, without having to file a complaint.</span>
+    </div>
+    <div class="paper" id="letterBody"></div>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var ITEMS = [
+    { id: "cut", t: "The adjuster hacked half my estimate off again, and I'm too beat at the end of the day to fight them on it.", d: "I look at my estimate and see lines crossed out that I know belong on there.",
+      ai: "part", lo: 2, hi: 4,
+      changes: "AI drafts the reply that walks through each line the adjuster cut, with the reason it belongs on the estimate. You read it, fix anything you want, and send it yourself.",
+      stops: "Sitting down beat at the end of the day and starting a fight letter from a blank page.",
+      money: "The lines that got cut are money already written on your estimate. We do not guess a dollar amount here.",
+      kit: "Estimate fight-back letter, drafted from the lines the adjuster cut",
+      learn: "How to write the reply when an adjuster cuts your estimate" },
+    { id: "total", t: "A totaled car sat taking up space in my lot for three weeks, and then they fought me over the teardown and storage bill.", d: "It takes up a spot I need, and then the bill turns into an argument.",
+      ai: "part", lo: 1, hi: 2,
+      changes: "AI drafts the teardown and storage bill explanation and the follow-up, using the dates the car actually sat on your lot. You check it and send it.",
+      stops: "Writing the teardown and storage fight from scratch after the car already sat there for weeks.",
+      money: "This is the teardown and storage bill you are already holding. We do not guess a dollar amount here.",
+      kit: "Total loss teardown and storage bill letter, plus the follow-up",
+      learn: "How to write up a teardown and storage bill so it is hard to argue with" },
+    { id: "walked", t: "My estimator handed a customer a sheet of paper, let them say 'I'll think about it,' and we never saw the car again.", d: "They walked out with the paper in their hand.",
+      ai: "full", lo: 1, hi: 3,
+      changes: "A short follow-up text or email goes out after the customer says they will think about it, so the estimate does not just walk out the door.",
+      stops: "Handing over a sheet of paper and never hearing from that customer again.",
+      money: "Every estimate that walks out is a job you wrote up and never got. We do not guess a dollar amount here.",
+      kit: "Estimate follow-up texts and emails for customers who say they will think about it",
+      learn: "How to follow up on an estimate without sounding pushy" },
+    { id: "short", t: "I fixed the car right, followed OEM procedures, and the insurance company still short-paid my supplement.", d: "The supplement comes back short, even when the work was done right.",
+      ai: "part", lo: 1, hi: 3,
+      changes: "AI drafts the supplement reply that points back to the OEM procedures you followed and the lines that came up short. You review it and send it.",
+      stops: "Rewriting the same supplement fight after the payment comes back short.",
+      money: "A short-paid supplement is money missing from what you billed. We do not guess a dollar amount here.",
+      kit: "Short-paid supplement reply, drafted from your supplement and the OEM procedures",
+      learn: "How to answer a short-paid supplement and point back to the OEM procedures" },
+    { id: "bay", t: "I'm waiting weeks for supplement approvals while a half-torn-down car sits blocking one of my bays.", d: "The car just sits there, torn down, while I wait.",
+      ai: "part", lo: 1, hi: 3,
+      changes: "Follow-up notes on the open supplement go out on a schedule, so you are not the only one keeping track of the car in the bay. The approval still comes from the insurance company.",
+      stops: "Walking past a half-torn-down car blocking a bay while you wait on an approval.",
+      money: "A blocked bay is space you cannot use for the next job. We do not guess a dollar amount here.",
+      kit: "Supplement approval follow-up schedule and messages",
+      learn: "How to set up follow-ups on supplements that are stuck waiting" },
+    { id: "checks", t: "I'm still chasing insurance checks and deductibles myself because nobody else stays on top of them.", d: "If I don't chase it, it sits.",
+      ai: "full", lo: 1, hi: 3,
+      changes: "Reminders for insurance checks and deductibles go out on a schedule, written in your voice, so the chase is not only on you.",
+      stops: "Being the only one who stays on top of checks and deductibles.",
+      money: "These are checks and deductibles you are already waiting to collect. We do not guess a dollar amount here.",
+      kit: "Check and deductible reminder scripts and schedule",
+      learn: "How to set up reminders for insurance checks and deductibles" },
+    { id: "calls", t: "I walk in Monday morning to voicemails from Saturday, call them back, and half of them ghost me.", d: "Weekends and holidays, the phone rings and nobody is there to pick it up.",
+      ai: "full", lo: 1, hi: 3,
+      changes: "Every missed call gets an instant text back with a link to send photos or details, so the person who called hears from you right away.",
+      stops: "Walking in Monday to Saturday voicemails, calling them back, and getting ghosted.",
+      money: "",
+      kit: "Missed-call instant text-back, already written and switched on",
+      learn: "How to set up a missed-call text-back yourself" },
+    { id: "questions", t: "My estimators and techs ask me the same questions all day, so I can't get five minutes to myself.", d: "I answer it, turn around, and somebody asks me again.",
+      ai: "full", lo: 2, hi: 4,
+      changes: "Your answers get written down once in one simple guide, and AI helps your estimators and techs find the right answer fast.",
+      stops: "Answering the same questions all day when you are trying to get something done.",
+      money: "",
+      kit: "Your shop answer guide, built from your own answers",
+      learn: "How to turn what lives in your head into a shop answer guide" },
+    { id: "away", t: "I can't even leave the shop for four days without my phone blowing up.", d: "I'm supposed to be off, and I'm still answering from wherever I am.",
+      ai: "part", lo: 2, hi: 4,
+      changes: "The repeat work gets handed to simple systems: missed calls get a text back, staff questions get answered from your guide, and follow-ups go out. You still make the big calls, but fewer things need you.",
+      stops: "Your phone blowing up every time you step away from the shop.",
+      money: "",
+      kit: "Time Off setup: missed calls, staff answers, and follow-ups handled while you are gone",
+      learn: "How to find what blows up your phone when you leave and hand it to a system" },
+    { id: "subs", t: "I spend money every month on shop software or consultants some guru recommended and have no clue what half of it even does.", d: "The charges keep hitting my card every month.",
+      ai: "part", lo: 0.5, hi: 1,
+      changes: "AI helps list every subscription and consultant charge, spot the ones that overlap, and show which jobs one simple tool could cover. You decide what to cancel.",
+      stops: "Paying every month for software or consultants you have no clue what half of it does.",
+      money: "These are charges you already see on your card every month. We do not guess a dollar amount here.",
+      kit: "Software and consultant cleanup: a full list, the overlaps, and what to cut",
+      learn: "How to go through your software and consultant charges and cut the ones you do not use" }
+  ];
+
+  var grid = document.getElementById("grid");
+  var checked = {};
+
+  ITEMS.forEach(function (it) {
+    var lab = document.createElement("label");
+    lab.className = "opt";
+    lab.setAttribute("for", "c-" + it.id);
+    var inp = document.createElement("input");
+    inp.type = "checkbox";
+    inp.id = "c-" + it.id;
+    inp.value = it.id;
+    var box = document.createElement("span");
+    box.className = "box";
+    box.setAttribute("aria-hidden", "true");
+    var txt = document.createElement("span");
+    var t = document.createElement("span");
+    t.className = "t";
+    t.textContent = it.t;
+    var d = document.createElement("span");
+    d.className = "d";
+    d.textContent = it.d;
+    txt.appendChild(t);
+    txt.appendChild(d);
+    lab.appendChild(inp);
+    lab.appendChild(box);
+    lab.appendChild(txt);
+    grid.appendChild(lab);
+    inp.addEventListener("change", function () {
+      checked[it.id] = inp.checked;
+      lab.className = inp.checked ? "opt on" : "opt";
+      updateCount();
+      if (countChecked() > 0) document.getElementById("err").className = "err";
+      if (document.getElementById("score").className.indexOf("show") >= 0 && countChecked() > 0) renderScore(false);
+    });
+  });
+
+  function countChecked() {
+    return ITEMS.filter(function (it) { return checked[it.id]; }).length;
+  }
+  function updateCount() {
+    var n = countChecked();
+    document.getElementById("count").textContent = n + " checked";
+  }
+  function fmt(n) {
+    return (Math.round(n * 2) / 2).toString();
+  }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
+  function renderScore(scroll) {
+    var picked = ITEMS.filter(function (it) { return checked[it.id]; });
+    var full = picked.filter(function (it) { return it.ai === "full"; }).length;
+    var part = picked.length - full;
+    var lo = 0, hi = 0;
+    picked.forEach(function (it) { lo += it.lo; hi += it.hi; });
+
+    document.getElementById("s-checked").textContent = String(picked.length);
+    document.getElementById("s-ai").textContent = full + " of " + picked.length;
+    document.getElementById("s-hours").textContent = fmt(lo) + " to " + fmt(hi);
+
+    var ol = document.getElementById("items");
+    ol.innerHTML = "";
+    var kit = document.getElementById("kitList");
+    var learn = document.getElementById("learnList");
+    if (kit) kit.innerHTML = "";
+    if (learn) learn.innerHTML = "";
+    picked.forEach(function (it) {
+      var li = document.createElement("li");
+      var h = document.createElement("h3");
+      h.textContent = it.t;
+      li.appendChild(h);
+      var r1 = document.createElement("p");
+      r1.className = "row";
+      r1.innerHTML = "<b>What changes:</b> ";
+      r1.appendChild(document.createTextNode(it.changes));
+      var r2 = document.createElement("p");
+      r2.className = "row";
+      r2.innerHTML = "<b>What stops landing on your desk:</b> ";
+      r2.appendChild(document.createTextNode(it.stops));
+      var r3 = document.createElement("p");
+      r3.className = "row";
+      r3.innerHTML = "<b>Time back:</b> ";
+      r3.appendChild(document.createTextNode("about " + fmt(it.lo) + " to " + fmt(it.hi) + " hours a week (estimate)"));
+      li.appendChild(r1); li.appendChild(r2); li.appendChild(r3);
+      if (it.money) {
+        var r4 = document.createElement("p");
+        r4.className = "row";
+        r4.innerHTML = "<b>Money:</b> ";
+        r4.appendChild(document.createTextNode(it.money));
+        li.appendChild(r4);
+      }
+      var tag = document.createElement("span");
+      tag.className = it.ai === "full" ? "tag" : "tag part";
+      tag.textContent = it.ai === "full" ? "AI can take this on right now" : "AI handles a big part, a person finishes it";
+      li.appendChild(tag);
+      ol.appendChild(li);
+
+      if (kit) {
+        var k = document.createElement("li");
+        k.innerHTML = "<b></b>";
+        k.firstChild.textContent = it.kit;
+        k.appendChild(document.createTextNode("For: " + it.t));
+        kit.appendChild(k);
+      }
+      if (learn) {
+        var l = document.createElement("li");
+        l.innerHTML = "<b></b>";
+        l.firstChild.textContent = it.learn;
+        l.appendChild(document.createTextNode("For: " + it.t));
+        learn.appendChild(l);
+      }
+    });
+
+    var other = document.getElementById("other").value.trim();
+    var note = document.getElementById("otherNote");
+    if (other) {
+      note.style.display = "block";
+      document.getElementById("otherText").textContent = other;
+    } else {
+      note.style.display = "none";
+    }
+
+    var punch = document.getElementById("punch");
+    punch.innerHTML = "";
+    var s1 = document.createTextNode("You checked " + plural(picked.length, "headache") + ". AI can take on " + full + " of them right now");
+    punch.appendChild(s1);
+    if (part > 0) punch.appendChild(document.createTextNode(", and " + part + " more " + (part === 1 ? "gets" : "get") + " a big head start from AI"));
+    punch.appendChild(document.createTextNode(". That is an estimated "));
+    var m = document.createElement("mark");
+    m.textContent = fmt(lo) + " to " + fmt(hi) + " hours a week";
+    punch.appendChild(m);
+    punch.appendChild(document.createTextNode(" back in your life. The only question left is whether you want it done and ready to go, or you want to learn."));
+    punch.appendChild(document.createElement("br"));
+
+    var rev = document.getElementById("rev").value;
+    if (rev) {
+      var rs = document.createElement("span");
+      rs.style.fontWeight = "600";
+      rs.style.fontSize = "15px";
+      rs.textContent = "Revenue picked: " + rev + ". Your answer above does not change with revenue. It only helps us size the setup.";
+      punch.appendChild(rs);
+    }
+
+    var score = document.getElementById("score");
+    score.className = "score show";
+    if (scroll) score.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("go").addEventListener("click", function () {
+    if (countChecked() === 0) {
+      var err = document.getElementById("err");
+      err.className = "err show";
+      document.getElementById("grid").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    document.getElementById("err").className = "err";
+    renderScore(true);
+  });
+
+  function showPath(which) {
+    var done = which === "done";
+    document.getElementById("panelDone").className = done ? "panel done show" : "panel done";
+    document.getElementById("panelLearn").className = done ? "panel" : "panel show";
+    document.getElementById("btnDone").setAttribute("aria-pressed", done ? "true" : "false");
+    document.getElementById("btnLearn").setAttribute("aria-pressed", done ? "false" : "true");
+    var p = document.getElementById(done ? "panelDone" : "panelLearn");
+    p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  document.getElementById("btnDone").addEventListener("click", function () { showPath("done"); });
+  document.getElementById("btnLearn").addEventListener("click", function () { showPath("learn"); });
+})();
+</script>
+
+<script>
+(function () {
+  var R = '<span class="redact">[REDACTED]</span>';
+  var TOTAL = [
+    '<p>Sent Dec 8, 2026, 11:22 AM ET</p>',
+    '<p>Subject: RE: ' + R + ', ' + R + ' (VIN ' + R + '), Claim ' + R + '</p>',
+    '<p>&nbsp;</p>',
+    '<p>Hi ' + R + ',</p>',
+    '<p>&nbsp;</p>',
+    '<p>Thank you for your email. We can\'t accept $100 per day.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Storage is the price of the bay, not the value of the car. A bay holds a ' + R + ' at the same cost it holds a new vehicle, and while this car sits in it, the bay can\'t be used for paying repair work. The vehicle\'s age or valuation doesn\'t change that. Your company has already set the precedent: on claim ' + R + ', an older vehicle, you paid our storage at our posted rate. We expect the same here.</p>',
+    '<p>&nbsp;</p>',
+    '<p>The timeline on this claim:</p>',
+    '<p>- 11/6: Vehicle towed in and stored.</p>',
+    '<p>- 11/23: Vehicle emptied by the owner and released.</p>',
+    '<p>- 12/7: First call from ' + R + ' to arrange pickup.</p>',
+    '<p>&nbsp;</p>',
+    '<p>The vehicle sat here 14 days after release before anyone called to pick it up. Those days weren\'t caused by our shop or by ' + R + '. Our storage terms are posted as ' + R + ' law requires (' + R + '), and they\'re on the authorization the customer signed. A photo of our posted sign is attached.</p>',
+    '<p>&nbsp;</p>',
+    '<p>We\'ve always worked professionally with your company and we\'d like to keep it that way. If this isn\'t resolved at the full $7,555.53, we will file the complaint below with the ' + R + ' Insurance Department, Consumer Affairs Division.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Since ' + R + ' is handling this on behalf of ' + R + ', I\'ve copied the ' + R + ' appraiser, ' + R + ', on this claim. Please also provide your ' + R + ' appraiser license number for our file, per ' + R + '.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Once payment is issued in full, we\'ll release the vehicle to ' + R + ' the same day.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Thank you,</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+    '<p>&nbsp;</p>',
+    '<p>' + R + ' INSURANCE DEPARTMENT, CONSUMER AFFAIRS DIVISION</p>',
+    '<p>Complaint (DRAFT, to be filed if not resolved)</p>',
+    '<p>&nbsp;</p>',
+    '<p>Complainant: ' + R + ', ' + R + ', ' + R + '</p>',
+    '<p>Complainant type: Licensed repair shop / storage facility (bailee)</p>',
+    '<p>Insurance company: ' + R + ' (appraiser ' + R + ')</p>',
+    '<p>Appraisal / storage vendor: ' + R + ' (' + R + '; ' + R + ')</p>',
+    '<p>Claim number: ' + R + '</p>',
+    '<p>Claimant / vehicle owner: ' + R + '</p>',
+    '<p>Vehicle: ' + R + ', VIN ' + R + '</p>',
+    '<p>Type of claim: Auto physical damage, total loss</p>',
+    '<p>Amount in dispute: $2,632.16 ($7,555.53 billed, $4,923.37 offered)</p>',
+    '<p>&nbsp;</p>',
+    '<p>Description of complaint:</p>',
+    '<p>The vehicle was towed to our facility on 11/6/2026 and stored under our posted storage terms (' + R + '), which the customer authorized in writing. The owner emptied and released the vehicle on 11/23/2026. The insurer\'s salvage vendor, ' + R + ', did not contact us to arrange pickup until 12/7/2026, 14 days after release. On 12/8/2026 the insurer\'s vendor, ' + R + ', offered to pay storage at $100 per day, below our posted rate, citing the vehicle\'s valuation. Storage charges reflect the use of the bay, not the value of the vehicle. The delay in pickup was on the insurer\'s side. The same insurer previously paid our posted storage rate in full on claim ' + R + ', also an older vehicle, establishing that our rate has been accepted as reasonable.</p>',
+    '<p>&nbsp;</p>',
+    '<p>We believe this may fall under ' + R + ', failing to act with reasonable promptness upon communications with respect to claims, and (F), not attempting in good faith to effectuate prompt, fair and equitable settlements where liability is reasonably clear.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Resolution requested: Payment of the full $7,555.53 storage, towing and related charges, and prompt pickup of the vehicle.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Attachments: posted storage sign photo, signed customer authorization, itemized invoice, ' + R + ' email of 12/8/2026, timeline notes.</p>',
+  ].join("");
+  var OEM = [
+    '<p>Sent Dec 8, 2026, 10:08 AM ET</p>',
+    '<p>Subject: Supplement Request - ' + R + ' - ' + R + ' Claim ' + R + ' - ' + R + '</p>',
+    '<p>&nbsp;</p>',
+    '<p>' + R + ',</p>',
+    '<p>&nbsp;</p>',
+    '<p>Here\'s the full supplement on the ' + R + ', on top of ' + R + ' Supplement of Record 2 (' + R + ', 12/1/2026, lines 1 to 63). Please send it to ' + R + ' supplements with the attached photos and the ' + R + ' ADAS estimate, and ask them to pay the shop directly. Check the new items against CCC first and adjust any hours to the database times.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Vehicle: ' + R + ', VIN ' + R + '</p>',
+    '<p>Owner: ' + R + '</p>',
+    '<p>' + R + ' Claim: ' + R + '</p>',
+    '<p>Appraiser: ' + R + ', ' + R + ', ' + R + '</p>',
+    '<p>Rates: body and paint $60/hr, paint supplies $39/hr, tax ' + R + '</p>',
+    '<p>&nbsp;</p>',
+    '<p>A. ADDITIONAL TIME ON LINES ALREADY WRITTEN (body)</p>',
+    '<p>Line 17, LT quarter section: add 7.0. The cut ran through the sail panel and down to the rocker (see photos).</p>',
+    '<p>Line 24, LT outer wheelhouse: add 2.0. Hidden damage found after the outer quarter came off.</p>',
+    '<p>Line 57, pull: add 2.0. The pull took longer than the time written.</p>',
+    '<p>Line 9, LT door shell repair: add 5.0. The door took longer than the 2.0 written.</p>',
+    '<p>Subtotal: 16.0 hrs</p>',
+    '<p>&nbsp;</p>',
+    '<p>B. NOT ON THE ESTIMATE (body)</p>',
+    '<p>R&amp;I rear seat cushion and back: 0.5. Line 20 assumes the seat is out, but no line pays for it.</p>',
+    '<p>R&amp;I LT quarter trim and C-pillar trim: 0.8. Line 20 assumes these are out too, with no line paying for them.</p>',
+    '<p>R&amp;I fuel door and filler housing: 0.4. They\'re mounted in the sectioned quarter.</p>',
+    '<p>R&amp;I LT trunk weatherstrip: 0.2. Required to replace the quarter at the trunk flange.</p>',
+    '<p>Replace NVH and structural foam in the sail, C-pillar and rocker: 1.0. The foam is torn out at every cut line, and OEM procedure says to restore it.</p>',
+    '<p>Additional corrosion protection: 0.5. Line 49 allows only 0.2 hr and $10 for a full section.</p>',
+    '<p>Subtotal: 3.4 hrs</p>',
+    '<p>&nbsp;</p>',
+    '<p>C. PAINT NOT ON THE ESTIMATE</p>',
+    '<p>Refinish LT quarter jamb and door opening: 0.5. The jamb side of the new section is bare metal.</p>',
+    '<p>Tint color: 0.5. Pitch Black has to be tinted to blend into the door and roof.</p>',
+    '<p>Mask openings with the back and quarter glass out: 0.5. Line 51 only covers the car.</p>',
+    '<p>Subtotal: 1.5 hrs</p>',
+    '<p>&nbsp;</p>',
+    '<p>LABOR TOTALS</p>',
+    '<p>Body 19.4 hrs x $60 = $1,164.00</p>',
+    '<p>Paint 1.5 hrs x $60 = $90.00</p>',
+    '<p>Paint supplies 1.5 hrs x $39 = $58.50</p>',
+    '<p>Tax at ' + R + ' = $83.34</p>',
+    '<p>Labor with tax: $1,395.84</p>',
+    '<p>&nbsp;</p>',
+    '<p>D. SUBLET AND ADAS (net of what ' + R + ' already paid)</p>',
+    '<p>' + R + ' ' + R + ', 12/8/2026: pre-collision radar calibration $490, postscan $199, plus supplies, fees and tax, $746.11. Less the $130.00 post scan paid on line 46. Net $616.11.</p>',
+    '<p>' + R + ' ' + R + ': alignment, ACC calibration, R&amp;I wheel, $295.92. Less the $99.00 alignment paid on line 53. Net $196.92.</p>',
+    '<p>' + R + ' ' + R + ': pre-repair scan $199.00. Less the $65.00 pre scan paid on line 45. Net $134.00.</p>',
+    '<p>' + R + ' ' + R + ': R&amp;I back glass, R&amp;I LH quarter glass and molding, $300.00. Less the $30.00 paid for 0.5 hr of quarter glass R&amp;I on line 20. Net $270.00.</p>',
+    '<p>Sublet and ADAS subtotal: $1,217.03</p>',
+    '<p>&nbsp;</p>',
+    '<p>TOTAL SUPPLEMENT REQUESTED: $2,612.87</p>',
+    '<p>&nbsp;</p>',
+    '<p>The foam, cavity wax and weld-through primer will be billed at invoice cost once that invoice is pulled. The ' + R + ' and ' + R + ' invoices and the Autel scan report are in the job folder.</p>',
+    '<p>&nbsp;</p>',
+    '<p>Thanks,</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+    '<p>' + R + '</p>',
+  ].join("");
+
+  var overlay = document.getElementById("letterOverlay");
+  var body = document.getElementById("letterBody");
+  var tabTotal = document.getElementById("tabTotal");
+  var tabOem = document.getElementById("tabOem");
+  var lastFocus = null;
+
+  function showLetter(which) {
+    var total = which !== "oem";
+    body.innerHTML = total ? TOTAL : OEM;
+    document.getElementById("outcomeBadge").hidden = !total;
+    tabTotal.setAttribute("aria-selected", total ? "true" : "false");
+    tabOem.setAttribute("aria-selected", total ? "false" : "true");
+  }
+  function openLetter() {
+    lastFocus = document.activeElement;
+    showLetter("total");
+    overlay.hidden = false;
+    overlay.className = "overlay show";
+    document.getElementById("letterClose").focus();
+  }
+  function closeLetter() {
+    overlay.className = "overlay";
+    overlay.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("letterTop").addEventListener("click", openLetter);
+  document.getElementById("letterScore").addEventListener("click", openLetter);
+  document.getElementById("letterClose").addEventListener("click", closeLetter);
+  tabTotal.addEventListener("click", function () { showLetter("total"); });
+  tabOem.addEventListener("click", function () { showLetter("oem"); });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeLetter(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.className.indexOf("show") >= 0) closeLetter(); });
+})();
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById("learnForm");
+  var email = document.getElementById("learnEmail");
+  var msg = document.getElementById("learnMsg");
+  var honey = document.getElementById("learnCompany");
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setMsg(kind, text) {
+    msg.className = "form-msg show " + kind;
+    msg.textContent = text;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = (email.value || "").trim();
+    if (!value) {
+      setMsg("bad", "Enter your shop email so we can save it.");
+      email.focus();
+      return;
+    }
+    if (!re.test(value)) {
+      setMsg("bad", "Enter a valid email address.");
+      email.focus();
+      return;
+    }
+    if (honey && honey.value) {
+      setMsg("ok", "Your email is saved. Start with the daily blog while you are here.");
+      return;
+    }
+    var btn = document.getElementById("learnSubmit");
+    btn.disabled = true;
+    fetch("https://collision-closer-api.joeperrone.workers.dev/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: value, source: "collisioncloser-check-learn" })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: res.ok && data && data.ok, error: data && data.error };
+      });
+    }).then(function (result) {
+      btn.disabled = false;
+      if (!result.ok) {
+        setMsg("bad", result.error || "That email could not be saved. Check it and try again, or open the daily blog.");
+        return;
+      }
+      setMsg("ok", "Your email is saved. Start with the daily blog while you are here.");
+    }).catch(function () {
+      btn.disabled = false;
+      setMsg("bad", "That email could not be saved right now. Open the daily blog, or try again in a minute.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
