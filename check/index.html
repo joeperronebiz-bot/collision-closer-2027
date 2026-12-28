@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do you want to learn AI, or do you simply want the results? | The Collision Closer</title>
+<title>Stop eating unpaid storage, short-pays, and missed supplements. | The Collision Closer</title>
 <link rel="canonical" href="https://collisioncloser.com/check/">
 <link rel="icon" href="/assets/collision-closer-logo.png">
-<meta name="description" content="Do you want to learn AI, or do you simply want the results? Check every headache you want gone and get your answer in 60 seconds.">
+<meta name="description" content="One email turned a $4,923.37 total-loss offer into $7,553 paid the next day. Check every headache hitting your shop right now, and see the real redacted letters before you spend a dime.">
 <style>
   :root {
     --cream: #F7F5F0;
@@ -162,7 +162,9 @@
     background: #111; color: #fff; border: 2px solid #111; border-radius: 12px;
     font: inherit; font-weight: 900; font-size: 17px; cursor: pointer; letter-spacing: normal; padding: 12px 14px;
   }
-  .letter-open.top { margin: 14px 0 0; background: #fff; color: #111; }
+  .letter-open.top { margin: 0 0 22px; background: #111; color: #fff; border-color: #111; box-shadow: 0 3px 0 #C81E2B; }
+  .eyebrow { margin: 0 0 8px; font-weight: 900; font-size: 14px; color: var(--crimson); letter-spacing: normal; }
+  .steps { margin-top: 0; }
   .overlay {
     display: none; position: fixed; inset: 0; background: rgba(10,10,10,0.72);
     z-index: 50; padding: 12px; overflow: auto;
@@ -209,16 +211,17 @@
 <main class="wrap">
   <div class="brand"><a href="/"><img src="/assets/collision-closer-logo.png" width="42" height="42" alt="The Collision Closer"><span>The Collision Closer <small>Shop headache check</small></span></a></div>
 
-  <h1>Do you want to learn AI, or do you simply want the <span class="hl">results?</span></h1>
-  <p class="sub">See if the results you are looking for can be solved simply by AI. Check every headache you want gone and get your answer in 60 seconds.</p>
+  <p class="eyebrow">THE COLLISION CLOSER</p>
+  <h1>Stop eating unpaid storage, short-pays, and <span class="hl">missed supplements.</span></h1>
+  <p class="sub">One email turned a $4,923.37 total-loss offer into $7,553 paid the next day. Check every headache hitting your shop right now, and see the real redacted letters before you spend a dime.</p>
+
+  <button class="letter-open top" id="letterTop" type="button">Click to see a real letter (customer info redacted)</button>
 
   <div class="steps" aria-hidden="true">
     <div><b>1</b><span>Check your headaches</span></div>
     <div><b>2</b><span>See your scorecard</span></div>
     <div><b>3</b><span>Pick your path</span></div>
   </div>
-
-  <button class="letter-open top" id="letterTop" type="button">Click to see a real letter (customer info redacted)</button>
 
   <section aria-labelledby="h-check">
     <h2 id="h-check">Check every headache you want gone</h2>
@@ -251,11 +254,11 @@
 
   <section class="score" id="score" aria-labelledby="h-score" aria-live="polite">
     <div class="card">
-      <p class="kicker">Your AI Results Scorecard</p>
-      <h2 id="h-score">Here is what AI can take off your plate</h2>
+      <p class="kicker">Your Shop Money Scorecard</p>
+      <h2 id="h-score">Here is what can come off your plate, and off your books</h2>
       <div class="stats">
         <div><b id="s-checked">0</b><span>headaches checked</span></div>
-        <div><b id="s-ai">0</b><span>AI can take on right now</span></div>
+        <div><b id="s-ready">0</b><span>can be handled with a finished letter or follow-up</span></div>
         <div><b id="s-hours">0</b><span>hours a week back (estimate)</span></div>
       </div>
       <p class="est">Hours are a rough estimate for a typical collision shop, not a promise. Your real number depends on how busy your shop is and how often each headache hits. The money lines point at bills, short pays, and charges you already see. They do not guess a dollar amount.</p>
@@ -314,7 +317,7 @@
     </div>
   </section>
 
-  <footer>The Collision Closer. AI is just a tool. You stay in charge.<br><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
+  <footer>The Collision Closer. Finished letters, ready to send. You stay in charge.<br><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
 </main>
 
 <div class="overlay" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
@@ -343,71 +346,71 @@
 (function () {
   var ITEMS = [
     { id: "cut", t: "The adjuster hacked half my estimate off again, and I'm too beat at the end of the day to fight them on it.", d: "I look at my estimate and see lines crossed out that I know belong on there.",
-      ai: "part", lo: 2, hi: 4,
-      changes: "AI drafts the reply that walks through each line the adjuster cut, with the reason it belongs on the estimate. You read it, fix anything you want, and send it yourself.",
+      kind: "part", lo: 2, hi: 4,
+      changes: "A finished reply walks through each line the adjuster cut, with the reason it belongs on the estimate. You read it, fix anything you want, and send it yourself.",
       stops: "Sitting down beat at the end of the day and starting a fight letter from a blank page.",
       money: "The lines that got cut are money already written on your estimate. We do not guess a dollar amount here.",
       kit: "Estimate fight-back letter, drafted from the lines the adjuster cut",
       learn: "How to write the reply when an adjuster cuts your estimate" },
     { id: "total", t: "A totaled car sat taking up space in my lot for three weeks, and then they fought me over the teardown and storage bill.", d: "It takes up a spot I need, and then the bill turns into an argument.",
-      ai: "part", lo: 1, hi: 2,
-      changes: "AI drafts the teardown and storage bill explanation and the follow-up, using the dates the car actually sat on your lot. You check it and send it.",
+      kind: "part", lo: 1, hi: 2,
+      changes: "A finished teardown and storage bill letter and the follow-up get written from the dates the car actually sat on your lot. You check it and send it.",
       stops: "Writing the teardown and storage fight from scratch after the car already sat there for weeks.",
       money: "This is the teardown and storage bill you are already holding. We do not guess a dollar amount here.",
       kit: "Total loss teardown and storage bill letter, plus the follow-up",
       learn: "How to write up a teardown and storage bill so it is hard to argue with" },
     { id: "walked", t: "My estimator handed a customer a sheet of paper, let them say 'I'll think about it,' and we never saw the car again.", d: "They walked out with the paper in their hand.",
-      ai: "full", lo: 1, hi: 3,
+      kind: "full", lo: 1, hi: 3,
       changes: "A short follow-up text or email goes out after the customer says they will think about it, so the estimate does not just walk out the door.",
       stops: "Handing over a sheet of paper and never hearing from that customer again.",
       money: "Every estimate that walks out is a job you wrote up and never got. We do not guess a dollar amount here.",
       kit: "Estimate follow-up texts and emails for customers who say they will think about it",
       learn: "How to follow up on an estimate without sounding pushy" },
     { id: "short", t: "I fixed the car right, followed OEM procedures, and the insurance company still short-paid my supplement.", d: "The supplement comes back short, even when the work was done right.",
-      ai: "part", lo: 1, hi: 3,
-      changes: "AI drafts the supplement reply that points back to the OEM procedures you followed and the lines that came up short. You review it and send it.",
+      kind: "part", lo: 1, hi: 3,
+      changes: "A finished supplement reply points back to the OEM procedures you followed and the lines that came up short. You review it and send it.",
       stops: "Rewriting the same supplement fight after the payment comes back short.",
       money: "A short-paid supplement is money missing from what you billed. We do not guess a dollar amount here.",
       kit: "Short-paid supplement reply, drafted from your supplement and the OEM procedures",
       learn: "How to answer a short-paid supplement and point back to the OEM procedures" },
     { id: "bay", t: "I'm waiting weeks for supplement approvals while a half-torn-down car sits blocking one of my bays.", d: "The car just sits there, torn down, while I wait.",
-      ai: "part", lo: 1, hi: 3,
+      kind: "part", lo: 1, hi: 3,
       changes: "Follow-up notes on the open supplement go out on a schedule, so you are not the only one keeping track of the car in the bay. The approval still comes from the insurance company.",
       stops: "Walking past a half-torn-down car blocking a bay while you wait on an approval.",
       money: "A blocked bay is space you cannot use for the next job. We do not guess a dollar amount here.",
       kit: "Supplement approval follow-up schedule and messages",
       learn: "How to set up follow-ups on supplements that are stuck waiting" },
     { id: "checks", t: "I'm still chasing insurance checks and deductibles myself because nobody else stays on top of them.", d: "If I don't chase it, it sits.",
-      ai: "full", lo: 1, hi: 3,
+      kind: "full", lo: 1, hi: 3,
       changes: "Reminders for insurance checks and deductibles go out on a schedule, written in your voice, so the chase is not only on you.",
       stops: "Being the only one who stays on top of checks and deductibles.",
       money: "These are checks and deductibles you are already waiting to collect. We do not guess a dollar amount here.",
       kit: "Check and deductible reminder scripts and schedule",
       learn: "How to set up reminders for insurance checks and deductibles" },
     { id: "calls", t: "I walk in Monday morning to voicemails from Saturday, call them back, and half of them ghost me.", d: "Weekends and holidays, the phone rings and nobody is there to pick it up.",
-      ai: "full", lo: 1, hi: 3,
+      kind: "full", lo: 1, hi: 3,
       changes: "Every missed call gets an instant text back with a link to send photos or details, so the person who called hears from you right away.",
       stops: "Walking in Monday to Saturday voicemails, calling them back, and getting ghosted.",
       money: "",
       kit: "Missed-call instant text-back, already written and switched on",
       learn: "How to set up a missed-call text-back yourself" },
     { id: "questions", t: "My estimators and techs ask me the same questions all day, so I can't get five minutes to myself.", d: "I answer it, turn around, and somebody asks me again.",
-      ai: "full", lo: 2, hi: 4,
-      changes: "Your answers get written down once in one simple guide, and AI helps your estimators and techs find the right answer fast.",
+      kind: "full", lo: 2, hi: 4,
+      changes: "Your answers get written down once in one simple guide, so your estimators and techs can find the right answer fast.",
       stops: "Answering the same questions all day when you are trying to get something done.",
       money: "",
       kit: "Your shop answer guide, built from your own answers",
       learn: "How to turn what lives in your head into a shop answer guide" },
     { id: "away", t: "I can't even leave the shop for four days without my phone blowing up.", d: "I'm supposed to be off, and I'm still answering from wherever I am.",
-      ai: "part", lo: 2, hi: 4,
+      kind: "part", lo: 2, hi: 4,
       changes: "The repeat work gets handed to simple systems: missed calls get a text back, staff questions get answered from your guide, and follow-ups go out. You still make the big calls, but fewer things need you.",
       stops: "Your phone blowing up every time you step away from the shop.",
       money: "",
       kit: "Time Off setup: missed calls, staff answers, and follow-ups handled while you are gone",
       learn: "How to find what blows up your phone when you leave and hand it to a system" },
     { id: "subs", t: "I spend money every month on shop software or consultants some guru recommended and have no clue what half of it even does.", d: "The charges keep hitting my card every month.",
-      ai: "part", lo: 0.5, hi: 1,
-      changes: "AI helps list every subscription and consultant charge, spot the ones that overlap, and show which jobs one simple tool could cover. You decide what to cancel.",
+      kind: "part", lo: 0.5, hi: 1,
+      changes: "Every subscription and consultant charge gets listed, the ones that overlap get spotted, and you see which jobs one simple tool could cover. You decide what to cancel.",
       stops: "Paying every month for software or consultants you have no clue what half of it does.",
       money: "These are charges you already see on your card every month. We do not guess a dollar amount here.",
       kit: "Software and consultant cleanup: a full list, the overlaps, and what to cut",
@@ -464,13 +467,13 @@
 
   function renderScore(scroll) {
     var picked = ITEMS.filter(function (it) { return checked[it.id]; });
-    var full = picked.filter(function (it) { return it.ai === "full"; }).length;
+    var full = picked.filter(function (it) { return it.kind === "full"; }).length;
     var part = picked.length - full;
     var lo = 0, hi = 0;
     picked.forEach(function (it) { lo += it.lo; hi += it.hi; });
 
     document.getElementById("s-checked").textContent = String(picked.length);
-    document.getElementById("s-ai").textContent = full + " of " + picked.length;
+    document.getElementById("s-ready").textContent = full + " of " + picked.length;
     document.getElementById("s-hours").textContent = fmt(lo) + " to " + fmt(hi);
 
     var ol = document.getElementById("items");
@@ -505,8 +508,8 @@
         li.appendChild(r4);
       }
       var tag = document.createElement("span");
-      tag.className = it.ai === "full" ? "tag" : "tag part";
-      tag.textContent = it.ai === "full" ? "AI can take this on right now" : "AI handles a big part, a person finishes it";
+      tag.className = it.kind === "full" ? "tag" : "tag part";
+      tag.textContent = it.kind === "full" ? "A finished letter or follow-up can take this on right now" : "A finished draft gets you most of the way, and you finish it";
       li.appendChild(tag);
       ol.appendChild(li);
 
@@ -537,9 +540,9 @@
 
     var punch = document.getElementById("punch");
     punch.innerHTML = "";
-    var s1 = document.createTextNode("You checked " + plural(picked.length, "headache") + ". AI can take on " + full + " of them right now");
+    var s1 = document.createTextNode("You checked " + plural(picked.length, "headache") + ". A finished letter or follow-up can take on " + full + " of them right now");
     punch.appendChild(s1);
-    if (part > 0) punch.appendChild(document.createTextNode(", and " + part + " more " + (part === 1 ? "gets" : "get") + " a big head start from AI"));
+    if (part > 0) punch.appendChild(document.createTextNode(", and " + part + " more " + (part === 1 ? "gets" : "get") + " a big head start from a finished draft"));
     punch.appendChild(document.createTextNode(". That is an estimated "));
     var m = document.createElement("mark");
     m.textContent = fmt(lo) + " to " + fmt(hi) + " hours a week";
