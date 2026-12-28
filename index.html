@@ -242,6 +242,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   cursor:pointer;
   line-height:1.2;
 }
+.wheel-pill{max-width:100%;text-align:center}
 .wheel-pill[aria-pressed="true"]{color:var(--bone);background:var(--crsoft);border-color:var(--crline)}
 .problem-card{
   position:relative;
@@ -294,10 +295,27 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 }
 
 @media (max-width:480px){
-  .hero{padding:14px 0 28px}
+  .hero{padding:4px 0 28px}
+  .eyebrow{margin-bottom:4px}
+  .hero p.sub{margin-bottom:8px}
+  .hookline{margin-top:6px}
+  .hero-cta{margin-top:8px}
   .wheel-stage{margin-top:10px;padding:12px 12px 14px;gap:8px}
   .wheel{width:min(214px, 58vw)}
   .checkline{font-weight:700;color:var(--bone)}
+}
+@media (max-width:480px){
+  .problem-card h2{font-size:18px}
+}
+/* nav-mobile-clean */
+@media (max-width: 480px) {
+  .topbar-in { gap: 8px !important; padding: 10px 12px !important; }
+  .logo { gap: 7px !important; min-width: 0 !important; flex: 1 1 auto !important; }
+  .logo img { width: 28px !important; height: 28px !important; flex-shrink: 0 !important; }
+  .logo span { font-size: 11px !important; line-height: 1.15 !important; letter-spacing: 0.03em !important; }
+  .topbar-right { gap: 8px !important; flex-shrink: 0 !important; }
+  .nav-check { font-size: 12px !important; white-space: nowrap !important; }
+  .nav-open { font-size: 12px !important; padding: 8px 10px !important; white-space: nowrap !important; }
 }
 </style>
 </head>
@@ -316,22 +334,22 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">For Body Shop Owners Bleeding Walk-Outs &middot; And Counter Men Stuck at $55k &middot; Free on Your First 3 Cars</div>
+      <div class="eyebrow">Free on Your First 3 Cars</div>
       <h1>Tired of everyone making money but you...?</h1>
-      <p class="sub">The customer took your free estimate and drove it to the DRP shop down the road, while adjusters chop the bills on the cars you keep. Owner, you are bleeding those walk-outs. Counter man stuck at $55k, you want to stop losing cars and start closing them, and nobody taught you what to say before they leave. <b>The Collision Closer</b> puts those words in your hand: the 71-Play Sales Trainer, one 90-second play a day, with written Short-Pay and Total-Loss notices built right beside it.</p>
+      <p class="sub">Stop walk-outs, steering, and chopped repair bills.<br>71 plays, 90 seconds a day.</p>
       <p class="hookline">1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
       <p class="checkline">Built from $35M in sales over 20 years. One written notice collected $7,553.</p>
 
       <div class="cta-wrap hero-cta">
         <a class="btn-one" id="mainCtaBtn" href="/app/#training"><span id="mainCtaLabel">Stop Walk-Out Estimates Free</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-        <p class="fine" id="mainCtaFine">Free on your first 3 cars. No card. No login.</p>
+        <p class="fine" id="mainCtaFine">Short-Pay and Total-Loss notices built in.<br>Free on your first 3 cars. No card. No login.</p>
       </div>
 
       <div class="wheel-stage" id="wheel-stage">
         <div class="wheel-glow" aria-hidden="true"></div>
         <svg class="wheel-pointer" width="22" height="13" viewBox="0 0 24 14" aria-hidden="true"><polygon points="12,14 2,0 22,0" fill="#C81E2B"/></svg>
         <div class="wheel-stack">
-          <div class="wheel" id="turboWheel" role="slider" tabindex="0" aria-label="Spin the tire to pick 1 of 5 shop problems" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1. Customer Took My Free Estimate">
+          <div class="wheel" id="turboWheel" role="slider" tabindex="0" aria-label="Spin the tire to pick 1 of 5 problems" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1. Insurance steering callers away?">
             <div class="wl wl-rotor" id="layerRotor">
               <img src="/assets/wheel/layer1-rotor.png" width="768" height="768" alt="Cross-drilled steel brake rotor spinning with the wheel" draggable="false">
             </div>
@@ -340,11 +358,11 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
             </div>
             <div class="wl wl-rim" id="layerRim">
               <img src="/assets/wheel/layer3-rim-tire-pirelli-v2.png" width="768" height="768" alt="Wet-shine Pirelli-style tire with COLLISION CLOSER 2027 sidewall lettering and black 5-spoke rim" draggable="false">
-              <button class="spoke-btn" type="button" data-idx="0" aria-pressed="true" aria-label="Problem 1: Customer Took My Free Estimate" style="left:50%;top:14%"><span class="spoke-dot">1</span></button>
-              <button class="spoke-btn" type="button" data-idx="1" aria-pressed="false" aria-label="Problem 2: Insurance Cut My Bill" style="left:84.24%;top:38.87%"><span class="spoke-dot">2</span></button>
-              <button class="spoke-btn" type="button" data-idx="2" aria-pressed="false" aria-label="Problem 3: Total Loss Storage Cut" style="left:71.16%;top:79.13%"><span class="spoke-dot">3</span></button>
-              <button class="spoke-btn" type="button" data-idx="3" aria-pressed="false" aria-label="Problem 4: Adjuster Lied on Phone" style="left:28.84%;top:79.13%"><span class="spoke-dot">4</span></button>
-              <button class="spoke-btn" type="button" data-idx="4" aria-pressed="false" aria-label="Problem 5: Everyone Paid But Me!" style="left:15.76%;top:38.87%"><span class="spoke-dot">5</span></button>
+              <button class="spoke-btn" type="button" data-idx="0" aria-pressed="true" aria-label="1. Insurance steering callers away?" style="left:50%;top:14%"><span class="spoke-dot">1</span></button>
+              <button class="spoke-btn" type="button" data-idx="1" aria-pressed="false" aria-label="2. Free estimates walking out?" style="left:84.24%;top:38.87%"><span class="spoke-dot">2</span></button>
+              <button class="spoke-btn" type="button" data-idx="2" aria-pressed="false" aria-label="3. Adjusters chopping your bills?" style="left:71.16%;top:79.13%"><span class="spoke-dot">3</span></button>
+              <button class="spoke-btn" type="button" data-idx="3" aria-pressed="false" aria-label="4. Eating total-loss storage?" style="left:28.84%;top:79.13%"><span class="spoke-dot">4</span></button>
+              <button class="spoke-btn" type="button" data-idx="4" aria-pressed="false" aria-label="5. Finished cars leaving no referrals?" style="left:15.76%;top:38.87%"><span class="spoke-dot">5</span></button>
             </div>
           </div>
           <div class="wheel-floor" aria-hidden="true"></div>
@@ -352,42 +370,42 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 
         <div class="active-strip">
           <div class="active-k" id="activeK">Problem 1 of 5 &middot; Tap any spoke or spin</div>
-          <div class="active-title" id="activeTitle">Customer Took My Free Estimate</div>
+          <div class="active-title" id="activeTitle">Insurance steering callers away?</div>
         </div>
 
-        <div class="wheel-pills" role="group" aria-label="Pick 1 of the 5 shop problems">
-          <button class="wheel-pill" type="button" data-idx="0" aria-pressed="true">1. Customer Took My Free Estimate</button>
-          <button class="wheel-pill" type="button" data-idx="1" aria-pressed="false">2. Insurance Cut My Bill</button>
-          <button class="wheel-pill" type="button" data-idx="2" aria-pressed="false">3. Total Loss Storage Cut</button>
-          <button class="wheel-pill" type="button" data-idx="3" aria-pressed="false">4. Adjuster Lied on Phone</button>
-          <button class="wheel-pill" type="button" data-idx="4" aria-pressed="false">5. Everyone Paid But Me!</button>
+        <div class="wheel-pills" role="group" aria-label="Pick 1 of the 5 problems">
+          <button class="wheel-pill" type="button" data-idx="0" aria-pressed="true">1. Insurance steering callers away?</button>
+          <button class="wheel-pill" type="button" data-idx="1" aria-pressed="false">2. Free estimates walking out?</button>
+          <button class="wheel-pill" type="button" data-idx="2" aria-pressed="false">3. Adjusters chopping your bills?</button>
+          <button class="wheel-pill" type="button" data-idx="3" aria-pressed="false">4. Eating total-loss storage?</button>
+          <button class="wheel-pill" type="button" data-idx="4" aria-pressed="false">5. Finished cars leaving no referrals?</button>
         </div>
 
         <div class="problem-card" id="problemCard" aria-live="polite">
           <div class="problem-k" id="problemK">Problem 1 of 5</div>
-          <h2 id="problemTitle">Customer Took My Free Estimate</h2>
-          <p class="problem-q" id="problemQ">"Why do customers walk in with a smashed car, grab your free estimate, say 'I'll call you' or 'my insurance told me to go to their shop,' and drive straight to the DRP shop down the street?"</p>
-          <p class="problem-row"><b>The gap:</b> <span id="problemGap">You already earned that $8,000 job. The customer took the free estimate, got steered to the insurance shop, and left while the counter stood there with nothing to say. Owner, that job walked out of your shop. Counter man stuck at $55k, you are the one at that desk, and nobody taught you how to close it.</span></p>
-          <p class="problem-row"><b>The fix:</b> <span id="problemFix">The Collision Closer Sales Trainer: 6 tracks and 71 narrated plays by Eric on walk-ins, insurance steering, DRP pressure, objections, and closing. One 90-second play a day, with the written script, so your counter gets the keys before they leave the lot.</span></p>
-          <p class="problem-row problem-proof"><b>Proof:</b> <span id="problemProof">Pulled straight from $35M in sales over 20 years. Free to try. 1 job in 2027 pays for this, and the rest is yours to keep.</span></p>
+          <h2 id="problemTitle">Insurance steering callers away?</h2>
+          <p class="problem-q" id="problemQ">"My insurance said to go to their shop."</p>
+          <p class="problem-row"><b>The loss:</b> <span id="problemGap">Steering starts on the phone, before the car ever reaches your lot.</span></p>
+          <p class="problem-row"><b>The fix:</b> <span id="problemFix">71-Play Sales Trainer. Stop the steer and book the car onto your lot.</span></p>
+          <p class="problem-row problem-proof"><b>Proof:</b> <span id="problemProof">$35M in sales over 20 years.</span></p>
         </div>
       </div>
 
       <div class="steps" aria-label="How It Works in 3 Steps">
         <div class="step">
-          <div class="step-k">Step 1 &middot; Pick Your Car</div>
-          <h3>Choose the Leak Bleeding Cash</h3>
-          <p>Spin to Customer Took My Free Estimate, Insurance Cut My Bill, Total Loss Storage Cut, Adjuster Lied on Phone, or Everyone Paid But Me!</p>
+          <div class="step-k">Step 1 &middot; Pick Your Problem</div>
+          <h3>Pick Today's Problem</h3>
+          <p>Tap it on the wheel.</p>
         </div>
         <div class="step">
           <div class="step-k">Step 2 &middot; 90 Seconds</div>
-          <h3>Play Today's Counter Play</h3>
-          <p>Open The Collision Closer Sales Trainer and hear the words for the walk-in who says "I'll call you" or "my insurance told me to go somewhere else."</p>
+          <h3>Run Today's Play</h3>
+          <p>Hear the words or build the written notice.</p>
         </div>
         <div class="step">
-          <div class="step-k">Step 3 &middot; Keep the Keys</div>
+          <div class="step-k">Step 3 &middot; Get Paid</div>
           <h3>Use It on the Next Car</h3>
-          <p>Say it at the counter before they leave. If insurance cut the bill or the storage, the written Short-Pay and Total-Loss notices are right beside it.</p>
+          <p>Keep the keys. Collect what the job owes.</p>
         </div>
       </div>
     </div>
@@ -396,17 +414,17 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   <section class="sec">
     <div class="wrap">
       <h2>Built by a Shop Owner Who Got Tired of Getting Chopped</h2>
-      <p class="lead">Built by a former independent body shop owner who sold $35 million in auto body repair and got tired of watching adjusters and third-party fee auditors chop $2,600 to $8,300 off real shop bills. Here are two real anonymized founder-shop files collected in writing with zero phone haggling:</p>
+      <p class="lead">Two real shop files, collected in writing.</p>
       <div class="proof-grid">
         <div class="card">
           <div class="card-k">Founder Shop File #1</div>
           <div class="proof-num">$7,553 Collected</div>
-          <p>Billed $7,555.53 vs $4,923.37 third-party offer. Refused phone haggling, sent the written notice, and collected $7,553 in writing (+$2,630 over the offer).</p>
+          <p>Billed $7,555.53. They offered $4,923.37. The written notice collected $7,553.</p>
         </div>
         <div class="card">
           <div class="card-k">Founder Shop File #2</div>
           <div class="proof-num">$8,300 Collected</div>
-          <p>Third-party vendor pushed for phone discounts on posted storage and total-loss charges. Sent the licensed-adjuster-only written notice and collected $8,300 direct from the carrier.</p>
+          <p>Storage and total-loss charges. The written notice collected $8,300 from the carrier.</p>
         </div>
       </div>
     </div>
@@ -416,9 +434,9 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
   <section class="sec" id="included">
     <div class="wrap">
       <h2>Inside Your License</h2>
-      <p class="lead">Owner, you are sick of watching free estimates walk out the door and adjusters chop the bill on the cars you keep. Counter man stuck at $55k, you want to stop losing cars and start closing them. Every tool is listed below, starting with the 71-Play Sales Trainer. Start free before you spend a dime. 1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</p>
+      <p class="lead">Starts with the 71-Play Sales Trainer. Free before you spend a dime.</p>
       <div class="asset-grid">
-        <a class="asset asset-lead" href="/app/#training"><b>1. Stop Walk-Out Estimates: The Collision Closer 71-Play Sales Trainer</b><span>Owner, stop watching free estimates drive to the DRP shop. Counter man, get the word-for-word closing plays nobody taught you. The Collision Closer 71-Play Sales Trainer: 6 tracks, 71 narrated plays by Eric on walk-ins, insurance steering, DRP pressure, objections, and closing. One play a day, with the written script.</span></a>
+        <a class="asset asset-lead" href="/app/#training"><b>1. Stop Walk-Out Estimates: The Collision Closer 71-Play Sales Trainer</b><span>6 tracks, 71 narrated plays. One a day, with the written script.</span></a>
         <a class="asset" href="/app/?mode=2#short-pay"><b>2. Short-Pay Gap Letter</b><span>Build the written notice for a short-paid estimate. Free on your first 3 cars.</span></a>
         <a class="asset" href="/app/#total-loss"><b>3. Total Loss Storage Notice</b><span>Shut down phone haggling with the licensed-adjuster-only written notice.</span></a>
         <a class="asset" href="/app/#wins"><b>Shop Wins Wall</b><span>Real anonymized recoveries, free forever.</span></a>
@@ -447,7 +465,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
       <div class="guarantee">
         <h3>1 job in 2027 pays for this, and the rest is yours to keep. Just 1.</h3>
         <p class="lead" style="margin-bottom:10px">Plain 30-day money-back guarantee.</p>
-        <p>Run your first 3 cars completely free before you spend a dime. When you unlock the Whole-Shop License ($197/month or $1,970/year paid in full, save 2 months), you get the 71-Play Collision Closer Sales Trainer, unlimited Short-Pay notices, Total Loss notices, and the Live Shop Wins Wall on phone and office PC. If 1 job does not pay for it inside 30 days, cancel self-serve in two taps or contact support for a full refund.</p>
+        <p>First 3 cars free. Then $197/month or $1,970/year. If 1 job does not pay for it in 30 days, full refund.</p>
         <div class="guarantee-actions">
           <a class="btn-one" href="/app/#training">Stop Walk-Out Estimates Free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
@@ -482,49 +500,54 @@ footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
 (function(){
   var PROBLEMS = [
     {
-      t:"Customer Took My Free Estimate",
+      t:"Insurance steering callers away?",
+      pain:"First Ring. First Chance.",
       href:"/app/#training",
       cta:"Stop Walk-Out Estimates Free",
-      q:"Why do customers walk in with a smashed car, grab your free estimate, say 'I'll call you' or 'my insurance told me to go to their shop,' and drive straight to the DRP shop down the street?",
-      gap:"You already earned that $8,000 job. The customer took the free estimate, got steered to the insurance shop, and left while the counter stood there with nothing to say. Owner, that job walked out of your shop. Counter man stuck at $55k, you are the one at that desk, and nobody taught you how to close it.",
-      fix:"The Collision Closer fixes it with its 71-Play Sales Trainer: 6 tracks and 71 narrated plays by Eric on walk-ins, insurance steering, DRP pressure, objections, and closing. One 90-second play a day, with the written script, so your counter gets the keys before they leave the lot.",
-      proof:"Pulled straight from $35M in sales over 20 years. Free to try. 1 job in 2027 pays for this, and the rest is yours to keep."
+      q:"My insurance said to go to their shop.",
+      gap:"Steering starts on the phone, before the car ever reaches your lot.",
+      fix:"71-Play Sales Trainer. Stop the steer and book the car onto your lot.",
+      proof:"$35M in sales over 20 years."
     },
     {
-      t:"Insurance Cut My Bill",
+      t:"Free estimates walking out?",
+      pain:"Customer Took My Free Estimate",
+      href:"/app/#training",
+      cta:"Stop Walk-Out Estimates Free",
+      q:"They grab your free estimate, say they'll call you, and drive to the shop down the street.",
+      gap:"A free estimate walks out, and the keys never get signed over.",
+      fix:"71-Play Sales Trainer. Keep the keys and get the repair authorization signed.",
+      proof:"$35M in sales over 20 years."
+    },
+    {
+      t:"Adjusters chopping your bills?",
+      pain:"Insurance Cut My Bill",
       href:"/app/?mode=2#short-pay",
       cta:"Build Your Short-Pay Notice",
-      q:"Ever fix a car right, hand over the bill, and watch the insurance company chop a couple grand off it anyway?",
-      gap:"You did the work, you paid your tech, and an adjuster who never walked your floor crosses off half your lines hoping you are too tired to fight back.",
-      fix:"Run 1 car through the free letter tool in 60 seconds. It builds a clean written notice for the carrier and car owner so you are not begging for your own money on the phone.",
-      proof:"Try it free on 3 cars right now. 1 job in 2027 pays for the whole year, and the rest is yours to keep."
+      q:"Insurance chopped the bill on a car you fixed right?",
+      gap:"Short-pays, missed OEM operations, and supplements stay uncollected.",
+      fix:"Build the written Short-Pay notice and collect from the adjuster.",
+      proof:"One written notice collected $7,553."
     },
     {
-      t:"Total Loss Storage Cut",
+      t:"Eating total-loss storage?",
+      pain:"Total Loss Storage Cut",
       href:"/app/#total-loss",
       cta:"Build Your Total Loss Notice",
-      q:"How many times has some third-party outfit called trying to beat you down on a totaled car sitting in your yard?",
-      gap:"They sit on the phone trying to shave $2,500 off your posted storage rate while that wreck takes up space you could be making money on.",
-      fix:"Stop talking to them on the phone. Tap once to send the written notice that only a licensed adjuster can handle it and your posted rate keeps running until they pay in full.",
-      proof:"Two real shop files, zero phone calls: $7,553 collected on one (stopped a $2,632.16 haircut) and $8,300 paid straight by the carrier on the next."
+      q:"A totaled car sits in your yard while storage and final payment drag?",
+      gap:"Storage, teardown, admin, and tow bills come out of your pocket.",
+      fix:"Send the written Total-Loss notice. Collect in full, no phone haggling.",
+      proof:"$8,300 in storage and total-loss charges collected in writing."
     },
     {
-      t:"Adjuster Lied on Phone",
-      href:"/app/?mode=1#short-pay",
-      cta:"Lock Every Approval in Writing",
-      q:"Still burning your afternoons arguing on the phone with adjusters who magically forget everything they promised?",
-      gap:"A phone call disappears the second you hang up. They stall for two weeks, blame your shop to your own customer, and leave you holding the bag.",
-      fix:"Move every back-and-forth off the phone and onto plain email on Day 1 with one tap, so everybody sees what was said and when.",
-      proof:"Everything in writing, zero phone tag, zero homework."
-    },
-    {
-      t:"Everyone Paid But Me!",
-      href:"/app/?mode=2#short-pay",
-      cta:"Try It Free on 1 Car Right Now",
-      q:"Be honest... are you tired of the parts guy, the software guy, and the insurance company all getting paid before you do?",
-      gap:"You open the doors, carry the payroll, and take all the risk, and somehow you are still the last guy left holding whatever is at the bottom of the jar.",
-      fix:"Keep it dead simple in 2027. Just 1 car fixed on paper, 1 total-loss win, 1 counter play, and 1 post a day. No fluff, no binders.",
-      proof:"The Shop Wins Wall is free forever and never sold. Built by a shop owner who got sick of eating it too."
+      t:"Finished cars leaving no referrals?",
+      pain:"Delivered, Then Forgotten",
+      href:"/app/#training",
+      cta:"Stop Walk-Out Estimates Free",
+      q:"The car leaves perfect, and nobody asks for the review.",
+      gap:"A happy pickup walks out with no review and no referral.",
+      fix:"71-Play Sales Trainer. Ask for the 5-star review and the referral at pickup.",
+      proof:"$35M in sales over 20 years."
     }
   ];
   var STEP = 72;
