@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Private Supplement Beta | 1-Click PDF Drop</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    :root {
+      --obsidian: #0A0B0D;
+      --surface: #131519;
+      --surface-2: #1B1E24;
+      --border: #2A2E37;
+      --bone: #F6F2EA;
+      --platinum: #C9CDD4;
+      --muted: #8E94A0;
+      --crimson: #C81E2B;
+      --crimson-hover: #A81722;
+      --ok: #22A06B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--obsidian);
+      color: var(--bone);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--bone);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--platinum);
+      margin-top: 2px;
+    }
+
+    .badge-private {
+      display: inline-block;
+      background: rgba(200, 30, 43, 0.16);
+      border: 1px solid var(--crimson);
+      color: var(--bone);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    .card-hint {
+      font-size: 13px;
+      color: var(--platinum);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--platinum);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      color: var(--bone);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--bone);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover { border-color: var(--platinum); }
+
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--bone);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      background: var(--obsidian);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--crimson);
+      background: rgba(200, 30, 43, 0.08);
+    }
+
+    .dropzone-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 6px;
+    }
+
+    .dropzone-sub {
+      font-size: 13px;
+      color: var(--platinum);
+    }
+
+    .file-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    .file-status {
+      font-size: 12px;
+      color: var(--platinum);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--bone);
+      cursor: pointer;
+    }
+
+    .toggle-wrap input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--crimson);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--bone);
+    }
+
+    .status-banner.show { display: block; }
+    .status-banner.error { border-color: var(--crimson); background: rgba(200, 30, 43, 0.14); }
+    .status-banner.ok { border-color: var(--ok); background: rgba(34, 160, 107, 0.12); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 4px;
+    }
+
+    .kpi-val.accent { color: #FF5A66; }
+
+    .findings-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .finding-item {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .finding-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 4px;
+    }
+
+    .finding-detail {
+      font-size: 12px;
+      color: var(--platinum);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--platinum);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--bone);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Clean Black-and-White CCC ONE-style Supplement 2 Estimate Preview & Print */
+    .ccc-paper {
+      background: #FFFFFF;
+      color: #111111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      line-height: 1.3;
+      padding: 28px 30px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    .ccc-top {
+      position: relative;
+      text-align: center;
+      padding-bottom: 8px;
+    }
+
+    .ccc-shop-name { font-size: 18px; font-weight: 700; }
+    .ccc-shop-tag { font-size: 11px; font-style: italic; margin-top: 2px; }
+    .ccc-shop-addr { font-size: 11px; margin-top: 2px; }
+    .ccc-ids {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #333333;
+    }
+
+    .ccc-doc-title {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-top: 2px solid #111111;
+      border-bottom: 2px solid #111111;
+      margin: 8px 0;
+      text-transform: uppercase;
+    }
+
+    .ccc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #111111;
+      margin-bottom: 10px;
+      font-size: 10.5px;
+    }
+
+    .ccc-meta-box h4 {
+      font-size: 10px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #CCCCCC;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .ccc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+    }
+
+    .ccc-table th {
+      text-align: left;
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      padding: 5px 4px;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      background: #F4F4F4;
+    }
+
+    .ccc-table td {
+      padding: 4px;
+      border-bottom: 1px solid #E2E2E2;
+      vertical-align: top;
+    }
+
+    .ccc-table .num { text-align: right; white-space: nowrap; }
+
+    .ccc-section-row td {
+      background: #EFEFEF;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 4px 6px;
+      border-top: 1px solid #BBBBBB;
+      border-bottom: 1px solid #BBBBBB;
+    }
+
+    .ccc-note-row td {
+      background: #FAFAFA;
+      font-size: 9.5px;
+      color: #222222;
+      padding: 3px 8px 5px 24px;
+      border-bottom: 1px solid #DDDDDD;
+    }
+
+    .ccc-totals-wrap {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 2px solid #111111;
+    }
+
+    .ccc-totals-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .ccc-totals-table td {
+      padding: 3px 4px;
+      border-bottom: 1px solid #E5E5E5;
+    }
+
+    .ccc-totals-table tr.grand td {
+      font-weight: 700;
+      font-size: 12.5px;
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      padding: 5px 4px;
+    }
+
+    .ccc-totals-table tr.net td {
+      font-weight: 700;
+      font-size: 12px;
+      background: #F4F4F4;
+      padding: 5px 4px;
+    }
+
+    .ccc-footer-notice {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #CCCCCC;
+      font-size: 9.5px;
+      color: #333333;
+    }
+
+    /* Inline editor table inside Tab 1 (hidden when printing) */
+    .edit-table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .edit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .edit-table th, .edit-table td {
+      padding: 5px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .edit-table input {
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+
+    .note-card {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .note-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--bone);
+      white-space: pre-wrap;
+      flex: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    /* PRINT STYLESHEET: ZERO APP CHROME, ZERO AI/GROK/COLLISION CLOSER TRACE */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.45in;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .card {
+        border: none !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #panel-pdf {
+        display: block !important;
+      }
+      .ccc-paper {
+        padding: 0 !important;
+        border-radius: 0 !important;
+        font-size: 9.5pt !important;
+      }
+      .ccc-table tr {
+        page-break-inside: avoid;
+      }
+      .ccc-totals-wrap {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar no-print">
+      <div>
+        <div class="brand-title">1-Click PDF Drop -> Supplement 2 Beta</div>
+        <div class="brand-sub">Private shop stress-test build. Zero auto-send. Clean shop-only PDF and adjuster email.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge-private">Private Unlisted Beta</span>
+        <button class="btn btn-sm" id="toggleSetupBtn" type="button">Shop Setup</button>
+      </div>
+    </header>
+
+    <!-- 1. ONE-TIME SHOP SETUP -->
+    <section class="card no-print" id="shopSetupCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. One-Time Shop Setup (Saved Locally in This Browser)</div>
+          <div class="card-hint">Enter your shop header and posted rates once. Saved automatically on this device.</div>
+        </div>
+        <button class="btn btn-sm btn-primary" id="saveShopBtn" type="button">Save Shop Profile</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <label class="field">Shop Legal Name<input type="text" id="sp_name" placeholder="Example: Apex Collision Repair, LLC"></label>
+        <label class="field">Tagline (Optional)<input type="text" id="sp_tagline" placeholder="Independent Collision Repair Specialists"></label>
+        <label class="field">Estimator / Writer Name<input type="text" id="sp_writer" placeholder="Estimator Name"></label>
+        <label class="field">Street Address<input type="text" id="sp_address" placeholder="123 Main Street"></label>
+        <label class="field">City, State, ZIP<input type="text" id="sp_cityStateZip" placeholder="City, ST 00000"></label>
+        <label class="field">Shop Phone<input type="text" id="sp_phone" placeholder="(555) 555-5555"></label>
+        <label class="field">State Repair License #<input type="text" id="sp_licenseNo" placeholder="State DMV Lic #"></label>
+        <label class="field">Federal Tax ID (Optional)<input type="text" id="sp_taxId" placeholder="XX-XXXXXXX"></label>
+        <label class="field">Shop Email (CC on Adjuster Email)<input type="email" id="sp_email" placeholder="estimating@yourshop.com"></label>
+      </div>
+      <div class="grid-5">
+        <label class="field">Body Rate ($/hr)<input type="number" step="0.01" id="sp_bodyRate" placeholder="125"></label>
+        <label class="field">Paint Rate ($/hr)<input type="number" step="0.01" id="sp_paintRate" placeholder="125"></label>
+        <label class="field">Frame Rate ($/hr)<input type="number" step="0.01" id="sp_frameRate" placeholder="125"></label>
+        <label class="field">Paint Supplies ($/hr)<input type="number" step="0.01" id="sp_supplyRate" placeholder="65"></label>
+        <label class="field">Sales Tax (%)<input type="number" step="0.01" id="sp_taxRatePct" placeholder="6.35"></label>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="field">Estimate Footer Notice (Optional)<input type="text" id="sp_stateNotice" placeholder="This estimate is based on visible damage and OEM repair procedures. Additional hidden damage may require a further supplement."></label>
+      </div>
+    </section>
+
+    <!-- 2. 1-CLICK PDF DROP -->
+    <section class="card no-print">
+      <div class="card-head">
+        <div>
+          <div class="card-title">2. Drop Estimate PDFs (1 to 4 Files)</div>
+          <div class="card-hint">Drop Shop CCC Estimate, Insurer Estimate/Supplement, Equipment Report, and Pre-Scan. Scanned PDFs auto-OCR in your browser.</div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple style="display:none;">
+        <div class="dropzone-title">Drop PDF files here or tap to browse</div>
+        <div class="dropzone-sub">Supports selectable-text CCC/carrier PDFs and scanned PDF packets (auto-OCR).</div>
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <div class="controls-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="ccCustomerToggle">
+            <span>CC Customer on Adjuster Email (off by default)</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--platinum);">
+            <span>Title:</span>
+            <input type="text" id="supplementLabelInput" value="Supplement of Record 2" style="width:210px;padding:6px 10px;font-size:13px;">
+          </label>
+        </div>
+        <button class="btn btn-primary" id="runAuditBtn" type="button" disabled>Run 1-Click Supplement Audit</button>
+      </div>
+
+      <div class="status-banner" id="statusBanner"></div>
+    </section>
+
+    <!-- 3. RESULTS & 3 CLEAN OUTPUT TABS -->
+    <section class="card hidden" id="resultsSection">
+      <div class="no-print">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="resultsHeadline">Reconciled Supplement Output</div>
+            <div class="card-hint" id="resultsSubline">Review every line before printing or sending. Nothing is ever sent automatically.</div>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="kpiStrip"></div>
+        <div class="findings-list" id="findingsList"></div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="pdf" type="button">1. Supplement 2 PDF (Print / Save)</button>
+          <button class="tab-btn" data-tab="email" type="button">2. Clean Adjuster Email</button>
+          <button class="tab-btn" data-tab="notes" type="button">3. Paste-Ready CCC Line Notes</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SUPPLEMENT 2 PDF -->
+      <div class="tab-panel active" id="panel-pdf">
+        <div class="action-row no-print">
+          <button class="btn btn-primary" id="printPdfBtn" type="button">Print / Save Clean Supplement 2 PDF</button>
+          <button class="btn" id="toggleEditLinesBtn" type="button">Edit / Add Lines</button>
+          <span class="card-hint">Printout contains ONLY your shop header and estimate. Zero AI or third-party branding.</span>
+        </div>
+
+        <div class="edit-table-wrap hidden no-print" id="lineEditorWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13px;">Quick Line Editor (Totals and Email recalculate to the exact penny)</strong>
+            <button class="btn btn-sm btn-primary" id="addLineBtn" type="button">+ Add Line</button>
+          </div>
+          <table class="edit-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Section</th>
+                <th>Op</th>
+                <th>Description</th>
+                <th>Part #</th>
+                <th>Part $</th>
+                <th>Body</th>
+                <th>Paint</th>
+                <th>Frame</th>
+                <th>Sublet $</th>
+                <th>Note</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="lineEditorBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ccc-paper" id="cccPaper"></div>
+      </div>
+
+      <!-- TAB 2: READY-TO-SEND ADJUSTER EMAIL -->
+      <div class="tab-panel no-print" id="panel-email">
+        <div class="action-row">
+          <button class="btn btn-primary" id="copyEmailBtn" type="button">Copy Full Email</button>
+          <a class="btn" id="mailtoBtn" href="#">Open in Email App</a>
+          <span class="card-hint" id="ccStatusHint"></span>
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <label class="field">To (Adjuster)<input type="text" id="em_to"></label>
+          <label class="field">CC<input type="text" id="em_cc"></label>
+          <label class="field">Subject<input type="text" id="em_subject"></label>
+        </div>
+        <label class="field">Email Body (Zero AI / Zero Third-Party Trace)
+          <textarea id="em_body" rows="18"></textarea>
+        </label>
+      </div>
+
+      <!-- TAB 3: PASTE-READY CCC ONE LINE NOTES -->
+      <div class="tab-panel no-print" id="panel-notes">
+        <div class="action-row">
+          <button class="btn btn-primary" id="copyAllNotesBtn" type="button">Copy All CCC Notes</button>
+          <span class="card-hint">Paste each note directly into the matching CCC ONE line item.</span>
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE = "https://collision-closer-api.joeperrone.workers.dev";
+      const STORAGE_KEY = "cc_beta_shop_profile_v1";
+
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+
+      const state = {
+        files: [], // { id, file, name, kind, text, pageCount, ocrPages, status }
+        auditResult: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const shopFields = [
+        "name", "tagline", "writer", "address", "cityStateZip",
+        "phone", "licenseNo", "taxId", "email",
+        "bodyRate", "paintRate", "frameRate", "supplyRate", "taxRatePct", "stateNotice"
+      ];
+
+      function getShopProfile() {
+        const p = {};
+        for (const k of shopFields) {
+          const el = $("sp_" + k);
+          p[k] = el ? el.value.trim() : "";
+        }
+        p.bodyRate = Number(p.bodyRate) || 100;
+        p.paintRate = Number(p.paintRate) || 100;
+        p.frameRate = Number(p.frameRate) || 100;
+        p.supplyRate = Number(p.supplyRate) || 50;
+        p.taxRatePct = Number(p.taxRatePct) || 0;
+        return p;
+      }
+
+      function loadShopProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          for (const k of shopFields) {
+            const el = $("sp_" + k);
+            if (el && p[k] !== undefined && p[k] !== null) el.value = p[k];
+          }
+          if (p.name) {
+            $("shopSetupCard").classList.add("hidden");
+          }
+        } catch (_) {}
+      }
+
+      function saveShopProfile() {
+        const p = getShopProfile();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+        setStatus("Shop profile saved locally on this device.", "ok");
+        if (state.auditResult) {
+          state.auditResult.shopProfile = p;
+          recalcAndRenderAll();
+        }
+      }
+
+      function setStatus(msg, type) {
+        const el = $("statusBanner");
+        el.textContent = msg;
+        el.className = "status-banner show" + (type ? " " + type : "");
+      }
+
+      function guessKind(filename) {
+        const lower = filename.toLowerCase();
+        if (lower.includes("equip") || lower.includes("build") || lower.includes("vin")) return "equipment_report";
+        if (lower.includes("scan") || lower.includes("dtc") || lower.includes("diag") || lower.includes("astro")) return "scan_report";
+        if (lower.includes("geico") || lower.includes("prog") || lower.includes("state") || lower.includes("allstate") || lower.includes("supp") || lower.includes("insur") || lower.includes("s01")) return "insurer_estimate";
+        return "shop_estimate";
+      }
+
+      function renderFileList() {
+        const list = $("fileList");
+        list.innerHTML = "";
+        for (const item of state.files) {
+          const row = document.createElement("div");
+          row.className = "file-row";
+          row.innerHTML =
+            '<div class="file-meta">' +
+              '<div class="file-name">' + escapeHtml(item.name) + "</div>" +
+              '<div class="file-status">' + escapeHtml(item.status) + "</div>" +
+            "</div>" +
+            '<div style="display:flex;gap:8px;align-items:center;">' +
+              '<select data-id="' + item.id + '" class="kind-sel" style="width:185px;padding:6px 8px;font-size:12px;">' +
+                '<option value="shop_estimate"' + (item.kind === "shop_estimate" ? " selected" : "") + ">Shop CCC Estimate</option>" +
+                '<option value="insurer_estimate"' + (item.kind === "insurer_estimate" ? " selected" : "") + ">Insurer Estimate / Supp</option>" +
+                '<option value="equipment_report"' + (item.kind === "equipment_report" ? " selected" : "") + ">Vehicle Equipment Report</option>" +
+                '<option value="scan_report"' + (item.kind === "scan_report" ? " selected" : "") + ">Pre-Scan / Diagnostic PDF</option>" +
+              "</select>" +
+              '<button type="button" class="btn btn-sm remove-btn" data-id="' + item.id + '">Remove</button>' +
+            "</div>";
+          list.appendChild(row);
+        }
+
+        list.querySelectorAll(".kind-sel").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const f = state.files.find((x) => x.id === e.target.dataset.id);
+            if (f) f.kind = e.target.value;
+          });
+        });
+
+        list.querySelectorAll(".remove-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            state.files = state.files.filter((x) => x.id !== e.target.dataset.id);
+            renderFileList();
+            updateRunButton();
+          });
+        });
+
+        updateRunButton();
+      }
+
+      function updateRunButton() {
+        const ready = state.files.length > 0 && state.files.every((f) => f.ready);
+        $("runAuditBtn").disabled = !ready;
+      }
+
+      async function extractPdf(item) {
+        try {
+          item.status = "Reading PDF pages...";
+          renderFileList();
+          const buf = await item.file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          item.pageCount = pdf.numPages;
+
+          const pageTexts = [];
+          const scannedPageNums = [];
+
+          for (let p = 1; p <= pdf.numPages; p++) {
+            item.status = "Reading text: page " + p + " of " + pdf.numPages + "...";
+            renderFileList();
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            const txt = tc.items.map((it) => it.str).join(" ").replace(/s+/g, " ").trim();
+            if (txt.length < 50) {
+              scannedPageNums.push(p);
+              pageTexts.push({ page: p, text: "" });
+            } else {
+              pageTexts.push({ page: p, text: txt });
+            }
+          }
+
+          // Auto-OCR any scanned pages in-browser using Tesseract.js
+          if (scannedPageNums.length > 0 && window.Tesseract) {
+            item.ocrPages = scannedPageNums.length;
+            const worker = await window.Tesseract.createWorker("eng");
+            try {
+              for (let idx = 0; idx < scannedPageNums.length; idx++) {
+                const pNum = scannedPageNums[idx];
+                item.status = "Scanned PDF detected: OCR page " + (idx + 1) + " of " + scannedPageNums.length + " (PDF page " + pNum + ")...";
+                renderFileList();
+                const page = await pdf.getPage(pNum);
+                const viewport = page.getViewport({ scale: 2.0 });
+                const canvas = document.createElement("canvas");
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext("2d");
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                const res = await worker.recognize(canvas);
+                const entry = pageTexts.find((x) => x.page === pNum);
+                if (entry) entry.text = (res.data && res.data.text ? res.data.text : "").trim();
+              }
+            } finally {
+              await worker.terminate();
+            }
+          }
+
+          item.text = pageTexts
+            .map((pt) => "--- PAGE " + pt.page + " ---
+" + pt.text)
+            .join("
+
+");
+          item.ready = true;
+          item.status =
+            "Ready: " + item.pageCount + " pages (" + item.text.length.toLocaleString() + " chars" +
+            (item.ocrPages ? ", " + item.ocrPages + " pages OCR'd" : "") + ")";
+          renderFileList();
+        } catch (err) {
+          item.ready = false;
+          item.status = "Error reading PDF: " + (err && err.message ? err.message : String(err));
+          renderFileList();
+        }
+      }
+
+      async function handleFiles(fileListObj) {
+        const incoming = Array.from(fileListObj || []).filter((f) => f.name.toLowerCase().endsWith(".pdf"));
+        if (!incoming.length) return;
+        const spaceLeft = Math.max(0, 4 - state.files.length);
+        const batch = incoming.slice(0, spaceLeft);
+        for (const file of batch) {
+          const item = {
+            id: "f_" + Math.random().toString(36).slice(2, 9),
+            file,
+            name: file.name,
+            kind: guessKind(file.name),
+            text: "",
+            pageCount: 0,
+            ocrPages: 0,
+            ready: false,
+            status: "Queued...",
+          };
+          state.files.push(item);
+          renderFileList();
+          await extractPdf(item);
+        }
+      }
+
+      // Deterministic cent-integer math (matches Worker math 100%)
+      function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
+      function toCents(n) { return Math.round((Number(n) || 0) * 100); }
+      function fmtMoney(cents) {
+        const neg = cents < 0;
+        const abs = Math.abs(Math.round(cents));
+        const d = Math.floor(abs / 100);
+        const r = abs % 100;
+        return (neg ? "-$" : "$") + d.toLocaleString("en-US") + "." + String(r).padStart(2, "0");
+      }
+
+      function computeLocalTotals(lines, shop, summary) {
+        const bodyRateCents = toCents(shop.bodyRate);
+        const paintRateCents = toCents(shop.paintRate);
+        const frameRateCents = toCents(shop.frameRate);
+        const supplyRateCents = toCents(shop.supplyRate);
+        const taxRatePct = Number(shop.taxRatePct) || 0;
+
+        let partsCents = 0, bodyHrs = 0, paintHrs = 0, frameHrs = 0, subletsCents = 0;
+        for (let i = 0; i < lines.length; i++) {
+          const l = lines[i];
+          l.lineNo = i + 1;
+          partsCents += toCents(l.partPrice);
+          bodyHrs = round1(bodyHrs + round1(l.bodyHrs));
+          paintHrs = round1(paintHrs + round1(l.paintHrs));
+          frameHrs = round1(frameHrs + round1(l.frameHrs));
+          subletsCents += toCents(l.subletPrice);
+        }
+        const bodyLaborCents = Math.round(bodyHrs * bodyRateCents);
+        const paintLaborCents = Math.round(paintHrs * paintRateCents);
+        const frameLaborCents = Math.round(frameHrs * frameRateCents);
+        const paintSuppliesCents = Math.round(paintHrs * supplyRateCents);
+        const subtotalCents = partsCents + bodyLaborCents + paintLaborCents + frameLaborCents + paintSuppliesCents + subletsCents;
+        const salesTaxCents = Math.round(subtotalCents * (taxRatePct / 100));
+        const grandTotalCents = subtotalCents + salesTaxCents;
+        const deductibleCents = toCents(summary.deductible);
+        const netTotalCents = Math.max(0, grandTotalCents - deductibleCents);
+        const insurerTotalCents = toCents(summary.insurerTotal);
+        const shopPrelimTotalCents = toCents(summary.shopPrelimTotal);
+
+        return {
+          partsCents, partsFormatted: fmtMoney(partsCents),
+          bodyHrs, bodyRate: bodyRateCents / 100, bodyLaborCents, bodyLaborFormatted: fmtMoney(bodyLaborCents),
+          paintHrs, paintRate: paintRateCents / 100, paintLaborCents, paintLaborFormatted: fmtMoney(paintLaborCents),
+          frameHrs, frameRate: frameRateCents / 100, frameLaborCents, frameLaborFormatted: fmtMoney(frameLaborCents),
+          supplyRate: supplyRateCents / 100, paintSuppliesCents, paintSuppliesFormatted: fmtMoney(paintSuppliesCents),
+          subletsCents, subletsFormatted: fmtMoney(subletsCents),
+          subtotalCents, subtotalFormatted: fmtMoney(subtotalCents),
+          taxRatePct, salesTaxCents, salesTaxFormatted: fmtMoney(salesTaxCents),
+          grandTotalCents, grandTotalFormatted: fmtMoney(grandTotalCents),
+          deductibleCents, deductibleFormatted: fmtMoney(deductibleCents),
+          netTotalCents, netTotalFormatted: fmtMoney(netTotalCents),
+          insurerTotalCents, insurerTotalFormatted: insurerTotalCents > 0 ? fmtMoney(insurerTotalCents) : "",
+          shopPrelimTotalCents, shopPrelimTotalFormatted: shopPrelimTotalCents > 0 ? fmtMoney(shopPrelimTotalCents) : "",
+          deltaVsInsurerCents: insurerTotalCents > 0 ? grandTotalCents - insurerTotalCents : null,
+          deltaVsInsurerFormatted: insurerTotalCents > 0 ? (grandTotalCents >= insurerTotalCents ? "+" : "") + fmtMoney(grandTotalCents - insurerTotalCents) : "",
+          deltaVsShopPrelimCents: shopPrelimTotalCents > 0 ? grandTotalCents - shopPrelimTotalCents : null,
+          deltaVsShopPrelimFormatted: shopPrelimTotalCents > 0 ? (grandTotalCents >= shopPrelimTotalCents ? "+" : "") + fmtMoney(grandTotalCents - shopPrelimTotalCents) : "",
+        };
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderCccPaper() {
+        const res = state.auditResult;
+        const shop = res.shopProfile;
+        const f = res.fileSummary;
+        const t = res.totals;
+        const lines = res.reconciledLines || [];
+        const vehicle = [f.vehicleYear, f.vehicleMake, f.vehicleModel, f.vehicleTrim].filter(Boolean).join(" ");
+
+        let rowsHtml = "";
+        let lastSection = "";
+        for (const l of lines) {
+          if (l.section && l.section !== lastSection) {
+            lastSection = l.section;
+            rowsHtml += '<tr class="ccc-section-row"><td colspan="9">' + escapeHtml(l.section) + "</td></tr>";
+          }
+          rowsHtml +=
+            "<tr>" +
+              "<td>" + l.lineNo + "</td>" +
+              "<td>" + escapeHtml(l.op) + "</td>" +
+              "<td>" + escapeHtml(l.description) + (l.partType ? " (" + escapeHtml(l.partType) + ")" : "") + "</td>" +
+              "<td>" + escapeHtml(l.partNumber) + "</td>" +
+              '<td class="num">' + (Number(l.partPrice) > 0 ? fmtMoney(toCents(l.partPrice)) : "") + "</td>" +
+              '<td class="num">' + (Number(l.bodyHrs) > 0 ? round1(l.bodyHrs).toFixed(1) : "") + "</td>" +
+              '<td class="num">' + (Number(l.paintHrs) > 0 ? round1(l.paintHrs).toFixed(1) : "") + "</td>" +
+              '<td class="num">' + (Number(l.frameHrs) > 0 ? round1(l.frameHrs).toFixed(1) : "") + "</td>" +
+              '<td class="num">' + (Number(l.subletPrice) > 0 ? fmtMoney(toCents(l.subletPrice)) : "") + "</td>" +
+            "</tr>";
+          if (l.note) {
+            rowsHtml += '<tr class="ccc-note-row"><td colspan="9"><strong>NOTE:</strong> ' + escapeHtml(l.note) + "</td></tr>";
+          }
+        }
+
+        const datesHtml = (res.timelineDates || [])
+          .map((d) => "<div><strong>" + escapeHtml(d.label) + ":</strong> " + escapeHtml(d.date) + "</div>")
+          .join("");
+
+        const dtcHtml = (res.dtcs && res.dtcs.length)
+          ? '<div style="margin-top:8px;"><strong>Logged Diagnostic Trouble Codes (Pre-Scan):</strong> ' +
+            res.dtcs.map((d) => escapeHtml(d.code + (d.system ? " (" + d.system + ")" : ""))).join(", ") + "</div>"
+          : "";
+
+        $("cccPaper").innerHTML =
+          '<div class="ccc-top">' +
+            '<div class="ccc-shop-name">' + escapeHtml(shop.name || "Collision Repair Facility") + "</div>" +
+            (shop.tagline ? '<div class="ccc-shop-tag">' + escapeHtml(shop.tagline) + "</div>" : "") +
+            '<div class="ccc-shop-addr">' + escapeHtml([shop.address, shop.cityStateZip, shop.phone ? "Phone: " + shop.phone : ""].filter(Boolean).join(" | ")) + "</div>" +
+            '<div class="ccc-ids">' + escapeHtml([shop.licenseNo, shop.taxId ? "Federal Tax ID: " + shop.taxId : "", f.workfileId ? "Workfile ID: " + f.workfileId : "", "Date: " + res.generatedDate].filter(Boolean).join(" | ")) + "</div>" +
+          "</div>" +
+          '<div class="ccc-doc-title">' + escapeHtml(res.supplementLabel || "Supplement of Record 2") + "</div>" +
+          '<div class="ccc-meta-grid">' +
+            '<div class="ccc-meta-box">' +
+              "<h4>Owner / Customer</h4>" +
+              "<div><strong>" + escapeHtml(f.customerName || "Customer on File") + "</strong></div>" +
+              (f.customerAddress ? "<div>" + escapeHtml(f.customerAddress) + "</div>" : "") +
+              (f.customerPhone ? "<div>Phone: " + escapeHtml(f.customerPhone) + "</div>" : "") +
+              (f.customerEmail ? "<div>Email: " + escapeHtml(f.customerEmail) + "</div>" : "") +
+            "</div>" +
+            '<div class="ccc-meta-box">' +
+              "<h4>Vehicle Information</h4>" +
+              "<div><strong>" + escapeHtml(vehicle || "Vehicle on File") + "</strong></div>" +
+              (f.vin ? "<div>VIN: " + escapeHtml(f.vin) + "</div>" : "") +
+              (f.odometer ? "<div>Odometer: " + escapeHtml(f.odometer) + "</div>" : "") +
+              (f.plate ? "<div>Plate: " + escapeHtml(f.plate) + "</div>" : "") +
+              ((f.color || f.paintCode) ? "<div>Color / Paint: " + escapeHtml([f.color, f.paintCode].filter(Boolean).join(" / ")) + "</div>" : "") +
+            "</div>" +
+            '<div class="ccc-meta-box">' +
+              "<h4>Insurance / Claim</h4>" +
+              "<div><strong>" + escapeHtml(f.carrier || "Carrier on File") + "</strong></div>" +
+              (f.claimNumber ? "<div>Claim #: " + escapeHtml(f.claimNumber) + "</div>" : "") +
+              (f.policyNumber ? "<div>Policy #: " + escapeHtml(f.policyNumber) + "</div>" : "") +
+              (f.dateOfLoss ? "<div>Date of Loss: " + escapeHtml(f.dateOfLoss) + "</div>" : "") +
+              (f.appraiserName ? "<div>Appraiser: " + escapeHtml(f.appraiserName) + "</div>" : "") +
+              (f.dtpStatus ? "<div>Direction to Pay: " + escapeHtml(f.dtpStatus) + "</div>" : "") +
+            "</div>" +
+          "</div>" +
+          '<table class="ccc-table">' +
+            "<thead><tr>" +
+              '<th style="width:28px;">Line</th>' +
+              '<th style="width:42px;">Oper</th>' +
+              "<th>Description</th>" +
+              '<th style="width:115px;">Part Number</th>' +
+              '<th class="num" style="width:68px;">Parts $</th>' +
+              '<th class="num" style="width:44px;">Body</th>' +
+              '<th class="num" style="width:44px;">Paint</th>' +
+              '<th class="num" style="width:44px;">Frame</th>' +
+              '<th class="num" style="width:68px;">Sublet $</th>' +
+            "</tr></thead>" +
+            "<tbody>" + rowsHtml + "</tbody>" +
+          "</table>" +
+          '<div class="ccc-totals-wrap">' +
+            "<div>" +
+              '<div style="font-weight:700;margin-bottom:4px;text-transform:uppercase;font-size:10px;">File Timeline &amp; Documentation</div>' +
+              (datesHtml || "<div>Submitted: " + escapeHtml(res.generatedDate) + "</div>") +
+              dtcHtml +
+              (shop.writer ? '<div style="margin-top:8px;"><strong>Prepared By:</strong> ' + escapeHtml(shop.writer) + "</div>" : "") +
+            "</div>" +
+            '<table class="ccc-totals-table">' +
+              "<tr><td>Parts</td><td class="num">" + t.partsFormatted + "</td></tr>" +
+              "<tr><td>Body Labor (" + t.bodyHrs.toFixed(1) + " hrs @ $" + t.bodyRate.toFixed(2) + "/hr)</td><td class="num">" + t.bodyLaborFormatted + "</td></tr>" +
+              "<tr><td>Paint Labor (" + t.paintHrs.toFixed(1) + " hrs @ $" + t.paintRate.toFixed(2) + "/hr)</td><td class="num">" + t.paintLaborFormatted + "</td></tr>" +
+              "<tr><td>Frame Labor (" + t.frameHrs.toFixed(1) + " hrs @ $" + t.frameRate.toFixed(2) + "/hr)</td><td class="num">" + t.frameLaborFormatted + "</td></tr>" +
+              "<tr><td>Paint Supplies (" + t.paintHrs.toFixed(1) + " hrs @ $" + t.supplyRate.toFixed(2) + "/hr)</td><td class="num">" + t.paintSuppliesFormatted + "</td></tr>" +
+              "<tr><td>Sublet / Misc / Scans / ADAS</td><td class="num">" + t.subletsFormatted + "</td></tr>" +
+              "<tr><td><strong>Subtotal</strong></td><td class="num"><strong>" + t.subtotalFormatted + "</strong></td></tr>" +
+              "<tr><td>Sales Tax (" + t.taxRatePct + "%)</td><td class="num">" + t.salesTaxFormatted + "</td></tr>" +
+              '<tr class="grand"><td>TOTAL COST OF REPAIRS</td><td class="num">' + t.grandTotalFormatted + "</td></tr>" +
+              "<tr><td>Less Deductible</td><td class="num">-" + t.deductibleFormatted + "</td></tr>" +
+              '<tr class="net"><td>NET TOTAL DUE</td><td class="num">' + t.netTotalFormatted + "</td></tr>" +
+            "</table>" +
+          "</div>" +
+          '<div class="ccc-footer-notice">' +
+            escapeHtml(shop.stateNotice || "This estimate is based on visible damage, MOTOR Guide times, and OEM repair procedures. Additional hidden damage discovered during disassembly or repair may require a further supplement.") +
+          "</div>";
+      }
+
+      function renderLineEditor() {
+        const tbody = $("lineEditorBody");
+        tbody.innerHTML = "";
+        const lines = state.auditResult.reconciledLines || [];
+        lines.forEach((l, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + (idx + 1) + "</td>" +
+            '<td><input type="text" data-idx="' + idx + '" data-k="section" value="' + escapeHtml(l.section) + '" style="width:105px;"></td>' +
+            '<td><input type="text" data-idx="' + idx + '" data-k="op" value="' + escapeHtml(l.op) + '" style="width:48px;"></td>' +
+            '<td><input type="text" data-idx="' + idx + '" data-k="description" value="' + escapeHtml(l.description) + '" style="width:175px;"></td>' +
+            '<td><input type="text" data-idx="' + idx + '" data-k="partNumber" value="' + escapeHtml(l.partNumber) + '" style="width:95px;"></td>' +
+            '<td><input type="number" step="0.01" data-idx="' + idx + '" data-k="partPrice" value="' + (Number(l.partPrice) || 0) + '" style="width:70px;"></td>' +
+            '<td><input type="number" step="0.1" data-idx="' + idx + '" data-k="bodyHrs" value="' + (Number(l.bodyHrs) || 0) + '" style="width:52px;"></td>' +
+            '<td><input type="number" step="0.1" data-idx="' + idx + '" data-k="paintHrs" value="' + (Number(l.paintHrs) || 0) + '" style="width:52px;"></td>' +
+            '<td><input type="number" step="0.1" data-idx="' + idx + '" data-k="frameHrs" value="' + (Number(l.frameHrs) || 0) + '" style="width:52px;"></td>' +
+            '<td><input type="number" step="0.01" data-idx="' + idx + '" data-k="subletPrice" value="' + (Number(l.subletPrice) || 0) + '" style="width:70px;"></td>' +
+            '<td><input type="text" data-idx="' + idx + '" data-k="note" value="' + escapeHtml(l.note) + '" style="width:160px;"></td>' +
+            '<td><button type="button" class="btn btn-sm del-line-btn" data-idx="' + idx + '">X</button></td>';
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("input", (e) => {
+            const idx = Number(e.target.dataset.idx);
+            const k = e.target.dataset.k;
+            const isNum = ["partPrice", "bodyHrs", "paintHrs", "frameHrs", "subletPrice"].includes(k);
+            state.auditResult.reconciledLines[idx][k] = isNum ? (Number(e.target.value) || 0) : e.target.value;
+            recalcAndRenderAll(true);
+          });
+        });
+
+        tbody.querySelectorAll(".del-line-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.idx);
+            state.auditResult.reconciledLines.splice(idx, 1);
+            recalcAndRenderAll(false);
+          });
+        });
+      }
+
+      function syncEmailFields() {
+        const res = state.auditResult;
+        const ccCust = $("ccCustomerToggle").checked;
+        const f = res.fileSummary;
+        const shop = res.shopProfile;
+        const t = res.totals;
+
+        const ccParts = [];
+        if (ccCust && f.customerEmail) ccParts.push(f.customerEmail);
+        if (shop.email) ccParts.push(shop.email);
+
+        $("em_to").value = res.adjusterEmail.to || f.appraiserEmail || "";
+        $("em_cc").value = ccParts.join(", ");
+        $("em_subject").value = res.adjusterEmail.subject || "";
+
+        // Keep totals line in email body synced if user edited lines
+        let body = res.adjusterEmail.body || "";
+        body = body.replace(
+          /Gross Total: $[d,]+.d{2} (Net after $[d,]+.d{2} deductible: $[d,]+.d{2})/,
+          "Gross Total: " + t.grandTotalFormatted + " (Net after " + t.deductibleFormatted + " deductible: " + t.netTotalFormatted + ")"
+        );
+        $("em_body").value = body;
+
+        $("ccStatusHint").textContent = ccCust
+          ? (f.customerEmail ? "Customer CC is ON (" + f.customerEmail + ")." : "Customer CC is ON (no customer email found in PDF).")
+          : "Customer CC is OFF (review first; toggle on if you want customer copied).";
+
+        updateMailtoLink();
+      }
+
+      function updateMailtoLink() {
+        const to = encodeURIComponent($("em_to").value.trim());
+        const cc = encodeURIComponent($("em_cc").value.trim());
+        const subject = encodeURIComponent($("em_subject").value.trim());
+        const body = encodeURIComponent($("em_body").value.trim());
+        let href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+        if (cc) href += "&cc=" + cc;
+        $("mailtoBtn").href = href;
+      }
+
+      function renderNotes() {
+        const container = $("notesList");
+        container.innerHTML = "";
+        const noted = (state.auditResult.reconciledLines || []).filter((l) => l.note && l.note.trim().length > 0);
+        if (!noted.length) {
+          container.innerHTML = '<div class="card-hint">No line notes generated yet. You can add notes in Tab 1 -> Edit / Add Lines.</div>';
+          return;
+        }
+        for (const l of noted) {
+          const text = "Line " + l.lineNo + " | " + l.op + " " + l.description + (l.partNumber ? " [" + l.partNumber + "]" : "") + "
+NOTE: " + l.note;
+          const card = document.createElement("div");
+          card.className = "note-card";
+          card.innerHTML =
+            '<div class="note-text">' + escapeHtml(text) + "</div>" +
+            '<button type="button" class="btn btn-sm copy-one-btn">Copy</button>';
+          card.querySelector(".copy-one-btn").addEventListener("click", () => {
+            navigator.clipboard.writeText(text);
+            setStatus("Copied Line " + l.lineNo + " note to clipboard.", "ok");
+          });
+          container.appendChild(card);
+        }
+      }
+
+      function renderKpisAndFindings() {
+        const res = state.auditResult;
+        const t = res.totals;
+        const f = res.fileSummary;
+        const vehicle = [f.vehicleYear, f.vehicleMake, f.vehicleModel].filter(Boolean).join(" ") || "Uploaded File";
+
+        $("resultsHeadline").textContent = vehicle + (f.claimNumber ? " | Claim #" + f.claimNumber : "");
+        $("resultsSubline").textContent =
+          "Engine: " + (res.engine?.model || "AI") + " | " + (res.reconciledLines?.length || 0) + " lines reconciled | All totals locked in exact cent-integer math.";
+
+        $("kpiStrip").innerHTML =
+          '<div class="kpi-box"><div class="kpi-label">Reconciled Gross Total</div><div class="kpi-val">' + t.grandTotalFormatted + "</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Net After Deductible</div><div class="kpi-val">' + t.netTotalFormatted + "</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Delta vs Insurer</div><div class="kpi-val accent">' + (t.deltaVsInsurerFormatted || "N/A") + "</div></div>" +
+          '<div class="kpi-box"><div class="kpi-label">Labor Hours (B / P / F)</div><div class="kpi-val">' + t.bodyHrs.toFixed(1) + " / " + t.paintHrs.toFixed(1) + " / " + t.frameHrs.toFixed(1) + "</div></div>";
+
+        const fl = $("findingsList");
+        fl.innerHTML = "";
+        for (const item of (res.auditFindings || [])) {
+          const div = document.createElement("div");
+          div.className = "finding-item";
+          div.innerHTML =
+            '<div class="finding-title">' + escapeHtml(item.title) + "</div>" +
+            '<div class="finding-detail">' + escapeHtml(item.detail) + "</div>";
+          fl.appendChild(div);
+        }
+      }
+
+      function recalcAndRenderAll(skipEditorRebuild) {
+        const res = state.auditResult;
+        if (!res) return;
+        res.totals = computeLocalTotals(res.reconciledLines, res.shopProfile, res.fileSummary);
+        renderKpisAndFindings();
+        renderCccPaper();
+        if (!skipEditorRebuild) renderLineEditor();
+        syncEmailFields();
+        renderNotes();
+      }
+
+      async function runAudit() {
+        const shopProfile = getShopProfile();
+        if (!shopProfile.name) {
+          $("shopSetupCard").classList.remove("hidden");
+          setStatus("Enter your Shop Name and posted rates in Step 1 first.", "error");
+          return;
+        }
+        saveShopProfile();
+
+        $("runAuditBtn").disabled = true;
+        setStatus("Running forensic audit and reconciling all estimate lines... (usually 20 to 55 seconds)", "");
+
+        try {
+          const payload = {
+            shopProfile,
+            ccCustomer: $("ccCustomerToggle").checked,
+            supplementLabel: $("supplementLabelInput").value.trim() || "Supplement of Record 2",
+            documents: state.files.map((f) => ({
+              name: f.name,
+              kind: f.kind,
+              text: f.text,
+              pageCount: f.pageCount,
+              ocrUsed: f.ocrPages > 0,
+            })),
+          };
+
+          const resp = await fetch(API_BASE + "/api/audit-estimate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await resp.json().catch(() => ({ ok: false, error: "Invalid JSON response from server." }));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || "Audit failed with HTTP " + resp.status);
+          }
+
+          state.auditResult = data;
+          $("resultsSection").classList.remove("hidden");
+          recalcAndRenderAll(false);
+          setStatus("Audit complete. Review all 3 tabs below before printing or sending.", "ok");
+          $("resultsSection").scrollIntoView({ behavior: "smooth" });
+        } catch (err) {
+          setStatus("Audit error: " + (err && err.message ? err.message : String(err)), "error");
+        } finally {
+          updateRunButton();
+        }
+      }
+
+      // Wire events
+      $("toggleSetupBtn").addEventListener("click", () => {
+        $("shopSetupCard").classList.toggle("hidden");
+      });
+      $("saveShopBtn").addEventListener("click", saveShopProfile);
+
+      const dz = $("dropzone");
+      const fi = $("fileInput");
+      dz.addEventListener("click", () => fi.click());
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+      fi.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+        fi.value = "";
+      });
+
+      $("runAuditBtn").addEventListener("click", runAudit);
+
+      $("ccCustomerToggle").addEventListener("change", () => {
+        if (state.auditResult) syncEmailFields();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          $("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      $("printPdfBtn").addEventListener("click", () => window.print());
+
+      $("toggleEditLinesBtn").addEventListener("click", () => {
+        $("lineEditorWrap").classList.toggle("hidden");
+      });
+
+      $("addLineBtn").addEventListener("click", () => {
+        if (!state.auditResult) return;
+        state.auditResult.reconciledLines.push({
+          lineNo: state.auditResult.reconciledLines.length + 1,
+          section: "ADDITIONAL OPERATIONS",
+          op: "Repl",
+          description: "New Line Item",
+          partType: "OEM",
+          partNumber: "",
+          qty: 1,
+          partPrice: 0,
+          bodyHrs: 0,
+          paintHrs: 0,
+          frameHrs: 0,
+          subletPrice: 0,
+          note: "",
+        });
+        recalcAndRenderAll(false);
+      });
+
+      ["em_to", "em_cc", "em_subject", "em_body"].forEach((id) => {
+        $(id).addEventListener("input", updateMailtoLink);
+      });
+
+      $("copyEmailBtn").addEventListener("click", () => {
+        const full =
+          "To: " + $("em_to").value + "
+" +
+          ($("em_cc").value ? "CC: " + $("em_cc").value + "
+" : "") +
+          "Subject: " + $("em_subject").value + "
+
+" +
+          $("em_body").value;
+        navigator.clipboard.writeText(full);
+        setStatus("Full adjuster email copied to clipboard.", "ok");
+      });
+
+      $("copyAllNotesBtn").addEventListener("click", () => {
+        const noted = (state.auditResult?.reconciledLines || []).filter((l) => l.note && l.note.trim());
+        const txt = noted
+          .map((l) => "Line " + l.lineNo + " | " + l.op + " " + l.description + (l.partNumber ? " [" + l.partNumber + "]" : "") + "
+NOTE: " + l.note)
+          .join("
+
+");
+        navigator.clipboard.writeText(txt);
+        setStatus("All CCC ONE line notes copied to clipboard.", "ok");
+      });
+
+      loadShopProfile();
+    })();
+  </script>
+</body>
+</html>
