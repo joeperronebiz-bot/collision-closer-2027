@@ -1,25 +1,1391 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A0B0D">
-<meta name="robots" content="noindex,follow">
-<title>Short-Pay Paper-Trail Tool | The Collision Closer 2027</title>
-<meta name="description" content="Run 1 free car inside The Collision Closer ONE SYSTEM.">
-<meta http-equiv="refresh" content="0;url=/app/?mode=2#short-pay">
-<link rel="canonical" href="https://collisioncloser.com/app/">
-<style>
-body{margin:0;background:#0A0B0D;color:#F6F2EA;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px;text-align:center}
-a{display:inline-block;margin-top:14px;background:#C81E2B;color:#F6F2EA;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:800}
-</style>
-<script>location.replace("/app/?mode=2#short-pay");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Collision Closer | Estimate Gap &amp; Supplement Engine</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    :root {
+      --obsidian: #0A0B0D;
+      --surface: #131519;
+      --surface-2: #1B1E24;
+      --border: #2A2E37;
+      --bone: #F6F2EA;
+      --platinum: #C9CDD4;
+      --muted: #8E94A0;
+      --crimson: #C81E2B;
+      --crimson-hover: #A81722;
+      --ok: #22A06B;
+      --warn: #D97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--obsidian);
+      color: var(--bone);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--bone);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--platinum);
+      margin-top: 3px;
+    }
+
+    .badge-private {
+      display: inline-block;
+      background: rgba(200, 30, 43, 0.16);
+      border: 1px solid var(--crimson);
+      color: var(--bone);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 160, 107, 0.16);
+      border: 1px solid var(--ok);
+      color: #6EE7B7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-warn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid var(--warn);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+
+    .card-gap-hero {
+      border-color: var(--crimson);
+      background: linear-gradient(180deg, rgba(200, 30, 43, 0.10) 0%, var(--surface) 48%);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bone);
+    }
+
+    .card-hint {
+      font-size: 13px;
+      color: var(--platinum);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--platinum);
+      min-width: 0;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      color: var(--bone);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+      min-width: 0;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--crimson);
+      background: rgba(200, 30, 43, 0.08);
+    }
+
+    .dropzone-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 6px;
+    }
+
+    .dropzone-sub {
+      font-size: 13px;
+      color: var(--platinum);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .file-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bone);
+      word-break: break-word;
+    }
+
+    .file-status {
+      font-size: 12px;
+      color: var(--platinum);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--crimson-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--bone);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--platinum);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .kpi-box.kpi-accent {
+      border-color: var(--crimson);
+      background: rgba(200, 30, 43, 0.14);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--bone);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--platinum);
+      margin-top: 4px;
+    }
+
+    .breakdown-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .bd-item {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .bd-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bd-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .finding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .finding-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .finding-card.medium {
+      border-left-color: var(--warn);
+    }
+
+    .finding-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .finding-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    .finding-impact {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FCA5A5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .finding-detail {
+      font-size: 13px;
+      color: var(--platinum);
+    }
+
+    .missing-op-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .missing-op-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .missing-op-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.est-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 720px;
+    }
+
+    table.est-table th {
+      background: var(--surface-2);
+      color: var(--platinum);
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.est-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(42, 46, 55, 0.65);
+      color: var(--bone);
+      vertical-align: top;
+    }
+
+    table.est-table td.num,
+    table.est-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tr.row-omitted td {
+      background: rgba(200, 30, 43, 0.12);
+    }
+
+    tr.row-cut td {
+      background: rgba(217, 119, 6, 0.10);
+    }
+
+    .line-note {
+      display: block;
+      font-size: 11px;
+      color: #FCA5A5;
+      margin-top: 3px;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-banner.show { display: block; }
+    .status-banner.info { background: rgba(59, 130, 246, 0.14); border: 1px solid #3B82F6; color: #BFDBFE; }
+    .status-banner.err { background: rgba(200, 30, 43, 0.18); border: 1px solid var(--crimson); color: #FECACA; }
+    .status-banner.ok { background: rgba(34, 160, 107, 0.16); border: 1px solid var(--ok); color: #A7F3D0; }
+
+    .hidden { display: none !important; }
+
+    .code-area {
+      width: 100%;
+      min-height: 210px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { padding: 16px 12px 60px; }
+      .card { padding: 15px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .breakdown-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .file-row { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .app-shell { padding: 12px 10px 52px; }
+      .brand-title { font-size: 18px; }
+      .brand-sub { font-size: 12px; }
+      .card { padding: 14px 12px; border-radius: 10px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .breakdown-strip { grid-template-columns: minmax(0, 1fr); }
+      .kpi-value { font-size: 21px; }
+      .btn-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .dropzone { padding: 20px 12px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .no-print { display: none !important; }
+      .card { border: 1px solid #ccc; background: #fff; color: #111; break-inside: avoid; }
+      .kpi-box, .bd-item, .finding-card, .missing-op-row { background: #f9fafb; color: #111; border-color: #d1d5db; }
+      .kpi-value, .bd-val, .card-title, .finding-title, table.est-table td { color: #111; }
+      .table-wrap { overflow: visible; border: none; }
+      table.est-table { min-width: 0; font-size: 11px; }
+    }
+  </style>
 </head>
 <body>
-<div>
-  <p>Opening The Collision Closer ONE SYSTEM...</p>
-  <a href="/app/?mode=2#short-pay">Continue to ONE SYSTEM &rarr;</a>
-</div>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">Estimate Gap &amp; Supplement Engine</div>
+        <div class="brand-sub">Penny-exact CCC ONE parser, side-by-side short-pay gap math, and OEM / ADAS missing-op scanner.</div>
+      </div>
+      <span class="badge-private">Penny-Verified v2</span>
+    </header>
+
+    <!-- 1. SHOP PROFILE -->
+    <section class="card no-print">
+      <div class="card-head">
+        <div>
+          <div class="card-title">1. Shop Profile &amp; Posted Labor Rates</div>
+          <div class="card-hint">Saved locally in your browser. Used for exact rate-gap and supplement math.</div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="saveProfileBtn">Save Rates</button>
+      </div>
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <label class="field">Shop Name
+          <input type="text" id="shopName" value="" placeholder="e.g. Summit Auto Body">
+        </label>
+        <label class="field">Estimator / Writer
+          <input type="text" id="shopWriter" value="" placeholder="e.g. Estimator name">
+        </label>
+        <label class="field">Shop Email
+          <input type="email" id="shopEmail" value="" placeholder="e.g. estimates@yourshop.com">
+        </label>
+        <label class="field">Street Address
+          <input type="text" id="shopAddress" value="" placeholder="e.g. 100 Main Street">
+        </label>
+        <label class="field">City, State ZIP
+          <input type="text" id="shopCityStateZip" value="" placeholder="e.g. West Coast / Midwest Shop">
+        </label>
+        <label class="field">Phone / License #
+          <input type="text" id="shopPhone" value="" placeholder="e.g. (555) 010-2000">
+        </label>
+      </div>
+      <div class="grid-6">
+        <label class="field">Body ($/hr)
+          <input type="number" id="bodyRate" step="0.01" value="100">
+        </label>
+        <label class="field">Paint ($/hr)
+          <input type="number" id="paintRate" step="0.01" value="100">
+        </label>
+        <label class="field">Mechanical ($/hr)
+          <input type="number" id="mechRate" step="0.01" value="125">
+        </label>
+        <label class="field">Frame ($/hr)
+          <input type="number" id="frameRate" step="0.01" value="110">
+        </label>
+        <label class="field">Paint Supplies ($/hr)
+          <input type="number" id="supplyRate" step="0.01" value="50">
+        </label>
+        <label class="field">Sales Tax (%)
+          <input type="number" id="taxRatePct" step="0.01" value="7.0">
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. PDF DROPZONE -->
+    <section class="card no-print">
+      <div class="card-head">
+        <div>
+          <div class="card-title">2. Drop Estimate PDFs (1 or 2 Estimates)</div>
+          <div class="card-hint">Drop your Shop Estimate alone for a Missing OEM/ADAS scan, or drop Shop + Carrier Estimate for exact short-pay gap math. Scanned PDFs auto-OCR per page.</div>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF estimates">
+        <div class="dropzone-title">Drop CCC ONE / Carrier PDFs here or tap to browse</div>
+        <div class="dropzone-sub">Supports multi-page digital PDFs and scanned insurer estimates (per-page OCR).</div>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple class="hidden">
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <label class="field">Supplement Label
+          <input type="text" id="supplementLabel" value="Supplement of Record 2">
+        </label>
+        <label class="field" style="justify-content: flex-end;">
+          <span style="display:flex; align-items:center; gap:8px; padding: 9px 0;">
+            <input type="checkbox" id="ccCustomer" checked style="width:16px; height:16px; accent-color:var(--crimson);">
+            <span>CC Customer on Adjuster Email (when email present)</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="runAuditBtn" disabled>Run Verified Estimate Gap Audit</button>
+        <button type="button" class="btn btn-secondary" id="clearFilesBtn">Clear Files</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+    </section>
+
+    <!-- 3. RESULTS -->
+    <div id="resultsRoot" class="hidden">
+      <!-- VERIFIED ESTIMATE GAP SUMMARY -->
+      <section class="card card-gap-hero" id="gapSummaryCard">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Verified Estimate Gap Summary</div>
+            <div class="card-hint" id="vehicleSummaryLine"></div>
+          </div>
+          <div id="verificationBadgeWrap"></div>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi-box">
+            <div class="kpi-label">Shop Estimate Total</div>
+            <div class="kpi-value" id="kpiShopTotal">$0.00</div>
+            <div class="kpi-sub" id="kpiShopSub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Insurer Estimate Total</div>
+            <div class="kpi-value" id="kpiInsurerTotal">-</div>
+            <div class="kpi-sub" id="kpiInsurerSub"></div>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <div class="kpi-label">Total Verified Gap</div>
+            <div class="kpi-value" id="kpiTotalGap">$0.00</div>
+            <div class="kpi-sub" id="kpiGapSub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Supplement Packet Total</div>
+            <div class="kpi-value" id="kpiPacketTotal">$0.00</div>
+            <div class="kpi-sub" id="kpiPacketSub">Shop + selected missing ops</div>
+          </div>
+        </div>
+
+        <div class="breakdown-strip">
+          <div class="bd-item">
+            <div class="bd-label">Labor &amp; Materials Rate Gap</div>
+            <div class="bd-val" id="bdRateGap">$0.00</div>
+          </div>
+          <div class="bd-item">
+            <div class="bd-label">OEM vs. Parts Price Gap</div>
+            <div class="bd-val" id="bdPartsGap">$0.00</div>
+          </div>
+          <div class="bd-item">
+            <div class="bd-label">Cut Labor / Clearcoat Hrs</div>
+            <div class="bd-val" id="bdCutHrs">$0.00</div>
+          </div>
+          <div class="bd-item">
+            <div class="bd-label">Omitted Shop Lines</div>
+            <div class="bd-val" id="bdOmitted">$0.00</div>
+          </div>
+          <div class="bd-item">
+            <div class="bd-label">Missing OEM / ADAS Ops</div>
+            <div class="bd-val" id="bdMissingOps">$0.00</div>
+          </div>
+        </div>
+
+        <div id="verificationWarnings" class="status-banner warn" style="margin-top: 12px;"></div>
+
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-primary" id="copyEmailBtn">Copy Adjuster Email</button>
+          <button type="button" class="btn btn-secondary" id="copyNotesBtn">Copy All CCC Line Notes</button>
+          <button type="button" class="btn btn-secondary" id="printPacketBtn">Print / Save Supplement Packet PDF</button>
+        </div>
+      </section>
+
+      <!-- FORENSIC AUDIT FINDINGS -->
+      <section class="card" id="findingsCard">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Verified Short-Pay &amp; Quote Findings</div>
+            <div class="card-hint">Deterministic line-by-line findings tied directly to the uploaded PDFs.</div>
+          </div>
+        </div>
+        <div id="findingsList" class="finding-list"></div>
+      </section>
+
+      <!-- INTERACTIVE MISSING OEM / MOTOR / ADAS OPERATIONS -->
+      <section class="card" id="missingOpsCard">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Missing OEM / MOTOR / ADAS Operations</div>
+            <div class="card-hint">Toggle any operation on or off - the Supplement Total, Gap, Adjuster Email, and CCC Notes recalculate live.</div>
+          </div>
+          <div class="badge-ok" id="missingOpsSumBadge">+$0.00 selected</div>
+        </div>
+        <div id="missingOpsList" class="finding-list"></div>
+      </section>
+
+      <!-- PARSED & RECONCILED LINE ITEMS -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Verified Line-by-Line Estimate</div>
+            <div class="card-hint" id="linesMetaHint"></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="est-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Section</th>
+                <th>Op</th>
+                <th>Description / Notes</th>
+                <th>Part #</th>
+                <th class="num">Price $</th>
+                <th class="num">Body</th>
+                <th class="num">Paint</th>
+                <th class="num">Mech</th>
+                <th class="num">Frame</th>
+                <th class="num">Gap $</th>
+              </tr>
+            </thead>
+            <tbody id="linesTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADJUSTER EMAIL & CCC LINE NOTES -->
+      <section class="card">
+        <div class="grid-2">
+          <div>
+            <div class="card-head">
+              <div class="card-title">Carrier-Ready Adjuster Email</div>
+              <button type="button" class="btn btn-secondary btn-sm no-print" id="copyEmailBtn2">Copy Email</button>
+            </div>
+            <label class="field" style="margin-bottom:8px;">Subject
+              <input type="text" id="emailSubject" readonly>
+            </label>
+            <textarea id="emailBody" class="code-area"></textarea>
+          </div>
+          <div>
+            <div class="card-head">
+              <div class="card-title">CCC ONE Line Notes</div>
+              <button type="button" class="btn btn-secondary btn-sm no-print" id="copyNotesBtn2">Copy Notes</button>
+            </div>
+            <textarea id="cccNotesBox" class="code-area" style="min-height: 266px;"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE = "https://collision-closer-api.joeperrone.workers.dev";
+      const STORAGE_KEY = "cc_estimate_gap_public_profile_v2";
+
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+
+      const state = {
+        files: [], // { id, file, name, kind, text, pageCount, ocrPages, scannedPages, status, ready }
+        auditResult: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function fmtMoney(cents) {
+        const neg = cents < 0;
+        const abs = Math.abs(Math.round(cents || 0));
+        const dollars = Math.floor(abs / 100);
+        const rem = abs % 100;
+        return (neg ? "-$" : "$") + dollars.toLocaleString("en-US") + "." + String(rem).padStart(2, "0");
+      }
+
+      function escHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showBanner(type, msg) {
+        const el = $("statusBanner");
+        if (!msg) {
+          el.className = "status-banner";
+          el.textContent = "";
+          return;
+        }
+        el.className = "status-banner show " + type;
+        el.textContent = msg;
+      }
+
+      function getShopProfile() {
+        return {
+          name: $("shopName").value.trim() || "Independent Collision Repair",
+          writer: $("shopWriter").value.trim(),
+          email: $("shopEmail").value.trim(),
+          address: $("shopAddress").value.trim(),
+          cityStateZip: $("shopCityStateZip").value.trim(),
+          phone: $("shopPhone").value.trim(),
+          bodyRate: parseFloat($("bodyRate").value) || 100,
+          paintRate: parseFloat($("paintRate").value) || 100,
+          mechRate: parseFloat($("mechRate").value) || 125,
+          frameRate: parseFloat($("frameRate").value) || 110,
+          supplyRate: parseFloat($("supplyRate").value) || 50,
+          taxRatePct: parseFloat($("taxRatePct").value) || 0,
+        };
+      }
+
+      function loadProfile() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!saved) return;
+          if (saved.name) $("shopName").value = saved.name;
+          if (saved.writer) $("shopWriter").value = saved.writer;
+          if (saved.email) $("shopEmail").value = saved.email;
+          if (saved.address) $("shopAddress").value = saved.address;
+          if (saved.cityStateZip) $("shopCityStateZip").value = saved.cityStateZip;
+          if (saved.phone) $("shopPhone").value = saved.phone;
+          if (saved.bodyRate != null) $("bodyRate").value = saved.bodyRate;
+          if (saved.paintRate != null) $("paintRate").value = saved.paintRate;
+          if (saved.mechRate != null) $("mechRate").value = saved.mechRate;
+          if (saved.frameRate != null) $("frameRate").value = saved.frameRate;
+          if (saved.supplyRate != null) $("supplyRate").value = saved.supplyRate;
+          if (saved.taxRatePct != null) $("taxRatePct").value = saved.taxRatePct;
+        } catch (_) {}
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getShopProfile()));
+          showBanner("ok", "Shop profile & posted rates saved.");
+        } catch (_) {}
+      }
+
+      // Strip repeated header/footer boilerplate so scanned pages with only a timestamp or page # still trigger OCR!
+      function stripPageBoilerplate(txt) {
+        return String(txt || "")
+          .replace(/Page\s+\d+(\s+of\s+\d+)?/gi, "")
+          .replace(/\d{1,2}\/\d{1,2}\/\d{2,4}\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?/gi, "")
+          .replace(/CONFIDENTIAL|COPY|DRAFT|PRELIMINARY/gi, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      // Reconstruct clean line-by-line text from pdf.js textContent items using Y/X coordinates
+      function buildLinesFromTextItems(items) {
+        const rows = new Map();
+        for (const it of (items || [])) {
+          const str = String(it.str || "");
+          if (!str.trim()) continue;
+          const x = it.transform ? it.transform[4] : 0;
+          const y = it.transform ? Math.round(it.transform[5] / 2) * 2 : 0;
+          if (!rows.has(y)) rows.set(y, []);
+          rows.get(y).push({ x, str });
+        }
+        const sortedYs = Array.from(rows.keys()).sort((a, b) => b - a);
+        const outLines = [];
+        for (const y of sortedYs) {
+          const cols = rows.get(y).sort((a, b) => a.x - b.x);
+          const line = cols.map((c) => c.str).join(" ").replace(/\s+/g, " ").trim();
+          if (line) outLines.push(line);
+        }
+        return outLines.join("\n");
+      }
+
+      async function ocrCanvasPage(canvas) {
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        // Primary: fast server-side vision OCR via /api/ocr-page
+        try {
+          const res = await fetch(API_BASE + "/api/ocr-page", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: dataUrl }),
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.ok && j.text && j.text.trim().length > 10) {
+              return j.text.trim();
+            }
+          }
+        } catch (_) {}
+        // Fallback: in-browser Tesseract.js
+        if (window.Tesseract) {
+          const r = await window.Tesseract.recognize(canvas, "eng");
+          return String(r && r.data && r.data.text ? r.data.text : "").trim();
+        }
+        return "";
+      }
+
+      function renderFileList() {
+        const list = $("fileList");
+        if (!state.files.length) {
+          list.innerHTML = "";
+          $("runAuditBtn").disabled = true;
+          return;
+        }
+        list.innerHTML = state.files
+          .map((item) => {
+            return (
+              '<div class="file-row" data-id="' + escHtml(item.id) + '">' +
+              '  <div>' +
+              '    <div class="file-name">' + escHtml(item.name) + "</div>" +
+              '    <div class="file-status">' + escHtml(item.status) + "</div>" +
+              "  </div>" +
+              '  <select class="kind-select" data-id="' + escHtml(item.id) + '">' +
+              '    <option value="shop_estimate"' + (item.kind === "shop_estimate" ? " selected" : "") + ">Shop Estimate (Ours)</option>" +
+              '    <option value="insurer_estimate"' + (item.kind === "insurer_estimate" ? " selected" : "") + ">Insurer / Carrier Estimate</option>" +
+              '    <option value="scan_report"' + (item.kind === "scan_report" ? " selected" : "") + ">Pre/Post-Scan Report</option>" +
+              '    <option value="equipment_report"' + (item.kind === "equipment_report" ? " selected" : "") + ">OEM Equipment Report</option>" +
+              "  </select>" +
+              '  <button type="button" class="btn btn-secondary btn-sm remove-file-btn" data-id="' + escHtml(item.id) + '">Remove</button>' +
+              "</div>"
+            );
+          })
+          .join("");
+
+        list.querySelectorAll(".kind-select").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const f = state.files.find((x) => x.id === e.target.dataset.id);
+            if (f) f.kind = e.target.value;
+          });
+        });
+
+        list.querySelectorAll(".remove-file-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            state.files = state.files.filter((x) => x.id !== e.target.dataset.id);
+            renderFileList();
+          });
+        });
+
+        const allReady = state.files.length > 0 && state.files.every((x) => x.ready);
+        $("runAuditBtn").disabled = !allReady;
+      }
+
+      async function extractPdf(item) {
+        try {
+          item.status = "Reading PDF pages...";
+          renderFileList();
+          const buf = await item.file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          item.pageCount = pdf.numPages;
+
+          const pageTexts = [];
+          const scannedPageNums = [];
+
+          for (let p = 1; p <= pdf.numPages; p++) {
+            item.status = "Extracting text: page " + p + " of " + pdf.numPages + "...";
+            renderFileList();
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            const txt = buildLinesFromTextItems(tc.items);
+            const meaningful = stripPageBoilerplate(txt);
+            // Per-page OCR check (NOT whole-PDF length!)
+            if (meaningful.length < 60) {
+              scannedPageNums.push(p);
+              pageTexts.push({ page: p, text: "" });
+            } else {
+              pageTexts.push({ page: p, text: txt });
+            }
+          }
+
+          if (scannedPageNums.length > 0) {
+            const maxOcr = Math.min(scannedPageNums.length, 10);
+            item.ocrPages = maxOcr;
+            for (let idx = 0; idx < maxOcr; idx++) {
+              const pNum = scannedPageNums[idx];
+              item.status = "Scanned page detected: OCR " + (idx + 1) + " of " + maxOcr + " (page " + pNum + ")...";
+              renderFileList();
+              const page = await pdf.getPage(pNum);
+              const viewport = page.getViewport({ scale: 1.8 });
+              const canvas = document.createElement("canvas");
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              const ctx = canvas.getContext("2d");
+              await page.render({ canvasContext: ctx, viewport }).promise;
+              const ocrText = await ocrCanvasPage(canvas);
+              const entry = pageTexts.find((x) => x.page === pNum);
+              if (entry) entry.text = ocrText;
+            }
+          }
+
+          item.text = pageTexts
+            .map((pt) => "--- PAGE " + pt.page + " ---\n" + pt.text)
+            .join("\n\n");
+          item.ready = true;
+          item.status =
+            "Ready: " +
+            item.pageCount +
+            " pages (" +
+            item.text.length.toLocaleString() +
+            " chars" +
+            (item.ocrPages ? ", " + item.ocrPages + " pages OCR'd" : "") +
+            ")";
+        } catch (err) {
+          item.ready = false;
+          item.status = "Error reading PDF: " + (err && err.message ? err.message : String(err));
+        }
+        renderFileList();
+      }
+
+      function guessFileKind(name, existingCount) {
+        const lower = String(name || "").toLowerCase();
+        if (/scan|dtc|autel|asTech/i.test(lower)) return "scan_report";
+        if (/equip|build\s*sheet|vin/i.test(lower)) return "equipment_report";
+        if (/geico|progressive|state\s*farm|allstate|plymouth|liberty|travelers|usaa|carrier|insurer|short/i.test(lower)) {
+          return "insurer_estimate";
+        }
+        return existingCount === 0 ? "shop_estimate" : "insurer_estimate";
+      }
+
+      async function handleIncomingFiles(fileListObj) {
+        const incoming = Array.from(fileListObj || []).filter((f) =>
+          f.name.toLowerCase().endsWith(".pdf")
+        );
+        if (!incoming.length) {
+          showBanner("err", "Please drop or select PDF files.");
+          return;
+        }
+        showBanner("", "");
+        for (const file of incoming) {
+          const item = {
+            id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            file,
+            name: file.name,
+            kind: guessFileKind(file.name, state.files.length),
+            text: "",
+            pageCount: 0,
+            ocrPages: 0,
+            status: "Queued...",
+            ready: false,
+          };
+          state.files.push(item);
+          renderFileList();
+          await extractPdf(item);
+        }
+      }
+
+      function recomputeLiveWithMissingOps() {
+        const res = state.auditResult;
+        if (!res) return;
+
+        const ops = res.missingOperations || [];
+        const selectedOps = ops.filter((m) => m.selected);
+        const selectedCents = selectedOps.reduce((acc, m) => acc + (m.estImpactCents || 0), 0);
+        const taxRatePct = (res.shopProfile && res.shopProfile.taxRatePct) || 0;
+        const selectedTaxableCents = selectedOps
+          .filter((m) => m.taxable !== false)
+          .reduce((acc, m) => acc + (m.estImpactCents || 0), 0);
+        const extraTaxCents = Math.round(selectedTaxableCents * (taxRatePct / 100));
+        const selectedWithTaxCents = selectedCents + extraTaxCents;
+
+        const gs = res.gapSummary || {};
+        const directGapCents = gs.directEstimateGapCents || 0;
+        const totalGapCents = directGapCents + selectedWithTaxCents;
+        const packetTotalCents = (res.totals ? res.totals.grandTotalCents : 0) + selectedWithTaxCents;
+
+        $("bdMissingOps").textContent = fmtMoney(selectedCents);
+        $("missingOpsSumBadge").textContent = "+" + fmtMoney(selectedCents) + " selected";
+        $("kpiTotalGap").textContent = fmtMoney(totalGapCents);
+        $("kpiGapSub").textContent =
+          gs.insurerTotalCents > 0
+            ? "Direct gap " + fmtMoney(directGapCents) + " + missing ops " + fmtMoney(selectedWithTaxCents)
+            : "Missing OEM/ADAS ops (incl. tax)";
+        $("kpiPacketTotal").textContent = fmtMoney(packetTotalCents);
+        $("kpiPacketSub").textContent =
+          "Shop " + fmtMoney(res.totals.grandTotalCents) + " + " + selectedOps.length + " added op(s)";
+
+        // Refresh Adjuster Email & CCC Notes with currently checked Missing Ops
+        if (res.adjusterEmail) {
+          let body = res.adjusterEmail.body || "";
+          const baseTotalStr = fmtMoney(res.totals.grandTotalCents);
+          const packetStr = fmtMoney(packetTotalCents);
+          body = body.replace(
+            /Gross Total: \$[\d,]+\.\d{2} \(Net after \$[\d,]+\.\d{2} deductible: \$[\d,]+\.\d{2}\)/,
+            "Gross Total: " + packetStr + " (Base Shop Estimate: " + baseTotalStr + ", Selected Missing Ops: +" + fmtMoney(selectedWithTaxCents) + ")"
+          );
+          $("emailBody").value = body;
+        }
+
+        const noteBlocks = [];
+        for (const l of (res.reconciledLines || [])) {
+          if (l.note) {
+            noteBlocks.push(
+              "Line " + l.lineNo + " | " + (l.op || "-") + " " + l.description + (l.partNumber ? " [" + l.partNumber + "]" : "") +
+              "\nNOTE: " + l.note
+            );
+          }
+        }
+        for (const m of selectedOps) {
+          noteBlocks.push(
+            "ADD OP | " + m.title + " (Est. " + fmtMoney(m.estImpactCents) + ")\nNOTE: " + m.detail
+          );
+        }
+        $("cccNotesBox").value = noteBlocks.length
+          ? noteBlocks.join("\n\n")
+          : "All parsed lines matched cleanly with no contested line notes.";
+      }
+
+      function renderResults(res) {
+        state.auditResult = res;
+        $("resultsRoot").classList.remove("hidden");
+
+        const fs = res.fileSummary || {};
+        const vehicle = [fs.vehicleYear, fs.vehicleMake, fs.vehicleModel, fs.vehicleTrim]
+          .filter(Boolean)
+          .join(" ")
+          .trim() || "Uploaded Vehicle";
+        const metaParts = [vehicle];
+        if (fs.vin) metaParts.push("VIN: " + fs.vin);
+        if (fs.customerName) metaParts.push("Customer: " + fs.customerName);
+        if (fs.carrier) metaParts.push("Carrier: " + fs.carrier);
+        if (fs.claimNumber) metaParts.push("Claim #: " + fs.claimNumber);
+        $("vehicleSummaryLine").textContent = metaParts.join("  |  ");
+
+        // Penny-check verification badge
+        const v = res.verification || {};
+        const badgeWrap = $("verificationBadgeWrap");
+        if (v.shopVerifiedToPenny && (v.insurerVerifiedToPenny === null || v.insurerVerifiedToPenny === true)) {
+          badgeWrap.innerHTML = '<span class="badge-ok">&#10003; Verified to the penny</span>';
+        } else {
+          const d = v.shopVerification ? v.shopVerification.grandTotalDeltaCents : 0;
+          badgeWrap.innerHTML = '<span class="badge-warn">&#9888; Variance: ' + escHtml(fmtMoney(d)) + "</span>";
+        }
+
+        const warnEl = $("verificationWarnings");
+        if (v.warnings && v.warnings.length > 0) {
+          warnEl.className = "status-banner show err";
+          warnEl.textContent = "Parser Cross-Check Notes: " + v.warnings.join(" | ");
+        } else {
+          warnEl.className = "status-banner";
+          warnEl.textContent = "";
+        }
+
+        const gs = res.gapSummary || {};
+        const t = res.totals || {};
+
+        $("kpiShopTotal").textContent = t.grandTotalFormatted || fmtMoney(t.grandTotalCents);
+        $("kpiShopSub").textContent =
+          (res.reconciledLines ? res.reconciledLines.length : 0) +
+          " lines | Body " + (t.bodyHrs || 0).toFixed(1) + "h | Paint " + (t.paintHrs || 0).toFixed(1) + "h";
+
+        if (gs.insurerTotalCents > 0) {
+          $("kpiInsurerTotal").textContent = gs.insurerTotalFormatted;
+          $("kpiInsurerSub").textContent =
+            (fs.insurerLabel || "Carrier") +
+            (fs.insurerBodyRate ? " @ $" + fs.insurerBodyRate.toFixed(2) + "/hr" : "");
+        } else {
+          $("kpiInsurerTotal").textContent = "Single PDF";
+          $("kpiInsurerSub").textContent = "Drop carrier PDF for 2-way gap";
+        }
+
+        $("bdRateGap").textContent = gs.laborRateGapFormatted || "$0.00";
+        $("bdPartsGap").textContent = gs.partsGapFormatted || "$0.00";
+        $("bdCutHrs").textContent = gs.cutHoursGapFormatted || "$0.00";
+        $("bdOmitted").textContent = gs.omittedLinesGapFormatted || "$0.00";
+
+        // Findings
+        const fList = $("findingsList");
+        const findings = res.auditFindings || [];
+        if (!findings.length) {
+          fList.innerHTML = '<div class="card-hint">No short-pay cuts or expired quotes detected on this single estimate. Check Missing OEM / ADAS Operations below.</div>';
+        } else {
+          fList.innerHTML = findings
+            .map((f) => {
+              return (
+                '<div class="finding-card ' + (f.severity === "medium" ? "medium" : "high") + '">' +
+                '  <div class="finding-top">' +
+                '    <div class="finding-title">' + escHtml(f.title) + "</div>" +
+                '    <div class="finding-impact">' + (f.estImpactCents ? "+" + escHtml(fmtMoney(f.estImpactCents)) : "") + "</div>" +
+                "  </div>" +
+                '  <div class="finding-detail">' + escHtml(f.detail) + "</div>" +
+                "</div>"
+              );
+            })
+            .join("");
+        }
+
+        // Interactive Missing OEM / MOTOR / ADAS Operations
+        const mList = $("missingOpsList");
+        const mOps = res.missingOperations || [];
+        if (!mOps.length) {
+          mList.innerHTML = '<div class="card-hint">All checked MOTOR / OEM / ADAS operations are already present on this estimate.</div>';
+        } else {
+          mList.innerHTML = mOps
+            .map((m, idx) => {
+              return (
+                '<label class="missing-op-row">' +
+                '  <input type="checkbox" class="missing-op-cb" data-idx="' + idx + '"' + (m.selected ? " checked" : "") + ">" +
+                '  <div class="missing-op-body">' +
+                '    <div class="finding-top">' +
+                '      <div class="finding-title">' + escHtml(m.title) + "</div>" +
+                '      <div class="finding-impact">+' + escHtml(fmtMoney(m.estImpactCents)) + "</div>" +
+                "    </div>" +
+                '    <div class="finding-detail">' + escHtml(m.detail) + "</div>" +
+                "  </div>" +
+                "</label>"
+              );
+            })
+            .join("");
+
+          mList.querySelectorAll(".missing-op-cb").forEach((cb) => {
+            cb.addEventListener("change", (e) => {
+              const i = parseInt(e.target.dataset.idx, 10);
+              if (state.auditResult && state.auditResult.missingOperations[i]) {
+                state.auditResult.missingOperations[i].selected = e.target.checked;
+                recomputeLiveWithMissingOps();
+              }
+            });
+          });
+        }
+
+        // Line items table
+        $("linesMetaHint").textContent =
+          "Parts: " + (t.partsFormatted || "$0.00") +
+          " | Misc: " + (t.miscFormatted || "$0.00") +
+          " | Tax (" + (t.taxRatePct || 0) + "%): " + (t.salesTaxFormatted || "$0.00") +
+          " | Grand Total: " + (t.grandTotalFormatted || "$0.00") +
+          (res.engine && res.engine.elapsedMs != null ? "  (computed in " + res.engine.elapsedMs + "ms)" : "");
+
+        $("linesTbody").innerHTML = (res.reconciledLines || [])
+          .map((l) => {
+            const cls = l.gapStatus === "omitted" ? "row-omitted" : l.gapStatus === "cut" ? "row-cut" : "";
+            return (
+              '<tr class="' + cls + '">' +
+              "  <td>" + escHtml(l.lineNo) + "</td>" +
+              "  <td>" + escHtml(l.section) + "</td>" +
+              "  <td>" + escHtml(l.op || "-") + "</td>" +
+              "  <td>" + escHtml(l.description) + (l.partType ? " [" + escHtml(l.partType) + "]" : "") +
+                 (l.note ? '<span class="line-note">' + escHtml(l.note) + "</span>" : "") + "</td>" +
+              "  <td>" + escHtml(l.partNumber || "") + "</td>" +
+              '  <td class="num">' + (l.extPriceCents ? escHtml(fmtMoney(l.extPriceCents)) : "") + "</td>" +
+              '  <td class="num">' + (l.bodyHrs ? l.bodyHrs.toFixed(1) : "") + "</td>" +
+              '  <td class="num">' + (l.paintHrs ? l.paintHrs.toFixed(1) : "") + "</td>" +
+              '  <td class="num">' + (l.mechHrs ? l.mechHrs.toFixed(1) : "") + "</td>" +
+              '  <td class="num">' + (l.frameHrs ? l.frameHrs.toFixed(1) : "") + "</td>" +
+              '  <td class="num">' + (l.gapCents ? escHtml(fmtMoney(l.gapCents)) : "") + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        $("emailSubject").value = (res.adjusterEmail && res.adjusterEmail.subject) || "";
+        recomputeLiveWithMissingOps();
+      }
+
+      async function runAudit() {
+        if (!state.files.length) return;
+        $("runAuditBtn").disabled = true;
+        showBanner("info", "Running penny-exact deterministic estimate gap audit...");
+        try {
+          const payload = {
+            shopProfile: getShopProfile(),
+            supplementLabel: $("supplementLabel").value.trim() || "Supplement of Record 2",
+            ccCustomer: $("ccCustomer").checked,
+            documents: state.files.map((f) => ({
+              name: f.name,
+              kind: f.kind,
+              text: f.text,
+            })),
+          };
+          const res = await fetch(API_BASE + "/api/audit-estimate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Audit failed (" + res.status + ")");
+          }
+          renderResults(data);
+          showBanner("ok", "Verified estimate gap audit complete (" + (data.engine && data.engine.elapsedMs != null ? data.engine.elapsedMs + "ms" : "done") + ").");
+        } catch (err) {
+          showBanner("err", "Audit error: " + (err && err.message ? err.message : String(err)));
+        } finally {
+          $("runAuditBtn").disabled = false;
+        }
+      }
+
+      async function copyText(text, btn, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch (_) {
+          showBanner("err", "Clipboard blocked by browser - select and copy from the box below.");
+        }
+      }
+
+      // Wire events
+      loadProfile();
+      $("saveProfileBtn").addEventListener("click", saveProfile);
+
+      const dz = $("dropzone");
+      const fi = $("fileInput");
+      dz.addEventListener("click", () => fi.click());
+      dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") fi.click(); });
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        handleIncomingFiles(e.dataTransfer.files);
+      });
+      fi.addEventListener("change", (e) => {
+        handleIncomingFiles(e.target.files);
+        fi.value = "";
+      });
+
+      $("clearFilesBtn").addEventListener("click", () => {
+        state.files = [];
+        state.auditResult = null;
+        $("resultsRoot").classList.add("hidden");
+        showBanner("", "");
+        renderFileList();
+      });
+
+      $("runAuditBtn").addEventListener("click", runAudit);
+
+      const doCopyEmail = (btn) => {
+        const full = "Subject: " + $("emailSubject").value + "\n\n" + $("emailBody").value;
+        copyText(full, btn, "Email");
+      };
+      const doCopyNotes = (btn) => copyText($("cccNotesBox").value, btn, "Notes");
+
+      $("copyEmailBtn").addEventListener("click", function () { doCopyEmail(this); });
+      $("copyEmailBtn2").addEventListener("click", function () { doCopyEmail(this); });
+      $("copyNotesBtn").addEventListener("click", function () { doCopyNotes(this); });
+      $("copyNotesBtn2").addEventListener("click", function () { doCopyNotes(this); });
+      $("printPacketBtn").addEventListener("click", () => window.print());
+
+      // Expose renderResults on window for local automated verification screenshots
+      window.__renderAuditResult = renderResults;
+    })();
+  </script>
 </body>
 </html>
