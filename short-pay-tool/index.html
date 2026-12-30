@@ -555,16 +555,16 @@
       table.est-table { min-width: 0; font-size: 11px; }
     }
 
-    /* 3-Tab Tool Navigation */
+    /* 3-Tab Tool Navigation (Compact Horizontal Segmented Control) */
     .tool-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 4px;
+      margin-bottom: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px;
+      border-radius: 10px;
+      padding: 4px;
     }
 
     .tool-tab {
@@ -572,13 +572,16 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--platinum);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 11px 12px;
-      border-radius: 8px;
+      padding: 9px 8px;
+      border-radius: 7px;
       cursor: pointer;
       text-align: center;
-      line-height: 1.25;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -818,55 +821,295 @@
     }
 
     @media (max-width: 480px) {
-      .tool-tabs { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-      .tool-tab { padding: 10px 10px; font-size: 13px; }
+      .topbar { padding-bottom: 10px; margin-bottom: 12px; gap: 6px; }
+      .tool-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-bottom: 12px; }
+      .tool-tab { padding: 8px 4px; font-size: 12px; }
       .bench-strip, .compare-grid, .calc-kpi-grid { grid-template-columns: minmax(0, 1fr); }
       .op-chip-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
 
-    /* Tab 2: 20-Second Guided Estimator & QuickBooks P&L Upload */
-    .guided-card {
-      border-color: rgba(200, 30, 43, 0.45);
-      background: linear-gradient(180deg, rgba(200, 30, 43, 0.06) 0%, var(--surface) 48%);
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin: 12px 0 14px;
-      background: var(--surface-2);
+    /* Tab 2: Visceral Live Scoreboard, Thumb Sliders & Exact-Numbers Drawer */
+    .scoreboard-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 4px;
+      border-top: 3px solid var(--crimson);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .mode-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
+    .sb-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .sb-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--platinum);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .mode-btn:hover { color: var(--bone); }
-    .mode-btn.active {
+    .sb-hero-num {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--bone);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+    }
+
+    .sb-pay-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--platinum);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+
+    .sb-subtag {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-subtag.crimson {
+      color: #FCA5A5;
+      font-weight: 700;
+    }
+
+    /* Visual Comparison Bar */
+    .sb-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .sb-bar-track {
+      position: relative;
+      height: 18px;
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .sb-bar-insurer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--platinum);
+      border-radius: 999px 0 0 999px;
+      transition: width 0.08s linear;
+    }
+
+    .sb-bar-gap {
+      position: absolute;
+      top: 0;
+      bottom: 0;
       background: var(--crimson);
+      transition: left 0.08s linear, width 0.08s linear;
+    }
+
+    .sb-bar-breakeven {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 3px;
+      background: var(--bone);
+      box-shadow: 0 0 0 1px var(--obsidian);
+      z-index: 3;
+      transition: left 0.08s linear;
+    }
+
+    .sb-bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--platinum);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Annual Bleed Gut-Punch Strip */
+    .sb-bleed-banner {
+      background: rgba(200, 30, 43, 0.16);
+      border: 1px solid var(--crimson);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 14px;
+    }
+
+    .sb-bleed-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FCA5A5;
+    }
+
+    .sb-bleed-val {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--bone);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-bleed-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FCA5A5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sb-cta-btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    /* 5 Big Thumb-Friendly Sliders */
+    .sliders-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .slider-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .slider-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slider-label {
+      font-size: 14px;
+      font-weight: 700;
       color: var(--bone);
     }
 
-    .pay-unit-wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 6px;
+    .slider-pill {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--bone);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cc-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2.5px solid var(--bone);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .cc-range::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2.5px solid var(--bone);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Closed-by-default Exact Numbers & QuickBooks P&L Drawer */
+    .drawer-toggle-btn {
+      width: 100%;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--platinum);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-toggle-btn:hover {
+      border-color: var(--crimson);
+      color: var(--bone);
+    }
+
+    .drawer-body {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
     }
 
     .unit-toggle {
@@ -885,7 +1128,7 @@
       color: var(--platinum);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 9px;
+      padding: 6px 9px;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
@@ -896,48 +1139,11 @@
       color: var(--bone);
     }
 
-    .derive-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .derive-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 13px;
-    }
-
-    .derive-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--platinum);
-      font-weight: 700;
-    }
-
-    .derive-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--bone);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .derive-formula {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
     .pnl-dropzone {
       border: 1.5px dashed var(--border);
       border-radius: 10px;
       background: var(--surface-2);
-      padding: 22px 16px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
@@ -949,8 +1155,8 @@
     }
 
     .pnl-verify-box {
-      margin-top: 14px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -958,7 +1164,7 @@
 
     .pnl-line-list {
       list-style: none;
-      margin: 8px 0 12px;
+      margin: 8px 0 10px;
       padding: 0;
       display: grid;
       gap: 6px;
@@ -982,21 +1188,67 @@
       white-space: nowrap;
     }
 
+    .derive-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .derive-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .derive-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--platinum);
+      font-weight: 700;
+    }
+
+    .derive-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .derive-formula {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .field-flash {
       outline: 2px solid var(--crimson) !important;
       background: rgba(200, 30, 43, 0.14) !important;
-      transition: background 0.4s ease, outline-color 0.4s ease;
     }
 
-    @media (max-width: 768px) {
-      .derive-strip { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) {
+      .calc-desktop-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .scoreboard-card, .sliders-card { margin-bottom: 0; }
+      .sb-hero-num { font-size: 46px; }
+      .sb-bleed-val { font-size: 34px; }
     }
 
     @media (max-width: 480px) {
-      .mode-switch { grid-template-columns: minmax(0, 1fr); }
-      .pay-unit-wrap { grid-template-columns: minmax(0, 1fr); }
+      .scoreboard-card { padding: 14px 13px; }
+      .sliders-card { padding: 14px 13px; }
+      .sb-hero-num { font-size: 34px; }
+      .sb-pay-num { font-size: 24px; }
+      .sb-bleed-val { font-size: 26px; }
+      .derive-strip { grid-template-columns: minmax(0, 1fr); }
     }
-
   </style>
 </head>
 <body>
@@ -1011,15 +1263,9 @@
 
     <!-- 3-TAB NAVIGATION -->
     <nav class="tool-tabs no-print" role="tablist" aria-label="Collision Closer Tools">
-      <button type="button" class="tool-tab active" role="tab" aria-selected="true" data-tab="gap" id="tabBtnGap">
-        1. Estimate Gap &amp; Supplement Engine
-      </button>
-      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="calc" id="tabBtnCalc">
-        2. True Labor Rate Calculator
-      </button>
-      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="vault" id="tabBtnVault">
-        3. Carrier Paid-Op &amp; Rate Proof Vault
-      </button>
+      <button type="button" class="tool-tab active" role="tab" aria-selected="true" data-tab="gap" id="tabBtnGap">Estimate Gap</button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="calc" id="tabBtnCalc">Door Rate</button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="vault" id="tabBtnVault">Proof Vault</button>
     </nav>
 
     <!-- TAB 1: ESTIMATE GAP & SUPPLEMENT ENGINE -->
@@ -1274,93 +1520,127 @@
 
     </div><!-- /#tabPanelGap -->
 
-    <!-- TAB 2: TRUE LABOR RATE CALCULATOR -->
+    <!-- TAB 2: TRUE LABOR RATE CALCULATOR (LIVE SCOREBOARD) -->
     <div id="tabPanelCalc" class="tab-panel hidden">
-      <!-- 20-SECOND GUIDED ESTIMATOR + QUICKBOOKS P&L UPLOAD -->
-      <section class="card guided-card" id="guidedHelperCard">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Don't Know Your Numbers? Build Them in 20 Seconds</div>
-            <div class="card-hint">Most shop owners guess and hope what is left is enough. Answer 4 counter-level numbers or drop a QuickBooks P&amp;L (PDF/CSV) to populate your calculator automatically.</div>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="toggleGuidedBtn" aria-expanded="true">Hide Helper</button>
-        </div>
-
-        <div id="guidedHelperBody">
-          <div class="mode-switch" role="tablist" aria-label="Guided Estimator Mode">
-            <button type="button" class="mode-btn active" id="modeBtnQuick" data-mode="quick" role="tab" aria-selected="true">
-              Mode A: 4-Number Quick Estimate
-            </button>
-            <button type="button" class="mode-btn" id="modeBtnPnl" data-mode="pnl" role="tab" aria-selected="false">
-              Mode B: Drop QuickBooks P&amp;L (PDF or CSV)
-            </button>
+      <div class="calc-desktop-grid">
+        <!-- HERO LIVE SCOREBOARD (100% ABOVE THE FOLD ON 390x844) -->
+        <section class="scoreboard-card" aria-live="polite">
+          <div class="sb-top-row">
+            <div>
+              <div class="sb-eyebrow">Your Real Door Rate</div>
+              <div class="sb-hero-num" id="sbRealRate">$93/hr</div>
+              <div class="sb-subtag" id="sbBreakevenTag">Break-even: $56/hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="sb-eyebrow">What They Pay You</div>
+              <div class="sb-pay-num" id="sbInsurerRate">$58/hr</div>
+              <div class="sb-subtag crimson" id="sbGapTag">-$35/hr hole</div>
+            </div>
           </div>
 
-          <!-- MODE A: 4-NUMBER QUICK ESTIMATE -->
-          <div id="guidedModeQuick">
-            <div class="grid-3" style="margin-bottom: 10px;">
-              <label class="field">1. Body &amp; Paint Techs
-                <input type="number" id="qTechs" min="1" max="100" step="1" value="4">
-              </label>
-              <div class="field">
-                <span>2. Average Tech Pay</span>
-                <div class="pay-unit-wrap">
-                  <input type="number" id="qTechPay" min="1" step="1" value="28" aria-label="Average Tech Pay">
-                  <div class="unit-toggle" role="group" aria-label="Tech Pay Unit">
-                    <button type="button" class="unit-btn active" id="qUnitHr" data-unit="hr">$/flagged hr</button>
-                    <button type="button" class="unit-btn" id="qUnitWk" data-unit="wk">$/week</button>
-                  </div>
-                </div>
-              </div>
-              <label class="field">3. Monthly Rent / Mortgage ($)
-                <input type="number" id="qRent" min="0" step="100" value="6500">
-              </label>
-              <label class="field">4. Cars Fixed Per Month
-                <input type="number" id="qCars" min="1" max="2000" step="1" value="55">
-              </label>
-              <label class="field">Avg Billable Hrs / Car (Editable)
-                <input type="number" id="qAvgHrs" min="1" max="100" step="0.5" value="18">
-              </label>
+          <!-- VISUAL HORIZONTAL COMPARISON BAR -->
+          <div class="sb-bar-wrap">
+            <div class="sb-bar-track" aria-label="Labor rate comparison bar">
+              <div class="sb-bar-insurer" id="sbBarInsurer" style="width:55%;"></div>
+              <div class="sb-bar-gap" id="sbBarGap" style="left:55%; width:33%;"></div>
+              <div class="sb-bar-breakeven" id="sbBarBreakeven" style="left:53%;" title="Break-Even Rate"></div>
             </div>
-
-            <div class="derive-strip">
-              <div class="derive-box">
-                <div class="derive-label">Derived Monthly Billable Hours</div>
-                <div class="derive-val" id="qOutHours">990 hrs</div>
-                <div class="derive-formula" id="qFormulaHours">55 cars x 18 avg billable labor hrs per repair order</div>
-              </div>
-              <div class="derive-box">
-                <div class="derive-label">Derived Direct Tech Wages</div>
-                <div class="derive-val" id="qOutWages">$27,720</div>
-                <div class="derive-formula" id="qFormulaWages">990 billable hrs x $28.00/flagged hr</div>
-              </div>
-              <div class="derive-box">
-                <div class="derive-label">Estimated Monthly Overhead</div>
-                <div class="derive-val" id="qOutOverhead">$27,300</div>
-                <div class="derive-formula" id="qFormulaOverhead">Rent ($6,500) x 4.2 for typical shop fixed costs (utilities, insurance, office/estimator payroll, software, equipment). Tweak any number below.</div>
-              </div>
+            <div class="sb-bar-legend">
+              <span><span class="sb-legend-dot" style="background:var(--bone);"></span>Break-Even <strong id="sbLegBe">$56</strong></span>
+              <span><span class="sb-legend-dot" style="background:var(--platinum);"></span>Insurer <strong id="sbLegIns">$58</strong></span>
+              <span><span class="sb-legend-dot" style="background:var(--crimson);"></span>Gap <strong id="sbLegGap">-$35/hr</strong></span>
             </div>
-
-            <div class="btn-row" style="margin-top: 14px;">
-              <button type="button" class="btn btn-primary" id="fillFromQuickBtn">Fill Calculator &amp; Show My True Door Rate</button>
-            </div>
-            <div id="quickStatusBanner" class="status-banner"></div>
           </div>
 
-          <!-- MODE B: QUICKBOOKS P&L PDF / CSV UPLOAD -->
-          <div id="guidedModePnl" class="hidden">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-              <span class="bench-tag">100% Private: Your P&amp;L stays on your device and is never uploaded.</span>
+          <!-- YOUR ANNUAL BLEED GUT-PUNCH -->
+          <div class="sb-bleed-banner">
+            <div>
+              <div class="sb-bleed-label">Your Annual Bleed</div>
+              <div class="sb-bleed-val" id="sbAnnualBleed">$411,360 / yr</div>
+            </div>
+            <div class="sb-bleed-sub" id="sbMonthlyBleed">$34,280 / mo lost</div>
+          </div>
+
+          <button type="button" class="btn btn-primary sb-cta-btn" id="applyTargetRateBtn">Use $93/hr on My Estimate -&gt;</button>
+          <div id="calcErrorMsg" class="status-banner"></div>
+        </section>
+
+        <!-- 5 BIG THUMB-FRIENDLY SLIDERS -->
+        <section class="sliders-card">
+          <div class="slider-list">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label class="slider-label" for="slInsurer">What Insurers Pay You Now</label>
+                <span class="slider-pill" id="slInsurerVal">$58/hr</span>
+              </div>
+              <input type="range" class="cc-range" id="slInsurer" min="40" max="140" step="1" value="58">
+              <div class="slider-bounds"><span>$40/hr</span><span>$140/hr</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label class="slider-label" for="slTechs">Body &amp; Paint Techs</label>
+                <span class="slider-pill" id="slTechsVal">4 techs</span>
+              </div>
+              <input type="range" class="cc-range" id="slTechs" min="1" max="20" step="1" value="4">
+              <div class="slider-bounds"><span>1 tech</span><span>20 techs</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label class="slider-label" for="slTechPay">Average Tech Pay</label>
+                <span class="slider-pill" id="slTechPayVal">$28/hr</span>
+              </div>
+              <input type="range" class="cc-range" id="slTechPay" min="18" max="55" step="1" value="28">
+              <div class="slider-bounds"><span id="slTechPayMin">$18/hr</span><span id="slTechPayMax">$55/hr</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label class="slider-label" for="slRent">Monthly Rent / Mortgage</label>
+                <span class="slider-pill" id="slRentVal">$6,500</span>
+              </div>
+              <input type="range" class="cc-range" id="slRent" min="2000" max="25000" step="500" value="6500">
+              <div class="slider-bounds"><span>$2,000</span><span>$25,000</span></div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label class="slider-label" for="slCars">Cars Fixed Per Month</label>
+                <span class="slider-pill" id="slCarsVal">55 cars</span>
+              </div>
+              <input type="range" class="cc-range" id="slCars" min="15" max="200" step="5" value="55">
+              <div class="slider-bounds"><span>15 cars</span><span>200 cars</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ONE CLOSED-BY-DEFAULT DRAWER: EXACT NUMBERS & QUICKBOOKS P&L -->
+      <div style="margin-top: 14px;">
+        <button type="button" class="drawer-toggle-btn" id="toggleExactDrawerBtn" aria-expanded="false">
+          <span>Have your exact numbers? Fine-tune or drop QuickBooks P&amp;L</span>
+          <span id="drawerChevron" style="color:var(--crimson); font-weight:800;">+ Open</span>
+        </button>
+
+        <div id="exactDrawerBody" class="drawer-body hidden">
+          <!-- QUICKBOOKS P&L UPLOAD (100% LOCAL IN BROWSER) -->
+          <div style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <div>
+                <div style="font-size:14px; font-weight:800; color:var(--bone);">Drop QuickBooks P&amp;L (PDF or CSV)</div>
+                <div style="font-size:12px; color:var(--muted);">100% Private: stays on your device and is never uploaded.</div>
+              </div>
               <div class="unit-toggle" role="group" aria-label="P&L Period">
-                <button type="button" class="unit-btn active" id="pnlPeriodAuto" data-period="auto">Auto-Detect</button>
-                <button type="button" class="unit-btn" id="pnlPeriodMonthly" data-period="monthly">Monthly (/1)</button>
+                <button type="button" class="unit-btn active" id="pnlPeriodAuto" data-period="auto">Auto</button>
+                <button type="button" class="unit-btn" id="pnlPeriodMonthly" data-period="monthly">Monthly</button>
                 <button type="button" class="unit-btn" id="pnlPeriodAnnual" data-period="annual">Annual (/12)</button>
               </div>
             </div>
 
             <div id="pnlDropzone" class="pnl-dropzone" tabindex="0" role="button" aria-label="Upload QuickBooks P&L PDF or CSV">
-              <div class="dropzone-title">Drop QuickBooks Profit &amp; Loss (PDF or CSV) here or tap to browse</div>
-              <div class="dropzone-sub">Parsed locally in your browser. Automatically detects Monthly vs. Annual P&amp;L ranges and pulls Operating Overhead + Direct Tech Payroll.</div>
+              <div class="dropzone-title" style="font-size:14px;">Drop QuickBooks Profit &amp; Loss (PDF or CSV) or tap to browse</div>
+              <div class="dropzone-sub" style="font-size:12px;">Pulls Operating Overhead &amp; Direct Tech Wages straight into the live scoreboard.</div>
               <input type="file" id="pnlFileInput" accept=".csv,.pdf,text/csv,application/pdf" class="hidden">
             </div>
 
@@ -1368,107 +1648,68 @@
 
             <div id="pnlVerifyBox" class="pnl-verify-box hidden">
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:14px; color:var(--bone);">Found on your P&amp;L:</strong>
+                <strong style="font-size:13.5px; color:var(--bone);">Found on your P&amp;L:</strong>
                 <span class="live-tag" id="pnlPeriodBadge">Monthly P&amp;L</span>
               </div>
-              <div class="derive-strip" style="margin-top:6px; margin-bottom:10px;">
+              <div class="derive-strip" style="margin-bottom:10px;">
                 <div class="derive-box">
-                  <div class="derive-label">Extracted Monthly Overhead</div>
+                  <div class="derive-label">Monthly Overhead</div>
                   <div class="derive-val" id="pnlOutOverhead">--</div>
-                  <div class="derive-formula" id="pnlOutOverheadSub">Operating expenses excluding direct tech payroll</div>
+                  <div class="derive-formula" id="pnlOutOverheadSub">Operating expenses</div>
                 </div>
                 <div class="derive-box">
-                  <div class="derive-label">Extracted Monthly Tech Wages</div>
+                  <div class="derive-label">Monthly Tech Wages</div>
                   <div class="derive-val" id="pnlOutWages">--</div>
-                  <div class="derive-formula" id="pnlOutWagesSub">Direct labor / technician payroll lines</div>
+                  <div class="derive-formula" id="pnlOutWagesSub">Direct labor lines</div>
                 </div>
                 <div class="derive-box">
-                  <div class="derive-label">Period Divisor Applied</div>
-                  <div class="derive-val" id="pnlOutDivisor">1 mo</div>
-                  <div class="derive-formula" id="pnlOutDivisorSub">Toggle Monthly / Annual above if needed</div>
+                  <div class="derive-label">Period Divisor</div>
+                  <div class="derive-val" id="pnlOutDivisor">/ 1 mo</div>
+                  <div class="derive-formula">Toggle Monthly/Annual above</div>
                 </div>
               </div>
               <ul class="pnl-line-list" id="pnlMatchedLines"></ul>
-              <div class="btn-row">
-                <button type="button" class="btn btn-primary" id="applyPnlBtn">Apply to Calculator</button>
-              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="applyPnlBtn">Apply P&amp;L to Scoreboard</button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">True Labor Rate Calculator</div>
-            <div class="card-hint">Calculate your real break-even door rate, target posted door rate at your net margin, and monthly/annual profit leak from insurer short-pays.</div>
+          <!-- EXACT OVERRIDE INPUTS -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div>
+              <div style="font-size:14px; font-weight:800; color:var(--bone);">Exact Shop Overrides</div>
+              <div style="font-size:12px; color:var(--muted);">Sliders estimate 18 hrs/car and Rent x 4.2. Override any exact number below to update the scoreboard live.</div>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="Tech Pay Unit">
+              <button type="button" class="unit-btn active" id="qUnitHr" data-unit="hr">$/flagged hr</button>
+              <button type="button" class="unit-btn" id="qUnitWk" data-unit="wk">$/week</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="resetCalcBtn">Load Example</button>
-        </div>
 
-        <div class="grid-3" style="margin-bottom: 12px;">
-          <label class="field">Monthly Shop Overhead ($)
-            <input type="number" id="calcOverhead" min="0" step="100" value="28000">
-          </label>
-          <label class="field">Monthly Direct Tech Wages ($)
-            <input type="number" id="calcWages" min="0" step="100" value="32000">
-          </label>
-          <label class="field">Monthly Billable Hours
-            <input type="number" id="calcHours" min="0" step="1" value="800">
-          </label>
-          <label class="field">Current Insurer Rate ($/hr)
-            <input type="number" id="calcCurrentRate" min="0" step="0.50" value="58">
-          </label>
-          <label class="field">Target Net Margin (%)
-            <input type="number" id="calcMargin" min="0" max="99" step="1" value="40">
-          </label>
-          <label class="field">Avg Short-Pay per Car ($)
-            <input type="number" id="calcAvgShort" min="0" step="10" value="220">
-          </label>
-          <label class="field">Short-Paid Cars / Month
-            <input type="number" id="calcCars" min="0" step="1" value="6">
-          </label>
-        </div>
-
-        <div id="calcErrorMsg" class="status-banner"></div>
-
-        <div class="calc-kpi-grid" id="calcResultsGrid">
-          <div class="calc-kpi">
-            <div class="calc-kpi-label">Break-Even Door Rate</div>
-            <div class="calc-kpi-val" id="calcOutBreakeven">$75.00/hr</div>
-            <div class="calc-kpi-sub">Minimum rate just to cover overhead + tech wages</div>
-          </div>
-          <div class="calc-kpi highlight">
-            <div class="calc-kpi-label">Target Posted Door Rate</div>
-            <div class="calc-kpi-val" id="calcOutTarget">$125.00/hr</div>
-            <div class="calc-kpi-sub" id="calcOutTargetSub">At 40% target net margin</div>
-          </div>
-          <div class="calc-kpi">
-            <div class="calc-kpi-label">Hourly Rate Shortfall</div>
-            <div class="calc-kpi-val" id="calcOutGap">$67.00/hr</div>
-            <div class="calc-kpi-sub" id="calcOutGapSub">Target rate minus current insurer rate</div>
-          </div>
-          <div class="calc-kpi">
-            <div class="calc-kpi-label">Monthly Rate Profit Leak</div>
-            <div class="calc-kpi-val" id="calcOutRateMonthly">$53,600</div>
-            <div class="calc-kpi-sub" id="calcOutRateAnnual">Annual: $643,200/yr</div>
-          </div>
-          <div class="calc-kpi">
-            <div class="calc-kpi-label">Annual Short-Pay Leak</div>
-            <div class="calc-kpi-val" id="calcOutShortAnnual">$15,840</div>
-            <div class="calc-kpi-sub" id="calcOutShortMonthly">Monthly: $1,320/mo</div>
-          </div>
-          <div class="calc-kpi highlight">
-            <div class="calc-kpi-label">Combined Annual Profit Leak</div>
-            <div class="calc-kpi-val" id="calcOutTotalAnnual">$659,040</div>
-            <div class="calc-kpi-sub" id="calcOutTotalMonthly">Monthly: $54,920/mo</div>
+          <div class="grid-3">
+            <label class="field">Monthly Overhead ($)
+              <input type="number" id="calcOverhead" min="0" step="100" value="27300">
+            </label>
+            <label class="field">Monthly Direct Tech Wages ($)
+              <input type="number" id="calcWages" min="0" step="100" value="27720">
+            </label>
+            <label class="field">Monthly Billable Hours
+              <input type="number" id="calcHours" min="0" step="1" value="990">
+            </label>
+            <label class="field">Current Insurer Rate ($/hr)
+              <input type="number" id="calcCurrentRate" min="0" step="0.50" value="58">
+            </label>
+            <label class="field">Target Net Margin (%)
+              <input type="number" id="calcMargin" min="0" max="99" step="1" value="40">
+            </label>
+            <label class="field">Avg Short-Pay / Car ($)
+              <input type="number" id="calcAvgShort" min="0" step="10" value="220">
+            </label>
+            <label class="field">Cars / Month
+              <input type="number" id="calcCars" min="0" step="1" value="55">
+            </label>
           </div>
         </div>
-
-        <div class="btn-row" style="margin-top: 18px;">
-          <button type="button" class="btn btn-primary" id="applyTargetRateBtn">Apply Target Door Rate to Estimate Gap</button>
-        </div>
-      </section>
+      </div>
     </div><!-- /#tabPanelCalc -->
 
     <!-- TAB 3: CARRIER PAID-OP & RATE PROOF VAULT -->
@@ -2274,6 +2515,15 @@
 
       let lastCalcOutput = null;
 
+      function paintSliderFill(el) {
+        if (!el) return;
+        const min = Number(el.min) || 0;
+        const max = Number(el.max) || 100;
+        const val = Number(el.value) || 0;
+        const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+        el.style.background = "linear-gradient(90deg, var(--crimson) 0%, var(--crimson) " + pct + "%, var(--obsidian) " + pct + "%, var(--obsidian) 100%)";
+      }
+
       function updateLaborRateCalculator() {
         const raw = {
           overhead: $("calcOverhead").value,
@@ -2287,37 +2537,58 @@
         const out = ShortPayCalc.calculate(raw);
         lastCalcOutput = out;
         const errEl = $("calcErrorMsg");
-        if (out.status !== "ok") {
+        if (out.status !== "ok" || out.hoursZero) {
           errEl.className = "status-banner show err";
           errEl.textContent = out.errors && out.errors.length
             ? "Check inputs: " + out.errors.join("; ")
-            : "Enter all 7 fields to compute your true door rate.";
+            : "Enter billable hours above 0 to compute your real door rate.";
           $("applyTargetRateBtn").disabled = true;
           return;
         }
         errEl.className = "status-banner";
         errEl.textContent = "";
 
-        const marginVal = Number(raw.margin) || 0;
-        $("calcOutBreakeven").textContent = out.hoursZero ? "--" : fmtRate(out.breakeven);
-        $("calcOutTarget").textContent = out.hoursZero ? "--" : fmtRate(out.target);
-        $("calcOutTargetSub").textContent = out.hoursZero
-          ? "Enter billable hours above 0"
-          : "At " + marginVal + "% target net margin";
-        $("calcOutGap").textContent = out.hoursZero ? "--" : fmtRate(out.gap);
-        $("calcOutGapSub").textContent = out.rateAboveTarget
-          ? "Current rate meets or exceeds target"
-          : "Target rate minus current insurer rate";
-        $("calcOutRateMonthly").textContent = out.hoursZero ? "--" : fmtWholeDollars(out.rateLeakMonthly);
-        $("calcOutRateAnnual").textContent = out.hoursZero ? "Annual: --" : "Annual: " + fmtWholeDollars(out.rateLeakAnnual) + "/yr";
-        $("calcOutShortAnnual").textContent = fmtWholeDollars(out.shortLeakAnnual);
-        $("calcOutShortMonthly").textContent = "Monthly: " + fmtWholeDollars(out.shortLeakMonthly) + "/mo";
-        $("calcOutTotalAnnual").textContent = fmtWholeDollars(out.totalAnnual);
-        $("calcOutTotalMonthly").textContent = "Monthly: " + fmtWholeDollars(out.totalMonthly) + "/mo";
-        $("applyTargetRateBtn").disabled = out.hoursZero || !Number.isFinite(out.target);
+        const curRate = Number(raw.currentRate) || 0;
+        const targetRounded = Math.round(out.target);
+        const beRounded = Math.round(out.breakeven);
+        const curRounded = Math.round(curRate);
+        const gapRounded = Math.round(out.gap);
+
+        $("sbRealRate").textContent = "$" + targetRounded + "/hr";
+        $("sbBreakevenTag").textContent = "Break-even: $" + beRounded + "/hr";
+        $("sbInsurerRate").textContent = "$" + curRounded + "/hr";
+        if (out.rateAboveTarget) {
+          $("sbGapTag").textContent = "At or above target";
+        } else {
+          $("sbGapTag").textContent = "-$" + gapRounded + "/hr hole";
+        }
+
+        // Visual comparison bar scaling
+        const barMax = Math.max(out.target, curRate, out.breakeven, 100) * 1.12;
+        const insPct = Math.max(0, Math.min(100, (curRate / barMax) * 100));
+        const targetPct = Math.max(0, Math.min(100, (out.target / barMax) * 100));
+        const bePct = Math.max(1, Math.min(99, (out.breakeven / barMax) * 100));
+
+        $("sbBarInsurer").style.width = insPct.toFixed(1) + "%";
+        if (targetPct > insPct) {
+          $("sbBarGap").style.left = insPct.toFixed(1) + "%";
+          $("sbBarGap").style.width = (targetPct - insPct).toFixed(1) + "%";
+        } else {
+          $("sbBarGap").style.left = "0%";
+          $("sbBarGap").style.width = "0%";
+        }
+        $("sbBarBreakeven").style.left = bePct.toFixed(1) + "%";
+
+        $("sbLegBe").textContent = "$" + beRounded;
+        $("sbLegIns").textContent = "$" + curRounded;
+        $("sbLegGap").textContent = out.rateAboveTarget ? "$0/hr" : "-$" + gapRounded + "/hr";
+
+        $("sbAnnualBleed").textContent = fmtWholeDollars(out.rateLeakAnnual) + " / yr";
+        $("sbMonthlyBleed").textContent = fmtWholeDollars(out.rateLeakMonthly) + " / mo lost";
+
+        $("applyTargetRateBtn").textContent = "Use $" + targetRounded + "/hr on My Estimate ->";
+        $("applyTargetRateBtn").disabled = !Number.isFinite(out.target);
       }
-
-
       // ================================================================
       // MODULE 1B: 20-SECOND GUIDED ESTIMATOR & QUICKBOOKS P&L PARSER
       // ================================================================
@@ -2580,24 +2851,37 @@
       let lastPnlRawText = "";
       let lastPnlParsed = null;
 
-      function updateQuickEstimatorPreview() {
-        const out = QuickRateHelper.estimateFromFourNumbers({
-          techs: $("qTechs").value,
-          techPay: $("qTechPay").value,
+      function syncFromSliders() {
+        const ins = Number($("slInsurer").value) || 58;
+        const techs = Number($("slTechs").value) || 4;
+        const techPay = Number($("slTechPay").value) || 28;
+        const rent = Number($("slRent").value) || 6500;
+        const cars = Number($("slCars").value) || 55;
+
+        $("slInsurerVal").textContent = "$" + ins + "/hr";
+        $("slTechsVal").textContent = techs + (techs === 1 ? " tech" : " techs");
+        $("slTechPayVal").textContent = quickPayUnit === "wk" ? "$" + techPay.toLocaleString("en-US") + "/wk" : "$" + techPay + "/hr";
+        $("slRentVal").textContent = "$" + rent.toLocaleString("en-US");
+        $("slCarsVal").textContent = cars + " cars";
+
+        ["slInsurer", "slTechs", "slTechPay", "slRent", "slCars"].forEach((id) => paintSliderFill($(id)));
+
+        const derived = QuickRateHelper.estimateFromFourNumbers({
+          techs,
+          techPay,
           payUnit: quickPayUnit,
-          monthlyRent: $("qRent").value,
-          carsPerMonth: $("qCars").value,
-          avgHoursPerCar: $("qAvgHrs").value,
+          monthlyRent: rent,
+          carsPerMonth: cars,
+          avgHoursPerCar: 18,
         });
-        $("qOutHours").textContent = out.billableHours.toLocaleString("en-US") + " hrs";
-        $("qFormulaHours").textContent = out.carsPerMonth + " cars x " + out.avgHoursPerCar + " avg billable labor hrs per repair order";
-        $("qOutWages").textContent = fmtWholeDollars(out.directWages);
-        $("qFormulaWages").textContent = out.payUnit === "wk"
-          ? out.techs + " techs x $" + out.techPay.toLocaleString("en-US") + "/wk x 4.33 wks/mo"
-          : out.billableHours.toLocaleString("en-US") + " billable hrs x $" + out.techPay.toFixed(2) + "/flagged hr";
-        $("qOutOverhead").textContent = fmtWholeDollars(out.monthlyOverhead);
-        $("qFormulaOverhead").textContent = "Rent ($" + out.monthlyRent.toLocaleString("en-US") + ") x 4.2 for typical shop fixed costs (utilities, insurance, office/estimator payroll, software, equipment). Tweak any number below.";
-        return out;
+
+        $("calcCurrentRate").value = ins;
+        $("calcOverhead").value = derived.monthlyOverhead;
+        $("calcWages").value = derived.directWages;
+        $("calcHours").value = derived.billableHours;
+        $("calcCars").value = derived.carsPerMonth;
+
+        updateLaborRateCalculator();
       }
 
       function flashCalcInputs(ids) {
@@ -2616,11 +2900,11 @@
         if (!parsed || !parsed.ok) {
           box.classList.add("hidden");
           statusEl.className = "status-banner show err";
-          statusEl.textContent = "Could not find recognizable QuickBooks Expense or Direct Payroll rows in that file. Try exporting Profit & Loss as CSV or PDF from QuickBooks, or use Mode A above.";
+          statusEl.textContent = "Could not find recognizable QuickBooks Expense or Direct Payroll rows in that file. Export Profit & Loss as CSV or PDF from QuickBooks, or use the sliders above.";
           return;
         }
         statusEl.className = "status-banner show ok";
-        statusEl.textContent = "Parsed locally on your device (" + parsed.periodReason + "). Review the extracted monthly numbers below and click Apply to Calculator.";
+        statusEl.textContent = "Parsed locally on your device (" + parsed.periodReason + "). Review below and click Apply P&L to Scoreboard.";
 
         $("pnlPeriodBadge").textContent = parsed.period === "annual" ? "Annual P&L (Divided by 12)" : "Monthly P&L (Divided by 1)";
         $("pnlOutOverhead").textContent = parsed.monthlyOverhead !== null ? fmtWholeDollars(parsed.monthlyOverhead) : "Not found";
@@ -2628,7 +2912,7 @@
         $("pnlOutWages").textContent = parsed.monthlyDirectWages !== null ? fmtWholeDollars(parsed.monthlyDirectWages) : "Not found";
         $("pnlOutWagesSub").textContent = parsed.matchedWageLines.length
           ? parsed.matchedWageLines.length + " payroll/labor line(s) matched"
-          : "Enter direct tech wages manually below";
+          : "Enter direct tech wages below";
         $("pnlOutDivisor").textContent = parsed.divisor === 12 ? "/ 12 mo" : "/ 1 mo";
 
         const allLines = [
@@ -2672,25 +2956,18 @@
         }
       }
 
-      // Wire Guided Estimator & P&L Controls
-      $("toggleGuidedBtn").addEventListener("click", () => {
-        const body = $("guidedHelperBody");
-        const hidden = body.classList.toggle("hidden");
-        $("toggleGuidedBtn").textContent = hidden ? "Show Helper" : "Hide Helper";
-        $("toggleGuidedBtn").setAttribute("aria-expanded", hidden ? "false" : "true");
+      // Wire 5 Big Thumb Sliders
+      ["slInsurer", "slTechs", "slTechPay", "slRent", "slCars"].forEach((id) => {
+        $(id).addEventListener("input", syncFromSliders);
+        $(id).addEventListener("change", syncFromSliders);
       });
 
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const mode = btn.dataset.mode;
-          document.querySelectorAll(".mode-btn").forEach((b) => {
-            const act = b.dataset.mode === mode;
-            b.classList.toggle("active", act);
-            b.setAttribute("aria-selected", act ? "true" : "false");
-          });
-          $("guidedModeQuick").classList.toggle("hidden", mode !== "quick");
-          $("guidedModePnl").classList.toggle("hidden", mode !== "pnl");
-        });
+      // Wire Exact Numbers & QuickBooks P&L Drawer (closed by default)
+      $("toggleExactDrawerBtn").addEventListener("click", () => {
+        const body = $("exactDrawerBody");
+        const isHidden = body.classList.toggle("hidden");
+        $("toggleExactDrawerBtn").setAttribute("aria-expanded", isHidden ? "false" : "true");
+        $("drawerChevron").textContent = isHidden ? "+ Open" : "- Close";
       });
 
       ["qUnitHr", "qUnitWk"].forEach((id) => {
@@ -2698,28 +2975,18 @@
           quickPayUnit = $(id).dataset.unit;
           $("qUnitHr").classList.toggle("active", quickPayUnit === "hr");
           $("qUnitWk").classList.toggle("active", quickPayUnit === "wk");
-          if (quickPayUnit === "wk" && Number($("qTechPay").value) < 200) $("qTechPay").value = "1200";
-          if (quickPayUnit === "hr" && Number($("qTechPay").value) > 200) $("qTechPay").value = "28";
-          updateQuickEstimatorPreview();
+          const sl = $("slTechPay");
+          if (quickPayUnit === "wk") {
+            sl.min = "600"; sl.max = "2500"; sl.step = "50"; sl.value = "1200";
+            $("slTechPayMin").textContent = "$600/wk";
+            $("slTechPayMax").textContent = "$2,500/wk";
+          } else {
+            sl.min = "18"; sl.max = "55"; sl.step = "1"; sl.value = "28";
+            $("slTechPayMin").textContent = "$18/hr";
+            $("slTechPayMax").textContent = "$55/hr";
+          }
+          syncFromSliders();
         });
-      });
-
-      ["qTechs", "qTechPay", "qRent", "qCars", "qAvgHrs"].forEach((id) => {
-        $(id).addEventListener("input", updateQuickEstimatorPreview);
-        $(id).addEventListener("change", updateQuickEstimatorPreview);
-      });
-
-      $("fillFromQuickBtn").addEventListener("click", () => {
-        const out = updateQuickEstimatorPreview();
-        $("calcOverhead").value = out.monthlyOverhead;
-        $("calcWages").value = out.directWages;
-        $("calcHours").value = out.billableHours;
-        $("calcCars").value = out.carsPerMonth;
-        updateLaborRateCalculator();
-        flashCalcInputs(["calcOverhead", "calcWages", "calcHours", "calcCars"]);
-        const b = $("quickStatusBanner");
-        b.className = "status-banner show ok";
-        b.textContent = "Filled calculator below (Overhead " + fmtWholeDollars(out.monthlyOverhead) + ", Tech Wages " + fmtWholeDollars(out.directWages) + ", " + out.billableHours + " hrs/mo). Scroll down to review or tweak any number.";
       });
 
       ["pnlPeriodAuto", "pnlPeriodMonthly", "pnlPeriodAnnual"].forEach((id) => {
@@ -2765,10 +3032,11 @@
         flashCalcInputs(flashed);
         const st = $("pnlStatusBanner");
         st.className = "status-banner show ok";
-        st.textContent = "Applied your P&L numbers to the True Labor Rate Calculator below.";
+        st.textContent = "Applied your P&L numbers to the live scoreboard above.";
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      updateQuickEstimatorPreview();
+      syncFromSliders();
 
       // ================================================================
       // MODULE 2: 3-TAB NAVIGATION & PROOF VAULT
@@ -3041,17 +3309,7 @@
         $(id).addEventListener("change", updateLaborRateCalculator);
       });
 
-      $("resetCalcBtn").addEventListener("click", () => {
-        const ex = ShortPayCalc.EXAMPLE;
-        $("calcOverhead").value = ex.overhead;
-        $("calcWages").value = ex.wages;
-        $("calcHours").value = ex.hours;
-        $("calcCurrentRate").value = ex.currentRate;
-        $("calcMargin").value = ex.margin;
-        $("calcAvgShort").value = ex.avgShort;
-        $("calcCars").value = ex.cars;
-        updateLaborRateCalculator();
-      });
+      // Exact override inputs sync straight to live scoreboard
 
       $("applyTargetRateBtn").addEventListener("click", () => {
         if (!lastCalcOutput || lastCalcOutput.status !== "ok" || !Number.isFinite(lastCalcOutput.target)) return;
