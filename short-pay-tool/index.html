@@ -824,6 +824,179 @@
       .op-chip-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
+
+    /* Tab 2: 20-Second Guided Estimator & QuickBooks P&L Upload */
+    .guided-card {
+      border-color: rgba(200, 30, 43, 0.45);
+      background: linear-gradient(180deg, rgba(200, 30, 43, 0.06) 0%, var(--surface) 48%);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--platinum);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn:hover { color: var(--bone); }
+    .mode-btn.active {
+      background: var(--crimson);
+      color: var(--bone);
+    }
+
+    .pay-unit-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .unit-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--platinum);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .unit-btn.active {
+      background: var(--crimson);
+      color: var(--bone);
+    }
+
+    .derive-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .derive-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .derive-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--platinum);
+      font-weight: 700;
+    }
+
+    .derive-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .derive-formula {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .pnl-dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pnl-dropzone:hover, .pnl-dropzone.dragover {
+      border-color: var(--crimson);
+      background: rgba(200, 30, 43, 0.08);
+    }
+
+    .pnl-verify-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .pnl-line-list {
+      list-style: none;
+      margin: 8px 0 12px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .pnl-line-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 6px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--bone);
+    }
+
+    .pnl-line-item span.amt {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .field-flash {
+      outline: 2px solid var(--crimson) !important;
+      background: rgba(200, 30, 43, 0.14) !important;
+      transition: background 0.4s ease, outline-color 0.4s ease;
+    }
+
+    @media (max-width: 768px) {
+      .derive-strip { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .mode-switch { grid-template-columns: minmax(0, 1fr); }
+      .pay-unit-wrap { grid-template-columns: minmax(0, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -1103,6 +1276,127 @@
 
     <!-- TAB 2: TRUE LABOR RATE CALCULATOR -->
     <div id="tabPanelCalc" class="tab-panel hidden">
+      <!-- 20-SECOND GUIDED ESTIMATOR + QUICKBOOKS P&L UPLOAD -->
+      <section class="card guided-card" id="guidedHelperCard">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Don't Know Your Numbers? Build Them in 20 Seconds</div>
+            <div class="card-hint">Most shop owners guess and hope what is left is enough. Answer 4 counter-level numbers or drop a QuickBooks P&amp;L (PDF/CSV) to populate your calculator automatically.</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleGuidedBtn" aria-expanded="true">Hide Helper</button>
+        </div>
+
+        <div id="guidedHelperBody">
+          <div class="mode-switch" role="tablist" aria-label="Guided Estimator Mode">
+            <button type="button" class="mode-btn active" id="modeBtnQuick" data-mode="quick" role="tab" aria-selected="true">
+              Mode A: 4-Number Quick Estimate
+            </button>
+            <button type="button" class="mode-btn" id="modeBtnPnl" data-mode="pnl" role="tab" aria-selected="false">
+              Mode B: Drop QuickBooks P&amp;L (PDF or CSV)
+            </button>
+          </div>
+
+          <!-- MODE A: 4-NUMBER QUICK ESTIMATE -->
+          <div id="guidedModeQuick">
+            <div class="grid-3" style="margin-bottom: 10px;">
+              <label class="field">1. Body &amp; Paint Techs
+                <input type="number" id="qTechs" min="1" max="100" step="1" value="4">
+              </label>
+              <div class="field">
+                <span>2. Average Tech Pay</span>
+                <div class="pay-unit-wrap">
+                  <input type="number" id="qTechPay" min="1" step="1" value="28" aria-label="Average Tech Pay">
+                  <div class="unit-toggle" role="group" aria-label="Tech Pay Unit">
+                    <button type="button" class="unit-btn active" id="qUnitHr" data-unit="hr">$/flagged hr</button>
+                    <button type="button" class="unit-btn" id="qUnitWk" data-unit="wk">$/week</button>
+                  </div>
+                </div>
+              </div>
+              <label class="field">3. Monthly Rent / Mortgage ($)
+                <input type="number" id="qRent" min="0" step="100" value="6500">
+              </label>
+              <label class="field">4. Cars Fixed Per Month
+                <input type="number" id="qCars" min="1" max="2000" step="1" value="55">
+              </label>
+              <label class="field">Avg Billable Hrs / Car (Editable)
+                <input type="number" id="qAvgHrs" min="1" max="100" step="0.5" value="18">
+              </label>
+            </div>
+
+            <div class="derive-strip">
+              <div class="derive-box">
+                <div class="derive-label">Derived Monthly Billable Hours</div>
+                <div class="derive-val" id="qOutHours">990 hrs</div>
+                <div class="derive-formula" id="qFormulaHours">55 cars x 18 avg billable labor hrs per repair order</div>
+              </div>
+              <div class="derive-box">
+                <div class="derive-label">Derived Direct Tech Wages</div>
+                <div class="derive-val" id="qOutWages">$27,720</div>
+                <div class="derive-formula" id="qFormulaWages">990 billable hrs x $28.00/flagged hr</div>
+              </div>
+              <div class="derive-box">
+                <div class="derive-label">Estimated Monthly Overhead</div>
+                <div class="derive-val" id="qOutOverhead">$27,300</div>
+                <div class="derive-formula" id="qFormulaOverhead">Rent ($6,500) x 4.2 for typical shop fixed costs (utilities, insurance, office/estimator payroll, software, equipment). Tweak any number below.</div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 14px;">
+              <button type="button" class="btn btn-primary" id="fillFromQuickBtn">Fill Calculator &amp; Show My True Door Rate</button>
+            </div>
+            <div id="quickStatusBanner" class="status-banner"></div>
+          </div>
+
+          <!-- MODE B: QUICKBOOKS P&L PDF / CSV UPLOAD -->
+          <div id="guidedModePnl" class="hidden">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+              <span class="bench-tag">100% Private: Your P&amp;L stays on your device and is never uploaded.</span>
+              <div class="unit-toggle" role="group" aria-label="P&L Period">
+                <button type="button" class="unit-btn active" id="pnlPeriodAuto" data-period="auto">Auto-Detect</button>
+                <button type="button" class="unit-btn" id="pnlPeriodMonthly" data-period="monthly">Monthly (/1)</button>
+                <button type="button" class="unit-btn" id="pnlPeriodAnnual" data-period="annual">Annual (/12)</button>
+              </div>
+            </div>
+
+            <div id="pnlDropzone" class="pnl-dropzone" tabindex="0" role="button" aria-label="Upload QuickBooks P&L PDF or CSV">
+              <div class="dropzone-title">Drop QuickBooks Profit &amp; Loss (PDF or CSV) here or tap to browse</div>
+              <div class="dropzone-sub">Parsed locally in your browser. Automatically detects Monthly vs. Annual P&amp;L ranges and pulls Operating Overhead + Direct Tech Payroll.</div>
+              <input type="file" id="pnlFileInput" accept=".csv,.pdf,text/csv,application/pdf" class="hidden">
+            </div>
+
+            <div id="pnlStatusBanner" class="status-banner"></div>
+
+            <div id="pnlVerifyBox" class="pnl-verify-box hidden">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <strong style="font-size:14px; color:var(--bone);">Found on your P&amp;L:</strong>
+                <span class="live-tag" id="pnlPeriodBadge">Monthly P&amp;L</span>
+              </div>
+              <div class="derive-strip" style="margin-top:6px; margin-bottom:10px;">
+                <div class="derive-box">
+                  <div class="derive-label">Extracted Monthly Overhead</div>
+                  <div class="derive-val" id="pnlOutOverhead">--</div>
+                  <div class="derive-formula" id="pnlOutOverheadSub">Operating expenses excluding direct tech payroll</div>
+                </div>
+                <div class="derive-box">
+                  <div class="derive-label">Extracted Monthly Tech Wages</div>
+                  <div class="derive-val" id="pnlOutWages">--</div>
+                  <div class="derive-formula" id="pnlOutWagesSub">Direct labor / technician payroll lines</div>
+                </div>
+                <div class="derive-box">
+                  <div class="derive-label">Period Divisor Applied</div>
+                  <div class="derive-val" id="pnlOutDivisor">1 mo</div>
+                  <div class="derive-formula" id="pnlOutDivisorSub">Toggle Monthly / Annual above if needed</div>
+                </div>
+              </div>
+              <ul class="pnl-line-list" id="pnlMatchedLines"></ul>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="applyPnlBtn">Apply to Calculator</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <div class="card-head">
           <div>
@@ -2022,6 +2316,459 @@
         $("calcOutTotalMonthly").textContent = "Monthly: " + fmtWholeDollars(out.totalMonthly) + "/mo";
         $("applyTargetRateBtn").disabled = out.hoursZero || !Number.isFinite(out.target);
       }
+
+
+      // ================================================================
+      // MODULE 1B: 20-SECOND GUIDED ESTIMATOR & QUICKBOOKS P&L PARSER
+      // ================================================================
+      const QuickRateHelper = (function () {
+        function estimateFromFourNumbers(raw) {
+          const techs = Math.max(1, Number(raw.techs) || 0);
+          const techPay = Math.max(0, Number(raw.techPay) || 0);
+          const payUnit = raw.payUnit === "wk" ? "wk" : "hr";
+          const monthlyRent = Math.max(0, Number(raw.monthlyRent) || 0);
+          const carsPerMonth = Math.max(1, Number(raw.carsPerMonth) || 0);
+          const avgHoursPerCar = Math.max(1, Number(raw.avgHoursPerCar) || 18);
+
+          const billableHours = Math.round(carsPerMonth * avgHoursPerCar);
+          const directWages = payUnit === "wk"
+            ? Math.round(techs * techPay * 4.33)
+            : Math.round(billableHours * techPay);
+          const monthlyOverhead = Math.round(monthlyRent * 4.2);
+
+          return {
+            techs,
+            techPay,
+            payUnit,
+            monthlyRent,
+            carsPerMonth,
+            avgHoursPerCar,
+            billableHours,
+            directWages,
+            monthlyOverhead,
+          };
+        }
+
+        function parseDollarString(str) {
+          if (str === null || str === undefined) return null;
+          let s = String(str).trim();
+          if (!s) return null;
+          let neg = false;
+          if (/^\(.*\)$/.test(s)) {
+            neg = true;
+            s = s.slice(1, -1).trim();
+          }
+          s = s.replace(/[$,\s]/g, "");
+          if (!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
+          const n = Number(s);
+          if (!Number.isFinite(n)) return null;
+          return neg ? -Math.abs(n) : n;
+        }
+
+        function splitCsvRow(line) {
+          const cells = [];
+          let cur = "";
+          let inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQ && line[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQ = !inQ;
+              }
+            } else if (ch === "," && !inQ) {
+              cells.push(cur.trim());
+              cur = "";
+            } else {
+              cur += ch;
+            }
+          }
+          cells.push(cur.trim());
+          return cells;
+        }
+
+        function extractRowsFromText(rawText) {
+          const lines = String(rawText || "").split(/\r?\n/);
+          const out = [];
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line) continue;
+            // PDF / plain-text line detection first when 2+ spaces separate account label from dollar figure
+            const pdfMatch = line.match(/^(.+?)\s{2,}(\(?\$?-?\d{1,3}(?:,\d{3})*(?:\.\d{2})?\)?|\(?\$?-?\d+\.\d{2}\)?)$/);
+            if (pdfMatch && !line.includes('",')) {
+              const label = pdfMatch[1].replace(/[\.\s]+$/, "").trim();
+              const amount = parseDollarString(pdfMatch[2]);
+              if (label && amount !== null) {
+                out.push({ label, amount });
+                continue;
+              }
+            }
+            // CSV row detection (must have a comma delimiter, not just a thousands separator inside a number)
+            if (line.includes(",") && !/^[^,]+\s+\(?\$?-?\d{1,3}(?:,\d{3})+(?:\.\d{2})?\)?$/.test(line)) {
+              const cells = splitCsvRow(line);
+              if (cells.length >= 2) {
+                let amount = null;
+                let amtIdx = -1;
+                for (let i = cells.length - 1; i >= 1; i--) {
+                  const val = parseDollarString(cells[i]);
+                  if (val !== null) {
+                    amount = val;
+                    amtIdx = i;
+                    break;
+                  }
+                }
+                if (amount !== null) {
+                  const label = cells.slice(0, amtIdx).filter(Boolean).join(" ").trim();
+                  if (label) {
+                    out.push({ label, amount });
+                    continue;
+                  }
+                }
+              }
+            }
+            // Fallback single-space plain-text line: "Rent Expense $6,500.00"
+            const m = line.match(/^(.+?)\s+(\(?\$?-?\d{1,3}(?:,\d{3})*(?:\.\d{2})?\)?|\(?\$?-?\d+\.\d{2}\)?)$/);
+            if (m) {
+              const label = m[1].replace(/[\.\s]+$/, "").trim();
+              const amount = parseDollarString(m[2]);
+              if (label && amount !== null) {
+                out.push({ label, amount });
+              }
+            }
+          }
+          return out;
+        }
+
+        function detectPeriodDivisor(rawText, periodOverride) {
+          if (periodOverride === "monthly") return { period: "monthly", divisor: 1, reason: "Manual Monthly override" };
+          if (periodOverride === "annual") return { period: "annual", divisor: 12, reason: "Manual Annual override" };
+          const txt = String(rawText || "");
+          if (/jan(?:uary)?\s*[-to]+\s*dec(?:ember)?/i.test(txt) ||
+              /\b12\s*months?\b/i.test(txt) ||
+              /\bfull\s*year\b/i.test(txt) ||
+              /\bfy\s*20\d{2}\b/i.test(txt) ||
+              /0?1\/0?1\/20\d{2}\s*[-to]+\s*12\/31\/20\d{2}/i.test(txt) ||
+              /jan\s*1\s*[-to]+\s*dec\s*31/i.test(txt) ||
+              /january\s*1[,\s]+20\d{2}\s*[-to]+\s*december\s*31/i.test(txt)) {
+            return { period: "annual", divisor: 12, reason: "Auto-detected 12-month / full-year date range" };
+          }
+          return { period: "monthly", divisor: 1, reason: "Auto-detected single-month P&L" };
+        }
+
+        function parseQuickBooksPnL(rawText, periodOverride) {
+          const { period, divisor, reason } = detectPeriodDivisor(rawText, periodOverride || "auto");
+          const rows = extractRowsFromText(rawText);
+
+          let totalExpensesRow = null;
+          const directWageRows = [];
+          const generalPayrollRows = [];
+          const overheadItemRows = [];
+
+          const directWageRe = /\b(direct\s*labor|body\s*tech|paint\s*tech|technician|tech\s*payroll|tech\s*wages|shop\s*labor|production\s*payroll|flag\s*hour|body\s*&?\s*paint\s*labor)\b/i;
+          const generalPayrollRe = /\b(payroll\s*expenses?|shop\s*payroll|wages\s*&?\s*salaries|salaries\s*&?\s*wages|employee\s*wages)\b/i;
+          const officePayrollRe = /\b(office|admin|estimator|csr|manager|management|owner|officer)\b/i;
+          const totalExpensesRe = /^total\s+(operating\s+)?expenses$/i;
+          const overheadItemRe = /\b(rent|mortgage|lease|utilities|electric|gas|water|insurance|software|ccc|mitchell|aldata|equipment|office|estimator|admin|telephone|internet|marketing|advertising|accounting|legal|shop\s*supplies|repairs|maintenance|property\s*tax|depreciation)\b/i;
+          const excludeCogsRe = /\b(parts|paint\s*materials?|sublet|cost\s*of\s*goods|cogs|gross\s*profit|net\s*income|total\s*income|sales|revenue)\b/i;
+
+          let inCogsSection = false;
+          const rawLines = String(rawText || "").split(/\r?\n/);
+          const cogsLabels = new Set();
+          for (const rl of rawLines) {
+            const t = rl.trim();
+            if (/^cost\s+of\s+goods\s+sold/i.test(t)) inCogsSection = true;
+            else if (/^(gross\s+profit|expenses|operating\s+expenses|other\s+expenses)/i.test(t)) inCogsSection = false;
+            else if (inCogsSection && t) cogsLabels.add(t.toLowerCase());
+          }
+
+          const seenLabels = new Set();
+          for (const row of rows) {
+            const key = row.label.toLowerCase();
+            if (totalExpensesRe.test(row.label)) {
+              totalExpensesRow = row;
+              continue;
+            }
+            if (row.amount <= 0) continue;
+            if (directWageRe.test(row.label)) {
+              if (!seenLabels.has("w:" + key)) {
+                seenLabels.add("w:" + key);
+                const fromCogs = [...cogsLabels].some((c) => c.includes(key));
+                directWageRows.push({ ...row, fromCogs });
+              }
+              continue;
+            }
+            if (generalPayrollRe.test(row.label) && !officePayrollRe.test(row.label)) {
+              if (!seenLabels.has("gp:" + key)) {
+                seenLabels.add("gp:" + key);
+                const fromCogs = [...cogsLabels].some((c) => c.includes(key));
+                generalPayrollRows.push({ ...row, fromCogs });
+              }
+              continue;
+            }
+            if (overheadItemRe.test(row.label) && !excludeCogsRe.test(row.label) && !/^total\b/i.test(row.label)) {
+              if (!seenLabels.has("o:" + key)) {
+                seenLabels.add("o:" + key);
+                overheadItemRows.push(row);
+              }
+            }
+          }
+
+          const chosenWageRows = directWageRows.length ? directWageRows : generalPayrollRows;
+          const rawWagesTotal = chosenWageRows.reduce((s, r) => s + r.amount, 0);
+          const wagesInsideExpenses = chosenWageRows.filter((r) => !r.fromCogs).reduce((s, r) => s + r.amount, 0);
+
+          let rawOverheadTotal = 0;
+          let overheadBasis = "";
+          const matchedOverheadLines = [];
+
+          if (totalExpensesRow && totalExpensesRow.amount > 0) {
+            rawOverheadTotal = Math.max(0, totalExpensesRow.amount - wagesInsideExpenses);
+            overheadBasis = wagesInsideExpenses > 0
+              ? "Total Expenses minus Direct Tech Payroll inside Expenses"
+              : "Total Operating Expenses";
+            matchedOverheadLines.push({
+              label: totalExpensesRow.label + (wagesInsideExpenses > 0 ? " (net of tech payroll)" : ""),
+              amount: rawOverheadTotal,
+              monthly: Math.round(rawOverheadTotal / divisor),
+            });
+          } else if (overheadItemRows.length > 0) {
+            rawOverheadTotal = overheadItemRows.reduce((s, r) => s + r.amount, 0);
+            overheadBasis = "Sum of matched operating overhead accounts";
+            for (const r of overheadItemRows) {
+              matchedOverheadLines.push({
+                label: r.label,
+                amount: r.amount,
+                monthly: Math.round(r.amount / divisor),
+              });
+            }
+          }
+
+          const matchedWageLines = chosenWageRows.map((r) => ({
+            label: r.label,
+            amount: r.amount,
+            monthly: Math.round(r.amount / divisor),
+          }));
+
+          const monthlyOverhead = rawOverheadTotal > 0 ? Math.round(rawOverheadTotal / divisor) : null;
+          const monthlyDirectWages = rawWagesTotal > 0 ? Math.round(rawWagesTotal / divisor) : null;
+
+          return {
+            ok: monthlyOverhead !== null || monthlyDirectWages !== null,
+            period,
+            divisor,
+            periodReason: reason,
+            overheadBasis,
+            monthlyOverhead,
+            monthlyDirectWages,
+            matchedOverheadLines,
+            matchedWageLines,
+          };
+        }
+
+        return {
+          estimateFromFourNumbers,
+          parseQuickBooksPnL,
+          parseDollarString,
+        };
+      })();
+      window.QuickRateHelper = QuickRateHelper;
+
+      let quickPayUnit = "hr";
+      let pnlPeriodOverride = "auto";
+      let lastPnlRawText = "";
+      let lastPnlParsed = null;
+
+      function updateQuickEstimatorPreview() {
+        const out = QuickRateHelper.estimateFromFourNumbers({
+          techs: $("qTechs").value,
+          techPay: $("qTechPay").value,
+          payUnit: quickPayUnit,
+          monthlyRent: $("qRent").value,
+          carsPerMonth: $("qCars").value,
+          avgHoursPerCar: $("qAvgHrs").value,
+        });
+        $("qOutHours").textContent = out.billableHours.toLocaleString("en-US") + " hrs";
+        $("qFormulaHours").textContent = out.carsPerMonth + " cars x " + out.avgHoursPerCar + " avg billable labor hrs per repair order";
+        $("qOutWages").textContent = fmtWholeDollars(out.directWages);
+        $("qFormulaWages").textContent = out.payUnit === "wk"
+          ? out.techs + " techs x $" + out.techPay.toLocaleString("en-US") + "/wk x 4.33 wks/mo"
+          : out.billableHours.toLocaleString("en-US") + " billable hrs x $" + out.techPay.toFixed(2) + "/flagged hr";
+        $("qOutOverhead").textContent = fmtWholeDollars(out.monthlyOverhead);
+        $("qFormulaOverhead").textContent = "Rent ($" + out.monthlyRent.toLocaleString("en-US") + ") x 4.2 for typical shop fixed costs (utilities, insurance, office/estimator payroll, software, equipment). Tweak any number below.";
+        return out;
+      }
+
+      function flashCalcInputs(ids) {
+        ids.forEach((id) => {
+          const el = $(id);
+          if (!el) return;
+          el.classList.add("field-flash");
+          setTimeout(() => el.classList.remove("field-flash"), 1400);
+        });
+      }
+
+      function renderPnlResult(parsed) {
+        lastPnlParsed = parsed;
+        const statusEl = $("pnlStatusBanner");
+        const box = $("pnlVerifyBox");
+        if (!parsed || !parsed.ok) {
+          box.classList.add("hidden");
+          statusEl.className = "status-banner show err";
+          statusEl.textContent = "Could not find recognizable QuickBooks Expense or Direct Payroll rows in that file. Try exporting Profit & Loss as CSV or PDF from QuickBooks, or use Mode A above.";
+          return;
+        }
+        statusEl.className = "status-banner show ok";
+        statusEl.textContent = "Parsed locally on your device (" + parsed.periodReason + "). Review the extracted monthly numbers below and click Apply to Calculator.";
+
+        $("pnlPeriodBadge").textContent = parsed.period === "annual" ? "Annual P&L (Divided by 12)" : "Monthly P&L (Divided by 1)";
+        $("pnlOutOverhead").textContent = parsed.monthlyOverhead !== null ? fmtWholeDollars(parsed.monthlyOverhead) : "Not found";
+        $("pnlOutOverheadSub").textContent = parsed.overheadBasis || "Not detected on P&L";
+        $("pnlOutWages").textContent = parsed.monthlyDirectWages !== null ? fmtWholeDollars(parsed.monthlyDirectWages) : "Not found";
+        $("pnlOutWagesSub").textContent = parsed.matchedWageLines.length
+          ? parsed.matchedWageLines.length + " payroll/labor line(s) matched"
+          : "Enter direct tech wages manually below";
+        $("pnlOutDivisor").textContent = parsed.divisor === 12 ? "/ 12 mo" : "/ 1 mo";
+
+        const allLines = [
+          ...parsed.matchedOverheadLines.map((l) => ({ tag: "Overhead", ...l })),
+          ...parsed.matchedWageLines.map((l) => ({ tag: "Tech Wages", ...l })),
+        ];
+        $("pnlMatchedLines").innerHTML = allLines.map((l) =>
+          '<li class="pnl-line-item"><span><span class="tag-pill">' + escHtml(l.tag) + "</span> " + escHtml(l.label) +
+          '</span><span class="amt">' + fmtWholeDollars(l.monthly) + "/mo</span></li>"
+        ).join("");
+        box.classList.remove("hidden");
+      }
+
+      async function handlePnlFile(file) {
+        if (!file) return;
+        const statusEl = $("pnlStatusBanner");
+        statusEl.className = "status-banner show info";
+        statusEl.textContent = "Reading " + file.name + " locally on your device...";
+        try {
+          let text = "";
+          if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            const pages = [];
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              pages.push(buildLinesFromTextItems(content.items));
+            }
+            text = pages.join("\n");
+          } else {
+            text = await file.text();
+          }
+          lastPnlRawText = text;
+          const parsed = QuickRateHelper.parseQuickBooksPnL(text, pnlPeriodOverride);
+          renderPnlResult(parsed);
+        } catch (err) {
+          $("pnlVerifyBox").classList.add("hidden");
+          statusEl.className = "status-banner show err";
+          statusEl.textContent = "Could not read file locally: " + (err && err.message ? err.message : String(err));
+        }
+      }
+
+      // Wire Guided Estimator & P&L Controls
+      $("toggleGuidedBtn").addEventListener("click", () => {
+        const body = $("guidedHelperBody");
+        const hidden = body.classList.toggle("hidden");
+        $("toggleGuidedBtn").textContent = hidden ? "Show Helper" : "Hide Helper";
+        $("toggleGuidedBtn").setAttribute("aria-expanded", hidden ? "false" : "true");
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.mode;
+          document.querySelectorAll(".mode-btn").forEach((b) => {
+            const act = b.dataset.mode === mode;
+            b.classList.toggle("active", act);
+            b.setAttribute("aria-selected", act ? "true" : "false");
+          });
+          $("guidedModeQuick").classList.toggle("hidden", mode !== "quick");
+          $("guidedModePnl").classList.toggle("hidden", mode !== "pnl");
+        });
+      });
+
+      ["qUnitHr", "qUnitWk"].forEach((id) => {
+        $(id).addEventListener("click", () => {
+          quickPayUnit = $(id).dataset.unit;
+          $("qUnitHr").classList.toggle("active", quickPayUnit === "hr");
+          $("qUnitWk").classList.toggle("active", quickPayUnit === "wk");
+          if (quickPayUnit === "wk" && Number($("qTechPay").value) < 200) $("qTechPay").value = "1200";
+          if (quickPayUnit === "hr" && Number($("qTechPay").value) > 200) $("qTechPay").value = "28";
+          updateQuickEstimatorPreview();
+        });
+      });
+
+      ["qTechs", "qTechPay", "qRent", "qCars", "qAvgHrs"].forEach((id) => {
+        $(id).addEventListener("input", updateQuickEstimatorPreview);
+        $(id).addEventListener("change", updateQuickEstimatorPreview);
+      });
+
+      $("fillFromQuickBtn").addEventListener("click", () => {
+        const out = updateQuickEstimatorPreview();
+        $("calcOverhead").value = out.monthlyOverhead;
+        $("calcWages").value = out.directWages;
+        $("calcHours").value = out.billableHours;
+        $("calcCars").value = out.carsPerMonth;
+        updateLaborRateCalculator();
+        flashCalcInputs(["calcOverhead", "calcWages", "calcHours", "calcCars"]);
+        const b = $("quickStatusBanner");
+        b.className = "status-banner show ok";
+        b.textContent = "Filled calculator below (Overhead " + fmtWholeDollars(out.monthlyOverhead) + ", Tech Wages " + fmtWholeDollars(out.directWages) + ", " + out.billableHours + " hrs/mo). Scroll down to review or tweak any number.";
+      });
+
+      ["pnlPeriodAuto", "pnlPeriodMonthly", "pnlPeriodAnnual"].forEach((id) => {
+        $(id).addEventListener("click", () => {
+          pnlPeriodOverride = $(id).dataset.period;
+          ["pnlPeriodAuto", "pnlPeriodMonthly", "pnlPeriodAnnual"].forEach((x) => {
+            $(x).classList.toggle("active", $(x).dataset.period === pnlPeriodOverride);
+          });
+          if (lastPnlRawText) {
+            renderPnlResult(QuickRateHelper.parseQuickBooksPnL(lastPnlRawText, pnlPeriodOverride));
+          }
+        });
+      });
+
+      const pnlDz = $("pnlDropzone");
+      const pnlFi = $("pnlFileInput");
+      pnlDz.addEventListener("click", () => pnlFi.click());
+      pnlDz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") pnlFi.click(); });
+      pnlDz.addEventListener("dragover", (e) => { e.preventDefault(); pnlDz.classList.add("dragover"); });
+      pnlDz.addEventListener("dragleave", () => pnlDz.classList.remove("dragover"));
+      pnlDz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        pnlDz.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePnlFile(e.dataTransfer.files[0]);
+      });
+      pnlFi.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) handlePnlFile(e.target.files[0]);
+        pnlFi.value = "";
+      });
+
+      $("applyPnlBtn").addEventListener("click", () => {
+        if (!lastPnlParsed || !lastPnlParsed.ok) return;
+        const flashed = [];
+        if (lastPnlParsed.monthlyOverhead !== null) {
+          $("calcOverhead").value = lastPnlParsed.monthlyOverhead;
+          flashed.push("calcOverhead");
+        }
+        if (lastPnlParsed.monthlyDirectWages !== null) {
+          $("calcWages").value = lastPnlParsed.monthlyDirectWages;
+          flashed.push("calcWages");
+        }
+        updateLaborRateCalculator();
+        flashCalcInputs(flashed);
+        const st = $("pnlStatusBanner");
+        st.className = "status-banner show ok";
+        st.textContent = "Applied your P&L numbers to the True Labor Rate Calculator below.";
+      });
+
+      updateQuickEstimatorPreview();
 
       // ================================================================
       // MODULE 2: 3-TAB NAVIGATION & PROOF VAULT
