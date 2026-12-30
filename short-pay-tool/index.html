@@ -554,6 +554,276 @@
       .table-wrap { overflow: visible; border: none; }
       table.est-table { min-width: 0; font-size: 11px; }
     }
+
+    /* 3-Tab Tool Navigation */
+    .tool-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .tool-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--platinum);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-tab:hover {
+      background: var(--surface-2);
+      color: var(--bone);
+    }
+
+    .tool-tab.active {
+      background: var(--crimson);
+      color: var(--bone);
+      border-color: var(--crimson);
+    }
+
+    .optin-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .optin-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--bone);
+      cursor: pointer;
+      flex: 1 1 300px;
+    }
+
+    .optin-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .optin-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .optin-state-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--platinum);
+    }
+
+    .optin-state-wrap select {
+      width: auto;
+      min-width: 96px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+
+    /* Benchmark Strip & Proof Vault */
+    .bench-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bench-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .bench-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bench-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bench-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(201, 205, 212, 0.12);
+      color: var(--platinum);
+      border: 1px solid var(--border);
+    }
+
+    .live-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(200, 30, 43, 0.16);
+      color: #FCA5A5;
+      border: 1px solid rgba(200, 30, 43, 0.45);
+    }
+
+    .op-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .op-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--bone);
+      cursor: pointer;
+    }
+
+    .op-chip input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--platinum);
+      margin: 2px 4px 2px 0;
+      white-space: nowrap;
+    }
+
+    .compare-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--crimson);
+    }
+
+    .compare-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-bottom: 8px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .compare-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .compare-delta-pos { color: #34D399; font-weight: 700; font-size: 12.5px; }
+    .compare-delta-neg { color: #FCA5A5; font-weight: 700; font-size: 12.5px; }
+
+    .calc-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .calc-kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .calc-kpi.highlight {
+      border-color: var(--crimson);
+      background: rgba(200, 30, 43, 0.10);
+    }
+
+    .calc-kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--platinum);
+      font-weight: 700;
+    }
+
+    .calc-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--bone);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .bench-strip, .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .op-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .tool-tabs { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .tool-tab { padding: 10px 10px; font-size: 13px; }
+      .bench-strip, .compare-grid, .calc-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .op-chip-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -565,6 +835,22 @@
       </div>
       <span class="badge-private">Penny-Verified v2</span>
     </header>
+
+    <!-- 3-TAB NAVIGATION -->
+    <nav class="tool-tabs no-print" role="tablist" aria-label="Collision Closer Tools">
+      <button type="button" class="tool-tab active" role="tab" aria-selected="true" data-tab="gap" id="tabBtnGap">
+        1. Estimate Gap &amp; Supplement Engine
+      </button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="calc" id="tabBtnCalc">
+        2. True Labor Rate Calculator
+      </button>
+      <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="vault" id="tabBtnVault">
+        3. Carrier Paid-Op &amp; Rate Proof Vault
+      </button>
+    </nav>
+
+    <!-- TAB 1: ESTIMATE GAP & SUPPLEMENT ENGINE -->
+    <div id="tabPanelGap" class="tab-panel">
 
     <!-- 1. SHOP PROFILE -->
     <section class="card no-print">
@@ -644,6 +930,21 @@
             <span>CC Customer on Adjuster Email (when email present)</span>
           </span>
         </label>
+      </div>
+
+
+      <div class="optin-box">
+        <label class="optin-label">
+          <input type="checkbox" id="optInProofVault">
+          <span>
+            <strong>Anonymously contribute carrier rates &amp; paid operations</strong> to grow the 50-State Carrier Proof Vault
+            <span class="optin-sub">Strictly anonymized: zero VIN, customer name, claim number, or shop info is ever sent or stored.</span>
+          </span>
+        </label>
+        <div class="optin-state-wrap">
+          <label for="optInState">State:</label>
+          <select id="optInState" aria-label="State for anonymous Proof Vault contribution"></select>
+        </div>
       </div>
 
       <div class="btn-row">
@@ -797,6 +1098,229 @@
         </div>
       </section>
     </div>
+
+    </div><!-- /#tabPanelGap -->
+
+    <!-- TAB 2: TRUE LABOR RATE CALCULATOR -->
+    <div id="tabPanelCalc" class="tab-panel hidden">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">True Labor Rate Calculator</div>
+            <div class="card-hint">Calculate your real break-even door rate, target posted door rate at your net margin, and monthly/annual profit leak from insurer short-pays.</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetCalcBtn">Load Example</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <label class="field">Monthly Shop Overhead ($)
+            <input type="number" id="calcOverhead" min="0" step="100" value="28000">
+          </label>
+          <label class="field">Monthly Direct Tech Wages ($)
+            <input type="number" id="calcWages" min="0" step="100" value="32000">
+          </label>
+          <label class="field">Monthly Billable Hours
+            <input type="number" id="calcHours" min="0" step="1" value="800">
+          </label>
+          <label class="field">Current Insurer Rate ($/hr)
+            <input type="number" id="calcCurrentRate" min="0" step="0.50" value="58">
+          </label>
+          <label class="field">Target Net Margin (%)
+            <input type="number" id="calcMargin" min="0" max="99" step="1" value="40">
+          </label>
+          <label class="field">Avg Short-Pay per Car ($)
+            <input type="number" id="calcAvgShort" min="0" step="10" value="220">
+          </label>
+          <label class="field">Short-Paid Cars / Month
+            <input type="number" id="calcCars" min="0" step="1" value="6">
+          </label>
+        </div>
+
+        <div id="calcErrorMsg" class="status-banner"></div>
+
+        <div class="calc-kpi-grid" id="calcResultsGrid">
+          <div class="calc-kpi">
+            <div class="calc-kpi-label">Break-Even Door Rate</div>
+            <div class="calc-kpi-val" id="calcOutBreakeven">$75.00/hr</div>
+            <div class="calc-kpi-sub">Minimum rate just to cover overhead + tech wages</div>
+          </div>
+          <div class="calc-kpi highlight">
+            <div class="calc-kpi-label">Target Posted Door Rate</div>
+            <div class="calc-kpi-val" id="calcOutTarget">$125.00/hr</div>
+            <div class="calc-kpi-sub" id="calcOutTargetSub">At 40% target net margin</div>
+          </div>
+          <div class="calc-kpi">
+            <div class="calc-kpi-label">Hourly Rate Shortfall</div>
+            <div class="calc-kpi-val" id="calcOutGap">$67.00/hr</div>
+            <div class="calc-kpi-sub" id="calcOutGapSub">Target rate minus current insurer rate</div>
+          </div>
+          <div class="calc-kpi">
+            <div class="calc-kpi-label">Monthly Rate Profit Leak</div>
+            <div class="calc-kpi-val" id="calcOutRateMonthly">$53,600</div>
+            <div class="calc-kpi-sub" id="calcOutRateAnnual">Annual: $643,200/yr</div>
+          </div>
+          <div class="calc-kpi">
+            <div class="calc-kpi-label">Annual Short-Pay Leak</div>
+            <div class="calc-kpi-val" id="calcOutShortAnnual">$15,840</div>
+            <div class="calc-kpi-sub" id="calcOutShortMonthly">Monthly: $1,320/mo</div>
+          </div>
+          <div class="calc-kpi highlight">
+            <div class="calc-kpi-label">Combined Annual Profit Leak</div>
+            <div class="calc-kpi-val" id="calcOutTotalAnnual">$659,040</div>
+            <div class="calc-kpi-sub" id="calcOutTotalMonthly">Monthly: $54,920/mo</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 18px;">
+          <button type="button" class="btn btn-primary" id="applyTargetRateBtn">Apply Target Door Rate to Estimate Gap</button>
+        </div>
+      </section>
+    </div><!-- /#tabPanelCalc -->
+
+    <!-- TAB 3: CARRIER PAID-OP & RATE PROOF VAULT -->
+    <div id="tabPanelVault" class="tab-panel hidden">
+      <!-- PUBLIC NATIONAL BENCHMARK STRIP -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Public National Benchmark (Nov 2026)</div>
+            <div class="card-hint">Published industry reference averages (Autobody News, Nov 2026). Shown separately from Shop-Submitted Live Records below.</div>
+          </div>
+          <span class="bench-tag">Published Reference</span>
+        </div>
+        <div class="bench-strip">
+          <div class="bench-item">
+            <div class="bench-label">Body Labor Avg</div>
+            <div class="bench-val" id="benchBody">$85.50/hr</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Paint / Refinish Avg</div>
+            <div class="bench-val" id="benchPaint">$84.62/hr</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Frame Labor Avg</div>
+            <div class="bench-val" id="benchFrame">$116.63/hr</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Mechanical Labor Avg</div>
+            <div class="bench-val" id="benchMech">$160.81/hr</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE SHOP-SUBMITTED PROOF VAULT -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Shop-Submitted Live Records (50-State Proof Vault)</div>
+            <div class="card-hint">Real anonymized carrier rates and paid operations submitted by independent shops via opt-in estimate audits and 30-second rate checks.</div>
+          </div>
+          <span class="live-tag" id="vaultCountBadge">Loading live records...</span>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <label class="field">Filter by State
+            <select id="vaultFilterState"></select>
+          </label>
+          <label class="field">Filter by Carrier
+            <select id="vaultFilterCarrier"></select>
+          </label>
+          <label class="field">Filter by Paid Operation
+            <select id="vaultFilterOp"></select>
+          </label>
+          <div class="field" style="justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" id="vaultRefreshBtn">Apply Filters</button>
+          </div>
+        </div>
+
+        <div class="bench-strip" style="margin-bottom: 16px;">
+          <div class="bench-item">
+            <div class="bench-label">Matching Live Records</div>
+            <div class="bench-val" id="vaultStatCount">0</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Shop-Submitted Avg Body</div>
+            <div class="bench-val" id="vaultStatAvgBody">--</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Shop-Submitted High Body</div>
+            <div class="bench-val" id="vaultStatHighBody">--</div>
+          </div>
+          <div class="bench-item">
+            <div class="bench-label">Shop-Submitted Avg Paint</div>
+            <div class="bench-val" id="vaultStatAvgPaint">--</div>
+          </div>
+        </div>
+
+        <div id="vaultEmptyState" class="status-banner show info hidden">
+          No shop-submitted live records match these filters yet. Drop your state, posted rates, and 1 paid operation in the 30-second check below to seed your state.
+        </div>
+
+        <div class="table-wrap" id="vaultTableWrap">
+          <table class="est-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Carrier</th>
+                <th>Paid Operations</th>
+                <th class="num">Body</th>
+                <th class="num">Paint</th>
+                <th class="num">Frame</th>
+                <th class="num">Mech</th>
+                <th>Month</th>
+              </tr>
+            </thead>
+            <tbody id="vaultTableBody">
+              <tr><td colspan="8" style="text-align:center; color:var(--muted); padding:18px;">Loading live Proof Vault...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 30-SECOND ANONYMOUS RATE & PAID-OP CHECK -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">30-Second Anonymous Rate &amp; Paid-Op Check</div>
+            <div class="card-hint">Drop your state, posted rates, and operations you got paid on. Zero shop names, VINs, claim numbers, or customer info collected.</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <label class="field">Your State (Required)
+            <select id="rcState"></select>
+          </label>
+          <label class="field">Carrier
+            <select id="rcCarrier"></select>
+          </label>
+          <label class="field">Body Rate Paid ($/hr)
+            <input type="number" id="rcBodyRate" min="30" max="350" step="0.50" placeholder="e.g. 92.00">
+          </label>
+          <label class="field">Paint / Refinish Rate ($/hr)
+            <input type="number" id="rcPaintRate" min="30" max="350" step="0.50" placeholder="e.g. 92.00">
+          </label>
+          <label class="field">Frame Rate ($/hr)
+            <input type="number" id="rcFrameRate" min="30" max="350" step="0.50" placeholder="e.g. 120.00">
+          </label>
+          <label class="field">Mechanical Rate ($/hr)
+            <input type="number" id="rcMechRate" min="30" max="350" step="0.50" placeholder="e.g. 165.00">
+          </label>
+        </div>
+
+        <div class="field" style="margin-bottom: 12px;">
+          <span>Operations Paid by This Carrier (Check all that apply)</span>
+          <div class="op-chip-grid" id="rcOpsGrid"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="rcSubmitBtn">Submit &amp; Compare Against National Benchmark</button>
+        </div>
+
+        <div id="rcStatusBanner" class="status-banner"></div>
+        <div id="rcCompareCard" class="compare-box hidden"></div>
+      </section>
+    </div><!-- /#tabPanelVault -->
+
   </div>
 
   <script>
@@ -1323,6 +1847,9 @@
           }
           renderResults(data);
           showBanner("ok", "Verified estimate gap audit complete (" + (data.engine && data.engine.elapsedMs != null ? data.engine.elapsedMs + "ms" : "done") + ").");
+          if ($("optInProofVault") && $("optInProofVault").checked) {
+            contributeAuditToProofVault(data);
+          }
         } catch (err) {
           showBanner("err", "Audit error: " + (err && err.message ? err.message : String(err)));
         } finally {
@@ -1382,6 +1909,440 @@
       $("copyNotesBtn").addEventListener("click", function () { doCopyNotes(this); });
       $("copyNotesBtn2").addEventListener("click", function () { doCopyNotes(this); });
       $("printPacketBtn").addEventListener("click", () => window.print());
+
+
+      // ================================================================
+      // MODULE 1: TRUE LABOR RATE CALCULATOR (Pure Function from calc.js)
+      // ================================================================
+      const ShortPayCalc = (function () {
+        const REQUIRED = ["overhead", "wages", "hours", "currentRate", "margin", "avgShort", "cars"];
+        function num(v) {
+          if (v === "" || v === null || v === undefined) return null;
+          const n = Number(String(v).replace(/[$,\s]/g, ""));
+          return Number.isFinite(n) ? n : NaN;
+        }
+        function calculate(raw) {
+          const v = {}, missing = [], errors = [];
+          REQUIRED.forEach(function (k) {
+            const n = num(raw[k]);
+            if (n === null) { missing.push(k); return; }
+            if (isNaN(n)) { errors.push(k + ": not a number"); return; }
+            if (n < 0) { errors.push(k + ": cannot be negative"); return; }
+            v[k] = n;
+          });
+          if (v.margin !== undefined && v.margin >= 100) errors.push("margin: must be under 100%");
+          if (missing.length || errors.length) {
+            return { status: errors.length ? "error" : "incomplete", missing: missing, errors: errors };
+          }
+          const shortMonthly = v.avgShort * v.cars;
+          const out = {
+            status: "ok",
+            hoursZero: v.hours === 0,
+            breakeven: null, target: null, gap: null,
+            rateLeakMonthly: null, rateLeakAnnual: null,
+            shortLeakMonthly: shortMonthly, shortLeakAnnual: shortMonthly * 12,
+            totalMonthly: null, totalAnnual: null,
+            rateAboveTarget: false
+          };
+          if (v.hours > 0) {
+            out.breakeven = (v.overhead + v.wages) / v.hours;
+            out.target = out.breakeven / (1 - v.margin / 100);
+            out.gap = Math.max(0, out.target - v.currentRate);
+            out.rateAboveTarget = v.currentRate >= out.target;
+            out.rateLeakMonthly = out.gap * v.hours;
+            out.rateLeakAnnual = out.rateLeakMonthly * 12;
+            out.totalMonthly = out.rateLeakMonthly + out.shortLeakMonthly;
+            out.totalAnnual = out.totalMonthly * 12;
+          } else {
+            out.totalMonthly = out.shortLeakMonthly;
+            out.totalAnnual = out.shortLeakAnnual;
+          }
+          return out;
+        }
+        return {
+          calculate: calculate,
+          num: num,
+          REQUIRED: REQUIRED,
+          EXAMPLE: { overhead: 28000, wages: 32000, hours: 800, currentRate: 58, margin: 40, avgShort: 220, cars: 6 }
+        };
+      })();
+      window.ShortPayCalc = ShortPayCalc;
+
+      function fmtRate(n) {
+        if (n === null || n === undefined || !Number.isFinite(n)) return "--";
+        return "$" + n.toFixed(2) + "/hr";
+      }
+
+      function fmtWholeDollars(n) {
+        if (n === null || n === undefined || !Number.isFinite(n)) return "--";
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      let lastCalcOutput = null;
+
+      function updateLaborRateCalculator() {
+        const raw = {
+          overhead: $("calcOverhead").value,
+          wages: $("calcWages").value,
+          hours: $("calcHours").value,
+          currentRate: $("calcCurrentRate").value,
+          margin: $("calcMargin").value,
+          avgShort: $("calcAvgShort").value,
+          cars: $("calcCars").value,
+        };
+        const out = ShortPayCalc.calculate(raw);
+        lastCalcOutput = out;
+        const errEl = $("calcErrorMsg");
+        if (out.status !== "ok") {
+          errEl.className = "status-banner show err";
+          errEl.textContent = out.errors && out.errors.length
+            ? "Check inputs: " + out.errors.join("; ")
+            : "Enter all 7 fields to compute your true door rate.";
+          $("applyTargetRateBtn").disabled = true;
+          return;
+        }
+        errEl.className = "status-banner";
+        errEl.textContent = "";
+
+        const marginVal = Number(raw.margin) || 0;
+        $("calcOutBreakeven").textContent = out.hoursZero ? "--" : fmtRate(out.breakeven);
+        $("calcOutTarget").textContent = out.hoursZero ? "--" : fmtRate(out.target);
+        $("calcOutTargetSub").textContent = out.hoursZero
+          ? "Enter billable hours above 0"
+          : "At " + marginVal + "% target net margin";
+        $("calcOutGap").textContent = out.hoursZero ? "--" : fmtRate(out.gap);
+        $("calcOutGapSub").textContent = out.rateAboveTarget
+          ? "Current rate meets or exceeds target"
+          : "Target rate minus current insurer rate";
+        $("calcOutRateMonthly").textContent = out.hoursZero ? "--" : fmtWholeDollars(out.rateLeakMonthly);
+        $("calcOutRateAnnual").textContent = out.hoursZero ? "Annual: --" : "Annual: " + fmtWholeDollars(out.rateLeakAnnual) + "/yr";
+        $("calcOutShortAnnual").textContent = fmtWholeDollars(out.shortLeakAnnual);
+        $("calcOutShortMonthly").textContent = "Monthly: " + fmtWholeDollars(out.shortLeakMonthly) + "/mo";
+        $("calcOutTotalAnnual").textContent = fmtWholeDollars(out.totalAnnual);
+        $("calcOutTotalMonthly").textContent = "Monthly: " + fmtWholeDollars(out.totalMonthly) + "/mo";
+        $("applyTargetRateBtn").disabled = out.hoursZero || !Number.isFinite(out.target);
+      }
+
+      // ================================================================
+      // MODULE 2: 3-TAB NAVIGATION & PROOF VAULT
+      // ================================================================
+      const US_STATES = [
+        "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA",
+        "HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
+        "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ",
+        "NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
+        "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC"
+      ];
+
+      const VAULT_CARRIERS = [
+        "GEICO","Progressive","State Farm","Allstate","USAA",
+        "Liberty Mutual","Travelers","Nationwide","Farmers","Other"
+      ];
+
+      const VAULT_OPS = [
+        "Pre/Post Scan",
+        "ADAS Calibration",
+        "Feather Prime Block",
+        "Cover Car",
+        "Blend Adjacent Panel",
+        "Aim Headlamps",
+        "Corrosion Protection",
+        "OEM Parts",
+        "Posted Door Rate"
+      ];
+
+      const PUBLIC_BENCHMARK = {
+        bodyRate: 85.50,
+        paintRate: 84.62,
+        frameRate: 116.63,
+        mechRate: 160.81
+      };
+
+      function populateSelect(el, items, allLabel) {
+        if (!el) return;
+        const opts = [];
+        if (allLabel !== null) {
+          opts.push('<option value="' + (allLabel === "Select State" ? "" : "ALL") + '">' + escHtml(allLabel) + "</option>");
+        }
+        items.forEach((it) => {
+          opts.push('<option value="' + escHtml(it) + '">' + escHtml(it) + "</option>");
+        });
+        el.innerHTML = opts.join("");
+      }
+
+      function detectStateFromText(str) {
+        const m = String(str || "").toUpperCase().match(/\b([A-Z]{2})\b/g);
+        if (!m) return "";
+        for (let i = m.length - 1; i >= 0; i--) {
+          if (US_STATES.includes(m[i])) return m[i];
+        }
+        return "";
+      }
+
+      function detectPaidOpsFromAudit(data) {
+        const found = new Set();
+        const lines = Array.isArray(data && data.reconciledLines) ? data.reconciledLines : [];
+        for (const l of lines) {
+          const desc = String(l.description || "").toLowerCase();
+          if (/pre[-\s]?scan|post[-\s]?scan|diagnostic\s*scan|health\s*check/.test(desc)) found.add("Pre/Post Scan");
+          if (/adas|calibrat|radar|forward\s*camera|blind\s*spot\s*sensor/.test(desc)) found.add("ADAS Calibration");
+          if (/feather|prime\s*&?\s*block/.test(desc)) found.add("Feather Prime Block");
+          if (/cover\s*car|mask\s*for\s*overspray/.test(desc)) found.add("Cover Car");
+          if (/\bblend\b/.test(desc)) found.add("Blend Adjacent Panel");
+          if (/aim\s*headlamp|headlamp\s*aim/.test(desc)) found.add("Aim Headlamps");
+          if (/corrosion|cavity\s*wax|seam\s*seal/.test(desc)) found.add("Corrosion Protection");
+          if (l.partType && String(l.partType).toUpperCase() === "OEM") found.add("OEM Parts");
+        }
+        return [...found];
+      }
+
+      async function contributeAuditToProofVault(data) {
+        try {
+          const st = $("optInState").value || detectStateFromText($("shopCityStateZip").value);
+          if (!st) return;
+          const fs = (data && data.fileSummary) || {};
+          const carrier = fs.carrier || fs.insurerLabel || "Other";
+          const prof = getShopProfile();
+          const bodyRate = fs.insurerBodyRate || prof.bodyRate || null;
+          const paintRate = fs.insurerPaintRate || prof.paintRate || null;
+          const frameRate = fs.insurerFrameRate || prof.frameRate || null;
+          const mechRate = fs.insurerMechRate || prof.mechRate || null;
+          const paidOps = detectPaidOpsFromAudit(data);
+          await fetch(API_BASE + "/api/proof-vault/contribute", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              state: st,
+              carrier: carrier,
+              bodyRate: bodyRate,
+              paintRate: paintRate,
+              frameRate: frameRate,
+              mechRate: mechRate,
+              paidOps: paidOps,
+              sourceType: "estimate_upload"
+            })
+          });
+        } catch (_) {
+          // Never interrupt the user's audit output if anonymous contribution fails
+        }
+      }
+
+      let vaultLoadedOnce = false;
+
+      async function loadProofVault() {
+        const st = $("vaultFilterState").value || "ALL";
+        const car = $("vaultFilterCarrier").value || "ALL";
+        const op = $("vaultFilterOp").value || "ALL";
+        const qs = new URLSearchParams();
+        if (st && st !== "ALL") qs.set("state", st);
+        if (car && car !== "ALL") qs.set("carrier", car);
+        if (op && op !== "ALL") qs.set("op", op);
+
+        try {
+          const res = await fetch(API_BASE + "/api/proof-vault" + (qs.toString() ? "?" + qs.toString() : ""));
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Could not load Proof Vault");
+          vaultLoadedOnce = true;
+
+          const b = data.publicBenchmark || PUBLIC_BENCHMARK;
+          $("benchBody").textContent = fmtRate(b.bodyRate);
+          $("benchPaint").textContent = fmtRate(b.paintRate);
+          $("benchFrame").textContent = fmtRate(b.frameRate);
+          $("benchMech").textContent = fmtRate(b.mechRate);
+
+          const s = data.summary || {};
+          $("vaultCountBadge").textContent = (s.totalRecords || 0) + " Live Shop Records";
+          $("vaultStatCount").textContent = String(s.filteredRecords || 0);
+          $("vaultStatAvgBody").textContent = fmtRate(s.avgBodyRate);
+          $("vaultStatHighBody").textContent = fmtRate(s.highBodyRate);
+          $("vaultStatAvgPaint").textContent = fmtRate(s.avgPaintRate);
+
+          const entries = Array.isArray(data.recentEntries) ? data.recentEntries : [];
+          if (!entries.length) {
+            $("vaultEmptyState").classList.remove("hidden");
+            $("vaultTableBody").innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:18px;">No shop-submitted records match this filter yet.</td></tr>';
+            return;
+          }
+          $("vaultEmptyState").classList.add("hidden");
+          $("vaultTableBody").innerHTML = entries.map((e) => {
+            const opsHtml = (e.paidOps && e.paidOps.length)
+              ? e.paidOps.map((op) => '<span class="tag-pill">' + escHtml(op) + "</span>").join("")
+              : '<span style="color:var(--muted);">Rates only</span>';
+            return (
+              "<tr>" +
+              "<td><strong>" + escHtml(e.state) + "</strong></td>" +
+              "<td>" + escHtml(e.carrier) + "</td>" +
+              "<td>" + opsHtml + "</td>" +
+              '<td class="num">' + (e.bodyRate != null ? "$" + Number(e.bodyRate).toFixed(2) : "--") + "</td>" +
+              '<td class="num">' + (e.paintRate != null ? "$" + Number(e.paintRate).toFixed(2) : "--") + "</td>" +
+              '<td class="num">' + (e.frameRate != null ? "$" + Number(e.frameRate).toFixed(2) : "--") + "</td>" +
+              '<td class="num">' + (e.mechRate != null ? "$" + Number(e.mechRate).toFixed(2) : "--") + "</td>" +
+              "<td>" + escHtml(e.month || "") + "</td>" +
+              "</tr>"
+            );
+          }).join("");
+        } catch (err) {
+          $("vaultCountBadge").textContent = "Live vault unavailable";
+          $("vaultTableBody").innerHTML = '<tr><td colspan="8" style="text-align:center; color:#FCA5A5; padding:18px;">' + escHtml(err.message || "Error loading Proof Vault") + "</td></tr>";
+        }
+      }
+
+      function renderBenchmarkComparison(rates) {
+        const rows = [
+          { label: "Body Rate", val: rates.bodyRate, bench: PUBLIC_BENCHMARK.bodyRate },
+          { label: "Paint Rate", val: rates.paintRate, bench: PUBLIC_BENCHMARK.paintRate },
+          { label: "Frame Rate", val: rates.frameRate, bench: PUBLIC_BENCHMARK.frameRate },
+          { label: "Mechanical Rate", val: rates.mechRate, bench: PUBLIC_BENCHMARK.mechRate },
+        ].filter((r) => r.val !== null);
+
+        if (!rows.length) {
+          $("rcCompareCard").classList.add("hidden");
+          return;
+        }
+        const cells = rows.map((r) => {
+          const diff = r.val - r.bench;
+          const cls = diff >= 0 ? "compare-delta-pos" : "compare-delta-neg";
+          const sign = diff >= 0 ? "+" : "-";
+          return (
+            '<div class="compare-cell">' +
+            '<div class="bench-label">' + escHtml(r.label) + "</div>" +
+            '<div style="font-size:18px; font-weight:800; margin:4px 0;">$' + r.val.toFixed(2) + "/hr</div>" +
+            '<div class="' + cls + '">' + sign + "$" + Math.abs(diff).toFixed(2) + "/hr vs. Nov 2026 Avg ($" + r.bench.toFixed(2) + ")</div>" +
+            "</div>"
+          );
+        }).join("");
+        $("rcCompareCard").innerHTML =
+          '<div class="compare-title">Your Submitted Rates vs. Public National Benchmark (Nov 2026)</div>' +
+          '<div class="compare-grid">' + cells + "</div>";
+        $("rcCompareCard").classList.remove("hidden");
+      }
+
+      async function submitRateCheck() {
+        const st = $("rcState").value;
+        const statusEl = $("rcStatusBanner");
+        if (!st) {
+          statusEl.className = "status-banner show err";
+          statusEl.textContent = "Select your 2-letter US state first.";
+          return;
+        }
+        const parseOpt = (id) => {
+          const v = $(id).value.trim();
+          return v === "" ? null : Number(v);
+        };
+        const payload = {
+          state: st,
+          carrier: $("rcCarrier").value || "Other",
+          bodyRate: parseOpt("rcBodyRate"),
+          paintRate: parseOpt("rcPaintRate"),
+          frameRate: parseOpt("rcFrameRate"),
+          mechRate: parseOpt("rcMechRate"),
+          paidOps: Array.from(document.querySelectorAll('#rcOpsGrid input[type="checkbox"]:checked')).map((cb) => cb.value),
+          sourceType: "rate_check"
+        };
+
+        $("rcSubmitBtn").disabled = true;
+        statusEl.className = "status-banner show info";
+        statusEl.textContent = "Saving anonymous entry to the 50-State Proof Vault...";
+
+        try {
+          const res = await fetch(API_BASE + "/api/proof-vault/contribute", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Could not submit entry.");
+          }
+          statusEl.className = "status-banner show ok";
+          statusEl.textContent = "Anonymous record added to the 50-State Proof Vault (" + data.totalRecords + " live records total).";
+          renderBenchmarkComparison(payload);
+          loadProofVault();
+        } catch (err) {
+          statusEl.className = "status-banner show err";
+          statusEl.textContent = err && err.message ? err.message : "Submission failed.";
+        } finally {
+          $("rcSubmitBtn").disabled = false;
+        }
+      }
+
+      function switchTab(tabName) {
+        const panels = { gap: "tabPanelGap", calc: "tabPanelCalc", vault: "tabPanelVault" };
+        document.querySelectorAll(".tool-tab").forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.keys(panels).forEach((k) => {
+          const el = $(panels[k]);
+          if (el) el.classList.toggle("hidden", k !== tabName);
+        });
+        if (tabName === "vault" && !vaultLoadedOnce) {
+          loadProofVault();
+        }
+      }
+      window.__switchTab = switchTab;
+
+      // Wire Tabs
+      document.querySelectorAll(".tool-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Wire True Labor Rate Calculator
+      ["calcOverhead","calcWages","calcHours","calcCurrentRate","calcMargin","calcAvgShort","calcCars"].forEach((id) => {
+        $(id).addEventListener("input", updateLaborRateCalculator);
+        $(id).addEventListener("change", updateLaborRateCalculator);
+      });
+
+      $("resetCalcBtn").addEventListener("click", () => {
+        const ex = ShortPayCalc.EXAMPLE;
+        $("calcOverhead").value = ex.overhead;
+        $("calcWages").value = ex.wages;
+        $("calcHours").value = ex.hours;
+        $("calcCurrentRate").value = ex.currentRate;
+        $("calcMargin").value = ex.margin;
+        $("calcAvgShort").value = ex.avgShort;
+        $("calcCars").value = ex.cars;
+        updateLaborRateCalculator();
+      });
+
+      $("applyTargetRateBtn").addEventListener("click", () => {
+        if (!lastCalcOutput || lastCalcOutput.status !== "ok" || !Number.isFinite(lastCalcOutput.target)) return;
+        const targetRounded = Number(lastCalcOutput.target.toFixed(2));
+        $("bodyRate").value = targetRounded.toFixed(2);
+        $("paintRate").value = targetRounded.toFixed(2);
+        saveProfile();
+        switchTab("gap");
+        showBanner("ok", "Applied Target Posted Door Rate ($" + targetRounded.toFixed(2) + "/hr) to Body & Paint rates in Estimate Gap.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      updateLaborRateCalculator();
+
+      // Wire Proof Vault Dropdowns & 30-Second Check
+      populateSelect($("optInState"), US_STATES, "Select State");
+      populateSelect($("vaultFilterState"), US_STATES, "All 50 States");
+      populateSelect($("vaultFilterCarrier"), VAULT_CARRIERS, "All Carriers");
+      populateSelect($("vaultFilterOp"), VAULT_OPS, "All Operations");
+      populateSelect($("rcState"), US_STATES, "Select State");
+      populateSelect($("rcCarrier"), VAULT_CARRIERS, null);
+
+      $("rcOpsGrid").innerHTML = VAULT_OPS.map((op) =>
+        '<label class="op-chip"><input type="checkbox" value="' + escHtml(op) + '"><span>' + escHtml(op) + "</span></label>"
+      ).join("");
+
+      $("shopCityStateZip").addEventListener("blur", () => {
+        const det = detectStateFromText($("shopCityStateZip").value);
+        if (det && !$("optInState").value) $("optInState").value = det;
+      });
+      const initialState = detectStateFromText($("shopCityStateZip").value);
+      if (initialState) $("optInState").value = initialState;
+
+      $("vaultRefreshBtn").addEventListener("click", loadProofVault);
+      $("vaultFilterState").addEventListener("change", loadProofVault);
+      $("vaultFilterCarrier").addEventListener("change", loadProofVault);
+      $("vaultFilterOp").addEventListener("change", loadProofVault);
+      $("rcSubmitBtn").addEventListener("click", submitRateCheck);
 
       // Expose renderResults on window for local automated verification screenshots
       window.__renderAuditResult = renderResults;
