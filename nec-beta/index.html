@@ -105,6 +105,7 @@
     input[type="text"],
     input[type="email"],
     input[type="number"],
+    input[type="password"],
     select,
     textarea {
       background: var(--obsidian);
@@ -398,6 +399,17 @@
     .as-add .btn-row .btn { flex: 1; min-height: 44px; }
     .as-logged { font-size: 12px; font-weight: 700; color: #6EE7B7; margin-top: 6px; }
     .as-logged:empty { display: none; }
+    /* PIN gate */
+    .as-head-actions { display: flex; gap: 6px; align-items: center; }
+    .as-gate { display: flex; flex-direction: column; gap: 10px; }
+    .as-gate input { font-size: 18px; padding: 12px; }
+    #asGatePin { letter-spacing: normal; }
+    .as-gate .btn { width: 100%; min-height: 48px; font-size: 16px; font-weight: 800; }
+    .as-gate-msg { font-size: 13px; font-weight: 700; color: #FCA5A5; }
+    .as-gate-msg:empty { display: none; }
+    .as-link { background: none; border: none; color: var(--platinum); font-size: 14px; font-weight: 700; font-family: inherit; text-decoration: underline; padding: 10px; cursor: pointer; }
+    .as-who { font-size: 12px; color: var(--muted); margin: -4px 0 8px; overflow-wrap: anywhere; }
+    .as-who:empty { display: none; }
   </style>
 </head>
 <body>
@@ -411,8 +423,20 @@
     <section class="card no-print" id="activeSuppsCard">
       <div class="card-head">
         <div class="card-title">Active Supplements</div>
-        <button type="button" class="btn btn-secondary btn-sm as-add-btn" id="asAddBtn" aria-expanded="false" aria-controls="asAddForm">+ Add Car</button>
+        <div class="as-head-actions" id="asHeadActions">
+          <button type="button" class="btn btn-secondary btn-sm as-add-btn" id="asAddBtn" aria-expanded="false" aria-controls="asAddForm">+ Add Car</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="asLockBtn">Lock</button>
+        </div>
       </div>
+      <div class="as-gate" id="asGate">
+        <label class="field">Email or Shop Name<input type="text" id="asGateHandle" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+        <label class="field">PIN (4 to 8 digits)<input type="password" id="asGatePin" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
+        <button type="button" class="btn btn-primary" id="asUnlockBtn">Unlock</button>
+        <button type="button" class="as-link" id="asModeBtn">New user? Set your PIN</button>
+        <div class="as-gate-msg" id="asGateMsg"></div>
+      </div>
+      <div id="asBoardBody" class="hidden">
+      <div class="as-who" id="asWho"></div>
       <div class="as-strip">
         <div class="as-kpi"><div class="k">Open</div><div class="v" id="asOpenCount">0</div></div>
         <div class="as-kpi"><div class="k">Open $</div><div class="v" id="asOpenDollars">$0</div></div>
@@ -452,6 +476,7 @@
       <div class="as-note" id="asNote"></div>
       <div class="as-logged" id="asLogged"></div>
       <div class="as-list" id="asList"></div>
+    </div>
     </section>
 
     <!-- SHOP INFO (collapsed once saved) -->
@@ -1569,32 +1594,23 @@
     (function () {
       // Active Supplements board (private /nec-beta/). Talks to /api/nec-supplements.
       // Falls back to this phone's storage if the server is not reachable.
-      const AS_API = "https://collision-closer-api.joeperrone.workers.dev/api/nec-supplements";
-      const AS_LOCAL_KEY = "nec_active_supplements_v1";
-      const AS_PENDING_KEY = "nec_active_supplements_pending_v1";
+      const AS_API_ROOT = "https://collision-closer-api.joeperrone.workers.dev";
+      const AS_API = AS_API_ROOT + "/api/nec-supplements";
+      const AS_TOKEN_KEY = "nec_tracker_token_v1";
+      const AS_HANDLE_KEY = "nec_tracker_handle_v1";
+      // Drop the old shared (pre-PIN) phone cache so no car list survives outside a PIN.
+      try { localStorage.removeItem("nec_active_supplements_v1"); localStorage.removeItem("nec_active_supplements_pending_v1"); } catch (_) {}
       const $ = (id) => document.getElementById(id);
       if (!$("activeSuppsCard")) return;
 
-      const MONASTERIO = {
-        id: "monasterio-2026-rogue-s1",
-        customer_name: "Faviola Monasterio",
-        vehicle: "2026 Nissan Rogue Platinum AWD",
-        carrier: "GEICO",
-        claim_number: "8820191960000004-01",
-        adjuster_name: "Faraz Nazir",
-        adjuster_email: "fnazir@geico.com",
-        stage: "Supp 1",
-        dollars_asked: 3079.26,
-        dollars_paid: 0,
-        status: "sent",
-        date_sent: "2026-12-31",
-        last_followup_at: null,
-        notes: "Sent 12/31/2026 to fnazir@geico.com (CC Angel) + trigger to pdeast@geico.com. $2,895.40 pre-tax / $3,079.26 w/ tax + open LT FT suspension.",
-        created_at: "2026-12-31T16:33:00Z",
-        updated_at: "2026-12-31T16:33:00Z",
-      };
+      const board = { rows: [], filter: "active", online: false, openPanel: null, token: "", handle: "", unlocked: false, gateMode: "unlock" };
+      try {
+        board.token = localStorage.getItem(AS_TOKEN_KEY) || "";
+        board.handle = localStorage.getItem(AS_HANDLE_KEY) || "";
+      } catch (_) {}
 
-      const board = { rows: [], filter: "active", online: false, openPanel: null };
+      function cacheKey() { return "nec_active_supplements_v2:" + board.handle; }
+      function pendingKey() { return "nec_active_supplements_pending_v2:" + board.handle; }
 
       function esc(s) {
         return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1686,32 +1702,40 @@
       // Local storage helpers
       function loadLocal() {
         try {
-          const raw = localStorage.getItem(AS_LOCAL_KEY);
+          if (!board.handle) return null;
+          const raw = localStorage.getItem(cacheKey());
           if (raw) return JSON.parse(raw) || [];
         } catch (_) {}
         return null;
       }
       function saveLocal(rows) {
-        try { localStorage.setItem(AS_LOCAL_KEY, JSON.stringify(rows)); } catch (_) {}
+        try { if (board.handle) localStorage.setItem(cacheKey(), JSON.stringify(rows)); } catch (_) {}
       }
       function loadPending() {
-        try { return JSON.parse(localStorage.getItem(AS_PENDING_KEY) || "[]") || []; } catch (_) { return []; }
+        try { if (!board.handle) return []; return JSON.parse(localStorage.getItem(pendingKey()) || "[]") || []; } catch (_) { return []; }
       }
       function savePending(list) {
-        try { localStorage.setItem(AS_PENDING_KEY, JSON.stringify(list)); } catch (_) {}
+        try { if (board.handle) localStorage.setItem(pendingKey(), JSON.stringify(list)); } catch (_) {}
       }
 
       async function apiCall(method, path, body) {
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
         try {
+          const headers = body ? { "Content-Type": "application/json" } : {};
+          if (board.token) headers["X-Tracker-Token"] = board.token;
           const res = await fetch(AS_API + (path || ""), {
             method,
-            headers: body ? { "Content-Type": "application/json" } : {},
+            headers,
             body: body ? JSON.stringify(body) : undefined,
             signal: ctrl ? ctrl.signal : undefined,
           });
           const data = await res.json().catch(() => null);
+          if (res.status === 401) {
+            const e = new Error("Locked");
+            e.locked = true;
+            throw e;
+          }
           if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || "Server error " + res.status);
           return data;
         } finally {
@@ -1784,10 +1808,14 @@
           board.rows = (data.supplements || []).map(decorate);
           saveLocal(board.rows);
           setNote("");
-        } catch (_) {
+        } catch (err) {
+          if (err && err.locked) {
+            lockBoard(false);
+            setGateMsg("Session ended. Enter your PIN.");
+            return;
+          }
           board.online = false;
-          let rows = loadLocal();
-          if (!rows) { rows = [MONASTERIO]; saveLocal(rows); }
+          const rows = loadLocal() || [];
           board.rows = sortRows(rows).map(decorate);
           setNote("Saved on this phone only. Server not connected yet.", true);
         }
@@ -1800,7 +1828,10 @@
             await apiCall("POST", "", rec);
             await refresh();
             return true;
-          } catch (_) { board.online = false; }
+          } catch (err) {
+            if (err && err.locked) { lockBoard(false); setGateMsg("Session ended. Enter your PIN."); return false; }
+            board.online = false;
+          }
         }
         localUpsert(rec);
         const pending = loadPending();
@@ -1818,7 +1849,10 @@
             await apiCall("PATCH", "/" + encodeURIComponent(id), patch);
             await refresh();
             return;
-          } catch (_) { board.online = false; }
+          } catch (err) {
+            if (err && err.locked) { lockBoard(false); setGateMsg("Session ended. Enter your PIN."); return; }
+            board.online = false;
+          }
         }
         const rows = loadLocal() || [];
         const row = rows.find((r) => r.id === id);
@@ -2075,6 +2109,7 @@
       window.__necLogSupplement = async function (res, stageLabel) {
         try {
           if (!res) return;
+          if (!board.unlocked) { setLogged(""); return; }
           const fs = res.fileSummary || {};
           const customer = cleanName(fs.customerName);
           const vehicle = [fs.vehicleYear, fs.vehicleMake, fs.vehicleModel, fs.vehicleTrim].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
@@ -2111,7 +2146,110 @@
         }
       };
 
-      refresh();
+      // ---------- PIN gate ----------
+      function setGateMsg(msg) { $("asGateMsg").textContent = msg || ""; }
+
+      function showLocked() {
+        board.unlocked = false;
+        board.rows = [];
+        board.openPanel = null;
+        $("asList").innerHTML = "";
+        $("asBoardBody").classList.add("hidden");
+        $("asHeadActions").classList.add("hidden");
+        $("asGate").classList.remove("hidden");
+        $("asGatePin").value = "";
+        if (board.handle && !$("asGateHandle").value) $("asGateHandle").value = board.handle;
+        setLogged("");
+      }
+
+      function showUnlocked() {
+        board.unlocked = true;
+        $("asGate").classList.add("hidden");
+        $("asBoardBody").classList.remove("hidden");
+        $("asHeadActions").classList.remove("hidden");
+        $("asWho").textContent = board.handle || "";
+        setGateMsg("");
+      }
+
+      function clearSession() {
+        try {
+          if (board.handle) {
+            localStorage.removeItem(cacheKey());
+            localStorage.removeItem(pendingKey());
+          }
+          localStorage.removeItem(AS_TOKEN_KEY);
+        } catch (_) {}
+        board.token = "";
+      }
+
+      function lockBoard(tellServer) {
+        if (tellServer && board.token) {
+          fetch(AS_API_ROOT + "/api/nec-tracker/lock", { method: "POST", headers: { "X-Tracker-Token": board.token } }).catch(() => {});
+        }
+        clearSession();
+        showLocked();
+      }
+
+      function setGateMode(mode) {
+        board.gateMode = mode;
+        $("asUnlockBtn").textContent = mode === "new" ? "Save PIN and Open" : "Unlock";
+        $("asModeBtn").textContent = mode === "new" ? "Already have a PIN? Unlock" : "New user? Set your PIN";
+        setGateMsg("");
+      }
+
+      async function submitGate() {
+        const handle = $("asGateHandle").value.trim();
+        const pin = $("asGatePin").value.trim();
+        if (handle.length < 3) { setGateMsg("Enter your email or shop name."); $("asGateHandle").focus(); return; }
+        if (!/^\d{4,8}$/.test(pin)) { setGateMsg("PIN must be 4 to 8 digits."); $("asGatePin").focus(); return; }
+        const btn = $("asUnlockBtn");
+        btn.disabled = true;
+        try {
+          const path = board.gateMode === "new" ? "/api/nec-tracker/register" : "/api/nec-tracker/unlock";
+          const res = await fetch(AS_API_ROOT + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ handle, pin }),
+          });
+          const data = await res.json().catch(() => null);
+          if (res.status === 404) { setGateMsg("PIN lock is not live on the server yet."); return; }
+          if (!res.ok || !data || !data.ok || !data.token) {
+            if (res.status === 409) setGateMode("unlock");
+            setGateMsg((data && data.error) || "Could not unlock.");
+            return;
+          }
+          if (board.handle && board.handle !== data.handle) {
+            try { localStorage.removeItem(cacheKey()); localStorage.removeItem(pendingKey()); } catch (_) {}
+          }
+          board.token = data.token;
+          board.handle = data.handle || handle.toLowerCase();
+          try {
+            localStorage.setItem(AS_TOKEN_KEY, board.token);
+            localStorage.setItem(AS_HANDLE_KEY, board.handle);
+          } catch (_) {}
+          $("asGatePin").value = "";
+          showUnlocked();
+          await refresh();
+        } catch (_) {
+          setGateMsg("Cannot reach the server. Try again.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      $("asUnlockBtn").addEventListener("click", submitGate);
+      $("asGatePin").addEventListener("keydown", (e) => { if (e.key === "Enter") submitGate(); });
+      $("asGateHandle").addEventListener("keydown", (e) => { if (e.key === "Enter") $("asGatePin").focus(); });
+      $("asModeBtn").addEventListener("click", () => setGateMode(board.gateMode === "new" ? "unlock" : "new"));
+      $("asLockBtn").addEventListener("click", () => { lockBoard(true); setGateMode("unlock"); });
+
+      setGateMode("unlock");
+      if (board.token) {
+        showUnlocked();
+        refresh();
+      } else {
+        showLocked();
+      }
     })();
   </script>
 </body>
