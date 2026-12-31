@@ -799,26 +799,145 @@
         return outLines.join("\n");
       }
 
-      async function ocrCanvasPage(canvas) {
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-        // Primary: fast server-side vision OCR via /api/ocr-page
-        try {
-          const res = await fetch(API_BASE + "/api/ocr-page", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ image: dataUrl }),
-          });
-          if (res.ok) {
-            const j = await res.json();
-            if (j && j.ok && j.text && j.text.trim().length > 10) {
-              return j.text.trim();
+      const MAX_OCR_PAGES = 40;
+      const OCR_CONCURRENCY = 4;
+
+      function normalizeOcrText(raw) {
+        let t = String(raw || "");
+        t = t.replace(/^\s*\*{0,2}(?:Transcription|Transcribed verbatim|TRANSCRIPTION)[^\n]*\*{0,2}\s*$/gim, "");
+        t = t.replace(/^\s*```[a-z]*\s*$/gim, "");
+        t = t.replace(/^\s*---\s*$/gm, "");
+        t = t.replace(/<br\s*\/?>/gi, "\n");
+        t = t.replace(/\*\*/g, "");
+        t = t.replace(/^\s*\|?[\s:-]+\|[\s:-|]*$/gm, "");
+        t = t
+          .split("\n")
+          .map((line) => {
+            const trimmed = line.trim();
+            if (trimmed.includes("|") && (trimmed.startsWith("|") || (trimmed.match(/\|/g) || []).length >= 2)) {
+              const stripped = trimmed.replace(/^\|/, "").replace(/\|$/, "");
+              const cells = stripped
+                .split("|")
+                .map((c) => c.trim())
+                .filter((c) => c.length > 0);
+              return cells.join("  ");
             }
+            return line;
+          })
+          .join("\n");
+        return t.replace(/\n{3,}/g, "\n\n").trim();
+      }
+
+      const PACKET_CARRIER_RE = /\b(geico|progressive|state\s*farm|allstate|travelers|liberty\s*mutual|usaa|plymouth\s*rock|nationwide|farmers\s*insurance|american\s*family|erie\s*insurance|chubb|hartford|amica|metlife|safeco|mercury\s*insurance|aaa\s*insurance|csaa|auto-?owners|hanover|kemper|esurance|encompass|mapfre|commerce\s*insurance)\b/i;
+
+      function classifyPacketPage(text, prevKind) {
+        const t = String(text || "");
+        const lines = t.split("\n").map((l) => l.trim()).filter(Boolean);
+        const topLines = lines.slice(0, 10).join("\n");
+        const topFive = lines.slice(0, 5).join("\n");
+
+        const hasEstHeader =
+          /\b(preliminary\s*estimate|supplement\s*of\s*record|estimate\s*totals|totals\s*summary|workfile\s*id)\b/i.test(topLines) ||
+          /\bLine\s+Oper\s+Description\b/i.test(t) ||
+          /\bLine\s+#?\s+S0?\d\s+Description\b/i.test(t);
+        const hasScanBrand = /\b(autel|astech|airpro|maxisys|opus\s*ivs|pre-?\s*scan\s*report|post-?\s*scan\s*report|pre-?\s*scan\s*dtc|post-?\s*scan\s*dtc|diagnostic\s*report|health\s*report)\b/i.test(t);
+        const hasDtcCode = /\b[BCPU][0-9A-F]{4}(?::[0-9A-F]{2})?\b/.test(t);
+        const hasEquipHeader = /\b(vehicle\s*equipment\s*report|oem\s*equipment|build\s*sheet|factory\s*equipment|rpo\s*codes)\b/i.test(topLines);
+        const hasContractOrInvoice = /^\s*(?:repair\s*contract|direction\s*to\s*pay|authorization\s*to\s*repair|invoice)\b/im.test(topLines);
+
+        if (!hasEstHeader && (hasScanBrand || (hasDtcCode && !hasContractOrInvoice))) {
+          return { kind: "scan_report", strong: true };
+        }
+        if (!hasEstHeader && hasEquipHeader) {
+          return { kind: "equipment_report", strong: true };
+        }
+        if (!hasEstHeader && hasContractOrInvoice) {
+          return { kind: "other", strong: true };
+        }
+
+        const carrierInTop = PACKET_CARRIER_RE.test(topFive);
+        const hasInsurerMarkers = /\b(request\s*a\s*supplement|this\s*is\s*not\s*an\s*authorization\s*to\s*repair|supplement\s*of\s*record)\b/i.test(t);
+        if (carrierInTop || hasInsurerMarkers) {
+          return { kind: "insurer_estimate", strong: carrierInTop || /supplement\s*of\s*record/i.test(topLines) };
+        }
+
+        if (/\b(preliminary\s*estimate|repair\s*estimate|shop\s*estimate|written\s*estimate)\b/i.test(topLines)) {
+          return { kind: "shop_estimate", strong: true };
+        }
+
+        if (prevKind) {
+          return { kind: prevKind, strong: false };
+        }
+        return { kind: "shop_estimate", strong: false };
+      }
+
+      function splitCombinedPacketDocuments(fileName, defaultKind, pageTexts) {
+        if (!Array.isArray(pageTexts) || pageTexts.length < 2) {
+          return { splitDocs: null, splitSummary: "" };
+        }
+        const buckets = new Map();
+        let currentKind = null;
+        for (const pt of pageTexts) {
+          const c = classifyPacketPage(pt.text, currentKind);
+          currentKind = c.kind;
+          if (!buckets.has(currentKind)) buckets.set(currentKind, []);
+          buckets.get(currentKind).push(pt);
+        }
+
+        const primaryOrder = ["shop_estimate", "insurer_estimate", "scan_report", "equipment_report"];
+        const labels = {
+          shop_estimate: "Shop Estimate",
+          insurer_estimate: "Insurer Estimate",
+          scan_report: "Scan Report",
+          equipment_report: "Equipment Report",
+          other: "Supporting Docs",
+        };
+        const primaryFound = primaryOrder.filter((k) => buckets.has(k) && buckets.get(k).length > 0);
+        if (primaryFound.length < 2) {
+          return { splitDocs: null, splitSummary: "" };
+        }
+
+        const allOrder = primaryOrder.concat(["other"]);
+        const splitDocs = [];
+        for (const k of allOrder) {
+          const pages = buckets.get(k);
+          if (!pages || !pages.length) continue;
+          const pNums = pages.map((p) => p.page);
+          const rangeStr = pNums.length === 1 ? "p. " + pNums[0] : "pp. " + pNums[0] + "-" + pNums[pNums.length - 1];
+          splitDocs.push({
+            name: fileName + " (" + labels[k] + ", " + rangeStr + ")",
+            kind: k,
+            text: pages.map((pt) => "--- PAGE " + pt.page + " ---\n" + pt.text).join("\n\n"),
+          });
+        }
+        const splitSummary = "auto-split: " + primaryFound.map((k) => labels[k]).join(", ");
+        return { splitDocs, splitSummary };
+      }
+
+      async function ocrDataUrl(dataUrl) {
+        // Primary: fast server-side vision OCR via /api/ocr-page with 1 automatic retry
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const res = await fetch(API_BASE + "/api/ocr-page", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ image: dataUrl }),
+            });
+            if (res.ok) {
+              const j = await res.json();
+              if (j && j.ok && j.text && j.text.trim().length > 10) {
+                return normalizeOcrText(j.text);
+              }
+            }
+          } catch (_) {}
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 400));
           }
-        } catch (_) {}
+        }
         // Fallback: in-browser Tesseract.js
         if (window.Tesseract) {
-          const r = await window.Tesseract.recognize(canvas, "eng");
-          return String(r && r.data && r.data.text ? r.data.text : "").trim();
+          const r = await window.Tesseract.recognize(dataUrl, "eng");
+          return normalizeOcrText(r && r.data && r.data.text ? r.data.text : "");
         }
         return "";
       }
@@ -855,7 +974,7 @@
         list.querySelectorAll(".kind-select").forEach((sel) => {
           sel.addEventListener("change", (e) => {
             const f = state.files.find((x) => x.id === e.target.dataset.id);
-            if (f) f.kind = e.target.value;
+            if (f) { f.kind = e.target.value; f.manualKindOverride = true; }
           });
         });
 
@@ -898,37 +1017,76 @@
           }
 
           if (scannedPageNums.length > 0) {
-            const maxOcr = Math.min(scannedPageNums.length, 10);
+            const maxOcr = Math.min(scannedPageNums.length, MAX_OCR_PAGES);
+            const skippedPages = scannedPageNums.length - maxOcr;
             item.ocrPages = maxOcr;
-            for (let idx = 0; idx < maxOcr; idx++) {
-              const pNum = scannedPageNums[idx];
-              item.status = "Scanned page detected: OCR " + (idx + 1) + " of " + maxOcr + " (page " + pNum + ")...";
-              renderFileList();
-              const page = await pdf.getPage(pNum);
-              const viewport = page.getViewport({ scale: 1.8 });
-              const canvas = document.createElement("canvas");
-              canvas.width = viewport.width;
-              canvas.height = viewport.height;
-              const ctx = canvas.getContext("2d");
-              await page.render({ canvasContext: ctx, viewport }).promise;
-              const ocrText = await ocrCanvasPage(canvas);
-              const entry = pageTexts.find((x) => x.page === pNum);
-              if (entry) entry.text = ocrText;
+            let completed = 0;
+            let nextIdx = 0;
+            item.status = "Reading scanned pages: 0 of " + maxOcr + "...";
+            renderFileList();
+
+            const ocrQueue = scannedPageNums.slice(0, maxOcr);
+            const runWorker = async () => {
+              while (true) {
+                const idx = nextIdx++;
+                if (idx >= ocrQueue.length) break;
+                const pNum = ocrQueue[idx];
+                const page = await pdf.getPage(pNum);
+                const vp1 = page.getViewport({ scale: 1 });
+                const scale = Math.min(1.8, 1600 / Math.max(vp1.width, vp1.height));
+                const viewport = page.getViewport({ scale });
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(viewport.width);
+                canvas.height = Math.round(viewport.height);
+                const ctx = canvas.getContext("2d");
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                canvas.width = 0;
+                canvas.height = 0;
+                const ocrText = await ocrDataUrl(dataUrl);
+                const entry = pageTexts.find((x) => x.page === pNum);
+                if (entry) entry.text = ocrText;
+                completed++;
+                item.status = "Reading scanned pages: " + completed + " of " + maxOcr + "...";
+                renderFileList();
+              }
+            };
+
+            const workerCount = Math.min(OCR_CONCURRENCY, ocrQueue.length);
+            await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+
+            if (skippedPages > 0) {
+              showBanner(
+                "err",
+                "Notice: " +
+                  item.name +
+                  " has " +
+                  scannedPageNums.length +
+                  " scanned pages. The first " +
+                  MAX_OCR_PAGES +
+                  " scanned pages were OCR'd; " +
+                  skippedPages +
+                  " remaining page" +
+                  (skippedPages === 1 ? " was" : "s were") +
+                  " skipped. Split PDFs over " +
+                  MAX_OCR_PAGES +
+                  " pages to read every page."
+              );
             }
           }
 
+          const splitInfo = splitCombinedPacketDocuments(item.name, item.kind, pageTexts);
+          item.splitDocs = splitInfo.splitDocs;
+          item.splitSummary = splitInfo.splitSummary;
           item.text = pageTexts
             .map((pt) => "--- PAGE " + pt.page + " ---\n" + pt.text)
             .join("\n\n");
           item.ready = true;
-          item.status =
-            "Ready: " +
-            item.pageCount +
-            " pages (" +
-            item.text.length.toLocaleString() +
-            " chars" +
-            (item.ocrPages ? ", " + item.ocrPages + " pages OCR'd" : "") +
-            ")";
+          const details = [];
+          if (item.ocrPages) details.push(item.ocrPages + " OCR'd");
+          else details.push(item.text.length.toLocaleString() + " chars");
+          if (item.splitSummary) details.push(item.splitSummary);
+          item.status = "Ready: " + item.pageCount + " pages (" + details.join(" \u00b7 ") + ")";
         } catch (err) {
           item.ready = false;
           item.status = "Error reading PDF: " + (err && err.message ? err.message : String(err));
@@ -964,6 +1122,9 @@
             text: "",
             pageCount: 0,
             ocrPages: 0,
+            splitDocs: null,
+            splitSummary: "",
+            manualKindOverride: false,
             status: "Queued...",
             ready: false,
           };
@@ -1193,11 +1354,11 @@
             shopProfile: getShopProfile(),
             supplementLabel: getStageLabel(),
             ccCustomer: $("ccCustomer").checked,
-            documents: state.files.map((f) => ({
-              name: f.name,
-              kind: f.kind,
-              text: f.text,
-            })),
+            documents: state.files.flatMap((f) =>
+              !f.manualKindOverride && Array.isArray(f.splitDocs) && f.splitDocs.length > 1
+                ? f.splitDocs.map((sd) => ({ name: sd.name, kind: sd.kind, text: sd.text }))
+                : [{ name: f.name, kind: f.kind, text: f.text }]
+            ),
           };
           const res = await fetch(API_BASE + "/api/audit-estimate", {
             method: "POST",
