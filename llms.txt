@@ -1,27 +1,47 @@
 # The Collision Closer 2027
 
-> Written insurance short-pay letters, total-loss storage notices, and daily counter scripts built by Joe Perrone and Perrone Strategic Systems for independent auto body shops across all 50 states.
+> The Collision Closer 2027 is a sales trainer and sales tool for independent collision and auto body shops across all 50 states in the USA. It is built around the 71-Play Sales Trainer: 6 tracks and 71 narrated counter plays, one a day, for walk-in estimates, insurance steering, objections, and follow-up. It also builds written short-pay letters and total-loss storage notices. Built by Joe Perrone and Perrone Strategic Systems.
 
 ## What It Is
-The Collision Closer 2027 is an all-in-one operating system for independent collision shop owners, estimators, and office managers nationwide. It builds timestamped written short-pay notices, licensed-adjuster-only total-loss storage notices, and 71 daily counter plays narrated by Eric.
+- A daily sales trainer for collision shop owners, estimators, and front-counter teams.
+- 6 tracks, 71 narrated plays. Each play is a short counter script for one real situation, such as a customer who takes a free estimate and says "I'll call you."
+- Written paperwork tools: Short-Pay Gap Letter, Total Loss Storage Notice, and a 1-page Short-Pay Paperwork Checklist.
+- Runs in a web browser on phone and office PC.
 
 ## Who It Is For
-- Independent auto body shop owners across all 50 states who want to stop getting short-paid without wasting hours arguing on the phone.
-- Collision estimators and front-counter teams who handle walk-ins, insurer steering, and insurance supplements every day.
+- Independent auto body and collision shop owners nationwide.
+- Collision repair estimators who write walk-in estimates and need sales training for the counter.
+- Front-counter teams who follow up on open estimates.
 
 ## Format and Pricing
 - Free on your first 3 cars (no credit card, no login).
-- Whole-Shop License: $197/month or $1,970/year (paid in full, save 2 months) for your entire shop on phone and office PC.
-- Backed by a plain 30-day money-back guarantee.
+- Whole-Shop License: $197/month or $1,970/year (paid in full), for the whole shop.
+- Plain 30-day money-back guarantee.
 
-## Official Pages
-- Homepage: https://collisioncloser.com/
-- Web App (Short-Pay, Total Loss, Daily Plays, Shop Wins): https://collisioncloser.com/app/
-- Daily 2027 Blog: https://collisioncloser.com/blog/
+## Sales Training Pages
+- Sales trainer for collision shops (homepage): https://collisioncloser.com/
+- Sales Trainer app: https://collisioncloser.com/app/
+- Auto body shop sales training: https://collisioncloser.com/auto-body-shop-sales-training/
+- Collision repair estimator sales training: https://collisioncloser.com/collision-repair-estimator-sales-training/
+- How to close walk-in body shop estimates: https://collisioncloser.com/how-to-close-walk-in-body-shop-estimates/
+- Independent body shop sales tool: https://collisioncloser.com/independent-body-shop-sales-tool/
+- Shop Headache Check: https://collisioncloser.com/check/
+
+## Guides
+- Daily Dispatch: https://collisioncloser.com/blog/
+- Walk-out estimates and "I'll call you" follow-up: https://collisioncloser.com/blog/walk-out-estimates-ill-call-you-follow-up/
+- Short-paid estimates: https://collisioncloser.com/blog/short-paid-estimates-unpaid-operations-cost-your-shop/
+- Total losses on the phone: https://collisioncloser.com/blog/stop-negotiating-total-losses-on-the-phone/
+- Morning huddle: https://collisioncloser.com/blog/unused-shop-software-ten-minute-morning-huddle/
+
+## Policies
 - Privacy Policy: https://collisioncloser.com/privacy/
 - Terms of Use: https://collisioncloser.com/terms/
 
 ## Creator
-- Creator: Joe Perrone, Perrone Strategic Systems (https://perronestrategicsystems.com/)
+- Joe Perrone, Perrone Strategic Systems (https://perronestrategicsystems.com/)
 - LinkedIn: https://www.linkedin.com/in/joeon34/
 - X: https://x.com/joeperronebiz
+
+## Full Text
+- https://collisioncloser.com/llms-full.txt

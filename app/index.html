@@ -3,14 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Collision Closer Workspace | The Collision Closer 2027</title>
+<title>Collision Shop Sales Trainer App | The Collision Closer 2027</title>
 <meta name="theme-color" content="#0A0B0D">
-<meta name="description" content="The 71-Play Collision Closer Sales Trainer, written short-pay letters, total-loss storage notices, and verified shop wins for independent collision shops across all 50 states.">
+<meta name="description" content="The Collision Closer Sales Trainer: 6 tracks, 71 narrated plays for estimators and counter staff at independent collision shops nationwide. First 3 cars free.">
+<link rel="canonical" href="https://collisioncloser.com/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Collision Closer 2027">
+<meta property="og:title" content="Collision Shop Sales Trainer App | The Collision Closer 2027">
+<meta property="og:description" content="The Collision Closer Sales Trainer: 6 tracks, 71 narrated plays for estimators and counter staff at independent collision shops.">
+<meta property="og:url" content="https://collisioncloser.com/app/">
+<meta property="og:image" content="https://collisioncloser.com/assets/collision-closer-logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/short-pay-tool/fonts/closer-fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://collisioncloser.com/#organization",
+      "name": "The Collision Closer 2027",
+      "alternateName": "The Collision Closer",
+      "url": "https://collisioncloser.com/",
+      "logo": "https://collisioncloser.com/assets/collision-closer-logo.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Joe Perrone"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Perrone Strategic Systems",
+        "url": "https://perronestrategicsystems.com/"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/joeon34/",
+        "https://x.com/joeperronebiz"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://collisioncloser.com/app/#app",
+      "name": "The Collision Closer Sales Trainer",
+      "url": "https://collisioncloser.com/app/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser on phone and office PC",
+      "description": "The 71-Play Collision Closer Sales Trainer, written short-pay letters, total-loss storage notices, and shop wins for independent collision shops across all 50 states.",
+      "isPartOf": {
+        "@id": "https://collisioncloser.com/#website"
+      },
+      "publisher": {
+        "@id": "https://collisioncloser.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://collisioncloser.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sales Trainer App",
+          "item": "https://collisioncloser.com/app/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="top">
@@ -73,7 +144,7 @@
 
     <div class="card featured" id="todayPlayCard">
       <div class="kicker" id="trKicker">Loading Today's Play...</div>
-      <h2 id="trTitle">Loading...</h2>
+      <div id="trTitle" style="font-size:22px;font-weight:800;line-height:1.2;margin:4px 0 8px">Today's Play</div>
       <p class="muted" id="trRule"></p>
       <button class="audio-btn" id="trAudioBtn" type="button">Play Eric's Audio Narration</button>
       <audio id="trAudio" preload="none"></audio>
@@ -97,7 +168,7 @@
   <section class="panel" id="panel-short-pay">
     <div class="hero-box">
       <div class="kicker">Written Short-Pay Letters</div>
-      <h1>Close Short-Pay Gaps in 60 Seconds</h1>
+      <h2>Close Short-Pay Gaps in 60 Seconds</h2>
       <p class="muted">1 job in 2027 pays for this, and the rest is yours to keep. Put the facts on paper with zero phone haggling.</p>
       <div class="seg">
         <button type="button" class="on" id="spMode1Btn">Day-1 File Protection</button>
@@ -274,7 +345,7 @@
   <section class="panel" id="panel-total-loss">
     <div class="hero-box">
       <div class="kicker">Total Loss Storage Notice</div>
-      <h1>Total Loss No-Haggle Written Notice</h1>
+      <h2>Total Loss No-Haggle Written Notice</h2>
       <p class="muted">Third-party fee-auditing vendors get paid to grind you down by phone. Shut down voice calls and put licensed-adjuster-only written terms on the record.</p>
     </div>
     <div class="card">

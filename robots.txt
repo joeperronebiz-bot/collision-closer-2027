@@ -1,4 +1,11 @@
+# llms.txt: https://collisioncloser.com/llms.txt
+# llms-full.txt: https://collisioncloser.com/llms-full.txt
+
 User-agent: Googlebot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: Bingbot
 Allow: /
 Disallow: /dee-masterclass/
 
@@ -10,11 +17,23 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /dee-masterclass/
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dee-masterclass/
+
 User-agent: PerplexityBot
 Allow: /
 Disallow: /dee-masterclass/
 
 User-agent: ClaudeBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dee-masterclass/
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /dee-masterclass/
 
