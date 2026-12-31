@@ -1984,7 +1984,6 @@
         t = t.replace(/^\s*\*{0,2}(?:Transcription|Transcribed verbatim|TRANSCRIPTION)[^\n]*\*{0,2}\s*$/gim, "");
         t = t.replace(/^\s*```[a-z]*\s*$/gim, "");
         t = t.replace(/^\s*---\s*$/gm, "");
-        t = t.replace(/<br\s*\/?>/gi, "\n");
         t = t.replace(/\*\*/g, "");
         t = t.replace(/^\s*\|?[\s:-]+\|[\s:-|]*$/gm, "");
         t = t
@@ -1992,14 +1991,14 @@
           .map((line) => {
             const trimmed = line.trim();
             if (trimmed.includes("|") && (trimmed.startsWith("|") || (trimmed.match(/\|/g) || []).length >= 2)) {
-              const stripped = trimmed.replace(/^\|/, "").replace(/\|$/, "");
+              const stripped = trimmed.replace(/<br\s*\/?>/gi, " ").replace(/^\|/, "").replace(/\|$/, "");
               const cells = stripped
                 .split("|")
                 .map((c) => c.trim())
                 .filter((c) => c.length > 0);
               return cells.join("  ");
             }
-            return line;
+            return line.replace(/<br\s*\/?>/gi, "\n");
           })
           .join("\n");
         return t.replace(/\n{3,}/g, "\n\n").trim();
@@ -2014,22 +2013,33 @@
         const topFive = lines.slice(0, 5).join("\n");
 
         const hasEstHeader =
-          /\b(preliminary\s*estimate|supplement\s*of\s*record|estimate\s*totals|totals\s*summary|workfile\s*id)\b/i.test(topLines) ||
+          /\b(preliminary\s*estimate|estimate\s*of\s*record|supplement\s*of\s*record|estimate\s*totals|totals\s*summary|workfile\s*id)\b/i.test(topLines) ||
           /\bLine\s+Oper\s+Description\b/i.test(t) ||
           /\bLine\s+#?\s+S0?\d\s+Description\b/i.test(t);
+        const hasNonEstimateOther =
+          /\b(detailed\s*payment\s*summary|insurance\s*identification\s*card|proof\s*of\s*insurance|check\s*stub)\b/i.test(t) ||
+          /^\s*(?:repair\s*contract|direction\s*to\s*pay|authorization\s*to\s*repair)\b/im.test(topLines);
+        const hasVendorInvoice =
+          !hasEstHeader &&
+          !hasNonEstimateOther &&
+          (/\b(parts\s*invoice|sales\s*order|ship\s*qty|qty\s*shipped|pay\s*this\s*amount|bal(?:ance)?\s*due|an\s*lkq\s*company)\b/i.test(t) ||
+            /\binvoice\s*(?:no\.?|number|#)\s*[:#]?\s*[A-Z0-9-]{3,}/i.test(t) ||
+            /^\s*invoice\b/im.test(topLines));
         const hasScanBrand = /\b(autel|astech|airpro|maxisys|opus\s*ivs|pre-?\s*scan\s*report|post-?\s*scan\s*report|pre-?\s*scan\s*dtc|post-?\s*scan\s*dtc|diagnostic\s*report|health\s*report)\b/i.test(t);
         const hasDtcCode = /\b[BCPU][0-9A-F]{4}(?::[0-9A-F]{2})?\b/.test(t);
         const hasEquipHeader = /\b(vehicle\s*equipment\s*report|oem\s*equipment|build\s*sheet|factory\s*equipment|rpo\s*codes)\b/i.test(topLines);
-        const hasContractOrInvoice = /^\s*(?:repair\s*contract|direction\s*to\s*pay|authorization\s*to\s*repair|invoice)\b/im.test(topLines);
 
-        if (!hasEstHeader && (hasScanBrand || (hasDtcCode && !hasContractOrInvoice))) {
+        if (hasVendorInvoice) {
+          return { kind: "vendor_invoice", strong: true };
+        }
+        if (!hasEstHeader && hasNonEstimateOther) {
+          return { kind: "other", strong: true };
+        }
+        if (!hasEstHeader && (hasScanBrand || hasDtcCode)) {
           return { kind: "scan_report", strong: true };
         }
         if (!hasEstHeader && hasEquipHeader) {
           return { kind: "equipment_report", strong: true };
-        }
-        if (!hasEstHeader && hasContractOrInvoice) {
-          return { kind: "other", strong: true };
         }
 
         const carrierInTop = PACKET_CARRIER_RE.test(topFive);
@@ -2038,7 +2048,10 @@
           return { kind: "insurer_estimate", strong: carrierInTop || /supplement\s*of\s*record/i.test(topLines) };
         }
 
-        if (/\b(preliminary\s*estimate|repair\s*estimate|shop\s*estimate|written\s*estimate)\b/i.test(topLines)) {
+        if (prevKind === "insurer_estimate" && /\b(estimate\s*of\s*record|workfile\s*id|claim\s*#)\b/i.test(topLines)) {
+          return { kind: "insurer_estimate", strong: true };
+        }
+        if (/\b(preliminary\s*estimate|shop\s*estimate|written\s*estimate)\b/i.test(topLines) || (/\brepair\s*estimate\b/i.test(topLines) && prevKind !== "insurer_estimate")) {
           return { kind: "shop_estimate", strong: true };
         }
 
@@ -2061,10 +2074,11 @@
           buckets.get(currentKind).push(pt);
         }
 
-        const primaryOrder = ["shop_estimate", "insurer_estimate", "scan_report", "equipment_report"];
+        const primaryOrder = ["shop_estimate", "insurer_estimate", "vendor_invoice", "scan_report", "equipment_report"];
         const labels = {
           shop_estimate: "Shop Estimate",
           insurer_estimate: "Insurer Estimate",
+          vendor_invoice: "Vendor Invoices",
           scan_report: "Scan Report",
           equipment_report: "Equipment Report",
           other: "Supporting Docs",
@@ -2137,6 +2151,7 @@
               '  <select class="kind-select" data-id="' + escHtml(item.id) + '">' +
               '    <option value="shop_estimate"' + (item.kind === "shop_estimate" ? " selected" : "") + ">Shop Estimate (Ours)</option>" +
               '    <option value="insurer_estimate"' + (item.kind === "insurer_estimate" ? " selected" : "") + ">Insurer / Carrier Estimate</option>" +
+              '    <option value="vendor_invoice"' + (item.kind === "vendor_invoice" ? " selected" : "") + ">Vendor Parts / Sublet Invoice</option>" +
               '    <option value="scan_report"' + (item.kind === "scan_report" ? " selected" : "") + ">Pre/Post-Scan Report</option>" +
               '    <option value="equipment_report"' + (item.kind === "equipment_report" ? " selected" : "") + ">OEM Equipment Report</option>" +
               "  </select>" +
@@ -3486,33 +3501,3 @@
       updateLaborRateCalculator();
 
       // Wire Proof Vault Dropdowns & 30-Second Check
-      populateSelect($("optInState"), US_STATES, "Select State");
-      populateSelect($("vaultFilterState"), US_STATES, "All 50 States");
-      populateSelect($("vaultFilterCarrier"), VAULT_CARRIERS, "All Carriers");
-      populateSelect($("vaultFilterOp"), VAULT_OPS, "All Operations");
-      populateSelect($("rcState"), US_STATES, "Select State");
-      populateSelect($("rcCarrier"), VAULT_CARRIERS, null);
-
-      $("rcOpsGrid").innerHTML = VAULT_OPS.map((op) =>
-        '<label class="op-chip"><input type="checkbox" value="' + escHtml(op) + '"><span>' + escHtml(op) + "</span></label>"
-      ).join("");
-
-      $("shopCityStateZip").addEventListener("blur", () => {
-        const det = detectStateFromText($("shopCityStateZip").value);
-        if (det && !$("optInState").value) $("optInState").value = det;
-      });
-      const initialState = detectStateFromText($("shopCityStateZip").value);
-      if (initialState) $("optInState").value = initialState;
-
-      $("vaultRefreshBtn").addEventListener("click", loadProofVault);
-      $("vaultFilterState").addEventListener("change", loadProofVault);
-      $("vaultFilterCarrier").addEventListener("change", loadProofVault);
-      $("vaultFilterOp").addEventListener("change", loadProofVault);
-      $("rcSubmitBtn").addEventListener("click", submitRateCheck);
-
-      // Expose renderResults on window for local automated verification screenshots
-      window.__renderAuditResult = renderResults;
-    })();
-  </script>
-</body>
-</html>
