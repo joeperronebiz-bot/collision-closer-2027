@@ -355,6 +355,49 @@
       .print-shop { font-size: 12px; text-align: center; }
       .print-shop b { font-size: 15px; }
     }
+    /* Active Supplements board */
+    .as-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .as-kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 6px; text-align: center; min-width: 0; }
+    .as-kpi .k { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .as-kpi .v { font-size: 17px; font-weight: 800; color: var(--bone); font-variant-numeric: tabular-nums; margin-top: 2px; word-break: break-word; }
+    .as-kpi.hot { border-color: var(--crimson); }
+    .as-kpi.hot .v { color: #FCA5A5; }
+    .as-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .as-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; }
+    .as-filter button { background: var(--surface-2); border: 1px solid var(--border); color: var(--platinum); border-radius: 9px; padding: 11px 4px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .as-filter button.on { background: var(--bone); border-color: var(--bone); color: var(--obsidian); }
+    .as-add-btn { min-height: 44px; white-space: nowrap; }
+    .as-note { font-size: 12px; color: var(--platinum); margin-bottom: 8px; }
+    .as-note:empty { display: none; }
+    .as-note.warn { color: #FCD34D; }
+    .as-list { display: flex; flex-direction: column; gap: 8px; }
+    .as-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 10px 0; }
+    .as-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .as-card.overdue { border-color: var(--crimson); }
+    .as-top { display: flex; align-items: center; gap: 8px; }
+    .as-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: var(--bone); overflow-wrap: anywhere; }
+    .as-amt { font-size: 17px; font-weight: 800; color: var(--bone); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .as-stage { border: 1px solid var(--platinum); color: var(--bone); font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .as-meta { font-size: 12px; color: var(--platinum); margin-top: 3px; overflow-wrap: anywhere; }
+    .as-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--platinum); margin-top: 3px; }
+    .as-overdue { background: var(--crimson); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+    .as-paid-tag { color: #6EE7B7; font-weight: 700; }
+    .as-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 9px; }
+    .as-actions button { min-height: 44px; border-radius: 9px; font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--obsidian); color: var(--bone); }
+    .as-actions button.as-paid-btn { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .as-actions button.as-del { flex: 0; max-width: 52px; color: var(--muted); font-weight: 700; }
+    .as-panel { margin-top: 9px; background: var(--obsidian); border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+    .as-panel label { display: block; font-size: 12px; font-weight: 700; color: var(--platinum); margin-bottom: 4px; }
+    .as-panel .as-panel-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .as-panel .as-panel-row .btn, .as-panel .as-panel-row a.btn { flex: 1; min-height: 44px; text-decoration: none; }
+    .as-fu-subject { margin-bottom: 6px; }
+    .as-fu-body { min-height: 220px; font-size: 14px; line-height: 1.45; }
+    .as-add { margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .as-add .grid-2 { gap: 8px; }
+    .as-add .btn-row { margin-top: 10px; }
+    .as-add .btn-row .btn { flex: 1; min-height: 44px; }
+    .as-logged { font-size: 12px; font-weight: 700; color: #6EE7B7; margin-top: 6px; }
+    .as-logged:empty { display: none; }
   </style>
 </head>
 <body>
@@ -363,6 +406,53 @@
       <div class="brand-title">Estimate Builder</div>
       <button type="button" class="btn btn-secondary btn-sm" id="shopInfoBtn" aria-expanded="false" aria-controls="shopInfoCard">Shop Info</button>
     </header>
+
+    <!-- ACTIVE SUPPLEMENTS BOARD -->
+    <section class="card no-print" id="activeSuppsCard">
+      <div class="card-head">
+        <div class="card-title">Active Supplements</div>
+        <button type="button" class="btn btn-secondary btn-sm as-add-btn" id="asAddBtn" aria-expanded="false" aria-controls="asAddForm">+ Add Car</button>
+      </div>
+      <div class="as-strip">
+        <div class="as-kpi"><div class="k">Open</div><div class="v" id="asOpenCount">0</div></div>
+        <div class="as-kpi"><div class="k">Open $</div><div class="v" id="asOpenDollars">$0</div></div>
+        <div class="as-kpi" id="asOverdueKpi"><div class="k">48h+</div><div class="v" id="asOverdueCount">0</div></div>
+        <div class="as-kpi"><div class="k">Paid $</div><div class="v" id="asPaidDollars">$0</div></div>
+      </div>
+      <div class="as-add hidden" id="asAddForm">
+        <div class="grid-2">
+          <label class="field">Customer<input type="text" id="asAddCustomer" autocomplete="off"></label>
+          <label class="field">$ Asked<input type="number" id="asAddAsked" step="0.01" inputmode="decimal"></label>
+          <label class="field">Vehicle<input type="text" id="asAddVehicle" autocomplete="off"></label>
+          <label class="field">Carrier<input type="text" id="asAddCarrier" autocomplete="off"></label>
+          <label class="field">Claim #<input type="text" id="asAddClaim" autocomplete="off"></label>
+          <label class="field">Adjuster Email<input type="email" id="asAddAdjEmail" autocomplete="off"></label>
+          <label class="field">Stage
+            <select id="asAddStage">
+              <option>Initial</option>
+              <option selected>Supp 1</option>
+              <option>Supp 2</option>
+              <option>Supp 3</option>
+              <option>Supp 4+</option>
+            </select>
+          </label>
+          <label class="field">Date Sent<input type="text" id="asAddSent" placeholder="MM/DD/YYYY" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="asAddSaveBtn">Save Car</button>
+          <button type="button" class="btn btn-secondary" id="asAddCancelBtn">Cancel</button>
+        </div>
+      </div>
+      <div class="as-bar">
+        <div class="as-filter" role="tablist" aria-label="Filter supplements">
+          <button type="button" class="on" id="asFilterActive" data-filter="active">Active</button>
+          <button type="button" id="asFilterPaid" data-filter="paid">Paid</button>
+        </div>
+      </div>
+      <div class="as-note" id="asNote"></div>
+      <div class="as-logged" id="asLogged"></div>
+      <div class="as-list" id="asList"></div>
+    </section>
 
     <!-- SHOP INFO (collapsed once saved) -->
     <section class="card no-print hidden" id="shopInfoCard">
@@ -1386,6 +1476,7 @@
           }
           renderResults(data);
           showBanner("ok", "Packet ready.");
+          if (window.__necLogSupplement) window.__necLogSupplement(data, payload.supplementLabel);
         } catch (err) {
           showBanner("err", "Audit error: " + (err && err.message ? err.message : String(err)));
         } finally {
@@ -1472,6 +1563,555 @@
 
       // Expose renderResults on window for local automated verification screenshots
       window.__renderAuditResult = renderResults;
+    })();
+  </script>
+  <script>
+    (function () {
+      // Active Supplements board (private /nec-beta/). Talks to /api/nec-supplements.
+      // Falls back to this phone's storage if the server is not reachable.
+      const AS_API = "https://collision-closer-api.joeperrone.workers.dev/api/nec-supplements";
+      const AS_LOCAL_KEY = "nec_active_supplements_v1";
+      const AS_PENDING_KEY = "nec_active_supplements_pending_v1";
+      const $ = (id) => document.getElementById(id);
+      if (!$("activeSuppsCard")) return;
+
+      const MONASTERIO = {
+        id: "monasterio-2026-rogue-s1",
+        customer_name: "Faviola Monasterio",
+        vehicle: "2026 Nissan Rogue Platinum AWD",
+        carrier: "GEICO",
+        claim_number: "8820191960000004-01",
+        adjuster_name: "Faraz Nazir",
+        adjuster_email: "fnazir@geico.com",
+        stage: "Supp 1",
+        dollars_asked: 3079.26,
+        dollars_paid: 0,
+        status: "sent",
+        date_sent: "2026-12-31",
+        last_followup_at: null,
+        notes: "Sent 12/31/2026 to fnazir@geico.com (CC Angel) + trigger to pdeast@geico.com. $2,895.40 pre-tax / $3,079.26 w/ tax + open LT FT suspension.",
+        created_at: "2026-12-31T16:33:00Z",
+        updated_at: "2026-12-31T16:33:00Z",
+      };
+
+      const board = { rows: [], filter: "active", online: false, openPanel: null };
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function money(n) {
+        const v = Math.round((Number(n) || 0) * 100) / 100;
+        return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function moneyShort(n) {
+        const v = Number(n) || 0;
+        if (Math.abs(v) >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+        return money(v);
+      }
+      function todayISO() {
+        const d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function dayNum(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+        return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null;
+      }
+      function tsToLocalDate(ts) {
+        if (!ts) return null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) return ts;
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return null;
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function usDate(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+        return m ? m[2] + "/" + m[3] + "/" + m[1] : "";
+      }
+      function usShort(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+        return m ? m[2] + "/" + m[3] : "";
+      }
+      function parseUsDate(s) {
+        s = String(s || "").trim();
+        if (!s) return null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        const m = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(s);
+        if (!m) return undefined;
+        let y = m[3] ? +m[3] : new Date().getFullYear();
+        if (y < 100) y += 2000;
+        return y + "-" + m[1].padStart(2, "0") + "-" + m[2].padStart(2, "0");
+      }
+      function decorate(r) {
+        const row = Object.assign({}, r);
+        row.dollars_asked = Number(row.dollars_asked) || 0;
+        row.dollars_paid = Number(row.dollars_paid) || 0;
+        if (row.status === "paid") {
+          row.days_waiting = 0;
+          row.overdue_48h = false;
+          return row;
+        }
+        const base = row.date_sent || tsToLocalDate(row.created_at);
+        const a = dayNum(base);
+        const b = dayNum(todayISO());
+        row.days_waiting = a == null || b == null ? 0 : Math.max(0, b - a);
+        row.overdue_48h = row.days_waiting >= 2;
+        row.waiting_since = base;
+        return row;
+      }
+      function sortRows(rows) {
+        const key = (r) => r.date_sent || tsToLocalDate(r.created_at) || "9999-12-31";
+        return rows.slice().sort((a, b) => {
+          const ap = a.status === "paid" ? 1 : 0;
+          const bp = b.status === "paid" ? 1 : 0;
+          if (ap !== bp) return ap - bp;
+          if (ap === 0) return key(a).localeCompare(key(b)) || String(a.created_at || "").localeCompare(String(b.created_at || ""));
+          return String(b.updated_at || "").localeCompare(String(a.updated_at || ""));
+        });
+      }
+      function normStage(label) {
+        const s = String(label || "").trim();
+        if (!s) return "Supp 1";
+        if (/^initial/i.test(s)) return "Initial";
+        const m = /(\d+)/.exec(s);
+        if (/supp/i.test(s) && m) return +m[1] >= 4 ? "Supp 4+" : "Supp " + m[1];
+        return /supp/i.test(s) ? "Supp 1" : s;
+      }
+      function stageWords(stage) {
+        if (stage === "Initial") return "the initial estimate";
+        if (stage === "Supp 4+") return "the supplement";
+        return "Supplement " + String(stage || "Supp 1").replace(/\D+/g, "");
+      }
+      function normKey(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+
+      // Local storage helpers
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(AS_LOCAL_KEY);
+          if (raw) return JSON.parse(raw) || [];
+        } catch (_) {}
+        return null;
+      }
+      function saveLocal(rows) {
+        try { localStorage.setItem(AS_LOCAL_KEY, JSON.stringify(rows)); } catch (_) {}
+      }
+      function loadPending() {
+        try { return JSON.parse(localStorage.getItem(AS_PENDING_KEY) || "[]") || []; } catch (_) { return []; }
+      }
+      function savePending(list) {
+        try { localStorage.setItem(AS_PENDING_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+
+      async function apiCall(method, path, body) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+        try {
+          const res = await fetch(AS_API + (path || ""), {
+            method,
+            headers: body ? { "Content-Type": "application/json" } : {},
+            body: body ? JSON.stringify(body) : undefined,
+            signal: ctrl ? ctrl.signal : undefined,
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || "Server error " + res.status);
+          return data;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      function setNote(msg, warn) {
+        const el = $("asNote");
+        el.textContent = msg || "";
+        el.className = "as-note" + (warn ? " warn" : "");
+      }
+      function setLogged(msg) {
+        $("asLogged").textContent = msg || "";
+      }
+
+      function findLocalDup(rows, rec) {
+        const stage = normStage(rec.stage);
+        const claim = normKey(rec.claim_number);
+        if (claim) {
+          const hit = rows.find((r) => normKey(r.claim_number) === claim && r.stage === stage);
+          if (hit) return hit;
+        }
+        const cust = normKey(rec.customer_name);
+        if (cust) return rows.find((r) => normKey(r.customer_name) === cust && r.stage === stage && (!claim || !normKey(r.claim_number))) || null;
+        return null;
+      }
+
+      function localUpsert(rec) {
+        const rows = loadLocal() || [];
+        const now = new Date().toISOString();
+        const stage = normStage(rec.stage);
+        const dup = findLocalDup(rows, rec);
+        if (dup) {
+          ["vehicle", "carrier", "claim_number", "adjuster_name", "adjuster_email"].forEach((f) => { if (rec[f] && !dup[f]) dup[f] = rec[f]; });
+          if (Number(rec.dollars_asked) > 0 && (dup.status === "open" || !(Number(dup.dollars_asked) > 0))) dup.dollars_asked = Number(rec.dollars_asked);
+          dup.updated_at = now;
+          saveLocal(rows);
+          return dup;
+        }
+        const row = Object.assign({
+          id: "local-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+          vehicle: "", carrier: "", claim_number: "", adjuster_name: "", adjuster_email: "",
+          dollars_asked: 0, dollars_paid: 0, status: "open", date_sent: null, last_followup_at: null, notes: "",
+          created_at: now,
+        }, rec, { stage, updated_at: now });
+        rows.push(row);
+        saveLocal(rows);
+        return row;
+      }
+
+      async function flushPending() {
+        const pending = loadPending();
+        if (!pending.length) return;
+        const left = [];
+        for (const p of pending) {
+          try {
+            if (p.op === "create") await apiCall("POST", "", p.body);
+            else if (p.op === "patch" && !/^local-/.test(p.id)) await apiCall("PATCH", "/" + encodeURIComponent(p.id), p.body);
+          } catch (_) { left.push(p); }
+        }
+        savePending(left);
+      }
+
+      async function refresh() {
+        try {
+          await flushPending();
+          const data = await apiCall("GET", "");
+          board.online = true;
+          board.rows = (data.supplements || []).map(decorate);
+          saveLocal(board.rows);
+          setNote("");
+        } catch (_) {
+          board.online = false;
+          let rows = loadLocal();
+          if (!rows) { rows = [MONASTERIO]; saveLocal(rows); }
+          board.rows = sortRows(rows).map(decorate);
+          setNote("Saved on this phone only. Server not connected yet.", true);
+        }
+        render();
+      }
+
+      async function createRecord(rec) {
+        if (board.online) {
+          try {
+            await apiCall("POST", "", rec);
+            await refresh();
+            return true;
+          } catch (_) { board.online = false; }
+        }
+        localUpsert(rec);
+        const pending = loadPending();
+        pending.push({ op: "create", body: rec });
+        savePending(pending);
+        board.rows = sortRows(loadLocal() || []).map(decorate);
+        setNote("Saved on this phone only. Server not connected yet.", true);
+        render();
+        return false;
+      }
+
+      async function patchRecord(id, patch) {
+        if (board.online && !/^local-/.test(id)) {
+          try {
+            await apiCall("PATCH", "/" + encodeURIComponent(id), patch);
+            await refresh();
+            return;
+          } catch (_) { board.online = false; }
+        }
+        const rows = loadLocal() || [];
+        const row = rows.find((r) => r.id === id);
+        if (row) {
+          Object.assign(row, patch);
+          if (patch.last_followup_at === "now") row.last_followup_at = new Date().toISOString();
+          if (patch.status === "sent" && !row.date_sent) row.date_sent = todayISO();
+          if (patch.status === "paid" && patch.dollars_paid == null && !(Number(row.dollars_paid) > 0)) row.dollars_paid = row.dollars_asked;
+          row.updated_at = new Date().toISOString();
+          saveLocal(rows);
+        }
+        if (!/^local-/.test(id)) {
+          const pending = loadPending();
+          pending.push({ op: "patch", id, body: patch });
+          savePending(pending);
+        }
+        board.rows = sortRows(rows).map(decorate);
+        setNote("Saved on this phone only. Server not connected yet.", true);
+        render();
+      }
+
+      async function deleteRecord(id) {
+        if (board.online && !/^local-/.test(id)) {
+          try {
+            await apiCall("DELETE", "/" + encodeURIComponent(id));
+            await refresh();
+            return;
+          } catch (_) {}
+        }
+        const rows = (loadLocal() || []).filter((r) => r.id !== id);
+        saveLocal(rows);
+        board.rows = sortRows(rows).map(decorate);
+        render();
+      }
+
+      function summary() {
+        const active = board.rows.filter((r) => r.status !== "paid");
+        return {
+          open_count: active.length,
+          open_dollars: active.reduce((s, r) => s + r.dollars_asked, 0),
+          overdue_count: active.filter((r) => r.overdue_48h).length,
+          paid_dollars: board.rows.filter((r) => r.status === "paid").reduce((s, r) => s + r.dollars_paid, 0),
+        };
+      }
+
+      function shopProfile() {
+        const v = (id) => ($(id) ? $(id).value.trim() : "");
+        return { name: v("shopName"), writer: v("shopWriter"), email: v("shopEmail"), phone: v("shopPhone") };
+      }
+
+      // Clean shop-to-adjuster follow-up. No tool names, no AI mention, no outside addresses.
+      function buildFollowUp(r) {
+        const shop = shopProfile();
+        const stageTxt = stageWords(r.stage);
+        const sent = r.date_sent ? usDate(r.date_sent) : "";
+        const veh = r.vehicle ? ", " + r.vehicle : "";
+        const claim = r.claim_number ? ", Claim " + r.claim_number : "";
+        const subject = "Follow Up: " + (r.stage === "Initial" ? "Estimate" : "Supplement") + claim.replace(/^, /, " ") + (r.customer_name ? ", " + r.customer_name : "") + (r.vehicle ? ", " + r.vehicle : "");
+        const greet = r.adjuster_name ? "Hello " + r.adjuster_name + "," : "Hello,";
+        const lines = [];
+        lines.push(greet);
+        lines.push("");
+        lines.push("Following up in writing on " + stageTxt + " for " + (r.customer_name || "our customer") + veh + (r.claim_number ? ", Claim #" + r.claim_number : "") + ".");
+        lines.push("");
+        if (sent) lines.push(stageTxt.charAt(0).toUpperCase() + stageTxt.slice(1) + " was sent on " + sent + ".");
+        lines.push("Amount requested: " + money(r.dollars_asked) + ".");
+        lines.push("Today's date: " + usDate(todayISO()) + ".");
+        lines.push("");
+        lines.push("Please confirm receipt and the payment status in writing by replying to this email.");
+        lines.push("");
+        lines.push("Thank you,");
+        if (shop.writer) lines.push(shop.writer);
+        if (shop.name) lines.push(shop.name);
+        if (shop.phone) lines.push(shop.phone);
+        if (shop.email) lines.push(shop.email);
+        return { to: r.adjuster_email || "", subject, body: lines.join("\n") };
+      }
+
+      function cardHtml(r) {
+        const meta = [r.vehicle, r.carrier, r.claim_number ? "Claim " + r.claim_number : ""].filter(Boolean).join(" | ");
+        let wait;
+        if (r.status === "paid") {
+          wait = '<span class="as-paid-tag">Paid ' + esc(money(r.dollars_paid)) + "</span>";
+        } else if (r.status === "sent" || r.date_sent) {
+          wait = "<span>Sent " + esc(usShort(r.date_sent) || "") + " | " + r.days_waiting + (r.days_waiting === 1 ? " day waiting" : " days waiting") + "</span>";
+        } else {
+          wait = "<span>Not sent yet | " + r.days_waiting + (r.days_waiting === 1 ? " day" : " days") + "</span>";
+        }
+        if (r.overdue_48h) wait += '<span class="as-overdue">48h+ OVERDUE</span>';
+        if (r.last_followup_at && r.status !== "paid") wait += "<span>Followed up " + esc(usShort(tsToLocalDate(r.last_followup_at))) + "</span>";
+
+        let actions = "";
+        if (r.status !== "paid") {
+          actions += r.status === "open" ? '<button type="button" data-act="sent">Mark Sent</button>' : "";
+          actions += '<button type="button" data-act="follow">Follow Up</button>';
+          actions += '<button type="button" class="as-paid-btn" data-act="paid">Paid</button>';
+        } else {
+          actions += '<button type="button" data-act="reopen">Move Back to Active</button>';
+        }
+        actions += '<button type="button" class="as-del" data-act="del" aria-label="Remove car">X</button>';
+
+        let panel = "";
+        const p = board.openPanel;
+        if (p && p.id === r.id && p.kind === "follow") {
+          const fu = buildFollowUp(r);
+          const mailto = "mailto:" + encodeURIComponent(fu.to) + "?subject=" + encodeURIComponent(fu.subject) + "&body=" + encodeURIComponent(fu.body);
+          panel =
+            '<div class="as-panel">' +
+            (fu.to ? '<label>To: ' + esc(fu.to) + "</label>" : '<label>No adjuster email on file</label>') +
+            '<input type="text" class="as-fu-subject" readonly value="' + esc(fu.subject) + '">' +
+            '<textarea class="as-fu-body" readonly>' + esc(fu.body) + "</textarea>" +
+            '<div class="as-panel-row">' +
+            '<button type="button" class="btn btn-primary" data-act="copyfu">Copy Email</button>' +
+            '<a class="btn btn-secondary" href="' + esc(mailto) + '">Open in Mail</a>' +
+            '<button type="button" class="btn btn-secondary" data-act="close">Close</button>' +
+            "</div></div>";
+        } else if (p && p.id === r.id && p.kind === "paid") {
+          panel =
+            '<div class="as-panel">' +
+            "<label>Collected $</label>" +
+            '<input type="number" class="as-paid-input" step="0.01" inputmode="decimal" value="' + esc((Number(r.dollars_asked) || 0).toFixed(2)) + '">' +
+            '<div class="as-panel-row">' +
+            '<button type="button" class="btn btn-primary" data-act="paidok">Confirm Paid</button>' +
+            '<button type="button" class="btn btn-secondary" data-act="close">Cancel</button>' +
+            "</div></div>";
+        }
+
+        return (
+          '<div class="as-card' + (r.overdue_48h ? " overdue" : "") + '" data-id="' + esc(r.id) + '">' +
+          '<div class="as-top"><div class="as-name">' + esc(r.customer_name) + '</div><div class="as-amt">' + esc(money(r.status === "paid" ? r.dollars_paid : r.dollars_asked)) + '</div><span class="as-stage">' + esc(r.stage) + "</span></div>" +
+          (meta ? '<div class="as-meta">' + esc(meta) + "</div>" : "") +
+          '<div class="as-wait">' + wait + "</div>" +
+          '<div class="as-actions">' + actions + "</div>" +
+          panel +
+          "</div>"
+        );
+      }
+
+      function render() {
+        const s = summary();
+        $("asOpenCount").textContent = String(s.open_count);
+        $("asOpenDollars").textContent = moneyShort(s.open_dollars);
+        $("asOverdueCount").textContent = String(s.overdue_count);
+        $("asPaidDollars").textContent = moneyShort(s.paid_dollars);
+        $("asOverdueKpi").classList.toggle("hot", s.overdue_count > 0);
+        $("asFilterActive").classList.toggle("on", board.filter === "active");
+        $("asFilterPaid").classList.toggle("on", board.filter === "paid");
+        const rows = board.rows.filter((r) => (board.filter === "paid" ? r.status === "paid" : r.status !== "paid"));
+        $("asList").innerHTML = rows.length ? rows.map(cardHtml).join("") : '<div class="as-empty">' + (board.filter === "paid" ? "No paid supplements yet." : "No active supplements.") + "</div>";
+      }
+
+      function findRow(id) { return board.rows.find((r) => r.id === id); }
+
+      $("asList").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const card = btn.closest(".as-card");
+        const id = card && card.dataset.id;
+        const r = findRow(id);
+        if (!r) return;
+        const act = btn.dataset.act;
+        if (act === "sent") {
+          await patchRecord(id, { status: "sent", date_sent: r.date_sent || todayISO() });
+        } else if (act === "follow") {
+          board.openPanel = { id, kind: "follow" };
+          render();
+          patchRecord(id, { last_followup_at: "now" }).then(() => {
+            // keep the follow-up box open after the refresh re-render
+            board.openPanel = { id, kind: "follow" };
+            render();
+          });
+        } else if (act === "paid") {
+          board.openPanel = { id, kind: "paid" };
+          render();
+          const inp = $("asList").querySelector('.as-card[data-id="' + CSS.escape(id) + '"] .as-paid-input');
+          if (inp) inp.focus();
+        } else if (act === "paidok") {
+          const inp = card.querySelector(".as-paid-input");
+          const val = inp ? parseFloat(String(inp.value).replace(/[$,\s]/g, "")) : NaN;
+          const amt = isFinite(val) && val >= 0 ? Math.round(val * 100) / 100 : r.dollars_asked;
+          board.openPanel = null;
+          board.filter = "active";
+          await patchRecord(id, { status: "paid", dollars_paid: amt });
+        } else if (act === "reopen") {
+          await patchRecord(id, { status: r.date_sent ? "sent" : "open" });
+        } else if (act === "copyfu") {
+          const fu = buildFollowUp(r);
+          const text = (fu.to ? "To: " + fu.to + "\n" : "") + "Subject: " + fu.subject + "\n\n" + fu.body;
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch (_) {
+            const ta = card.querySelector(".as-fu-body");
+            if (ta) { ta.removeAttribute("readonly"); ta.focus(); ta.select(); }
+          }
+        } else if (act === "close") {
+          board.openPanel = null;
+          render();
+        } else if (act === "del") {
+          if (window.confirm("Remove " + r.customer_name + " from the board?")) {
+            board.openPanel = null;
+            await deleteRecord(id);
+          }
+        }
+      });
+
+      $("asFilterActive").addEventListener("click", () => { board.filter = "active"; board.openPanel = null; render(); });
+      $("asFilterPaid").addEventListener("click", () => { board.filter = "paid"; board.openPanel = null; render(); });
+
+      function toggleAdd(open) {
+        $("asAddForm").classList.toggle("hidden", !open);
+        $("asAddBtn").setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) $("asAddCustomer").focus();
+      }
+      $("asAddBtn").addEventListener("click", () => toggleAdd($("asAddForm").classList.contains("hidden")));
+      $("asAddCancelBtn").addEventListener("click", () => toggleAdd(false));
+      $("asAddSaveBtn").addEventListener("click", async () => {
+        const customer = $("asAddCustomer").value.trim();
+        if (!customer) { $("asAddCustomer").focus(); return; }
+        const sent = parseUsDate($("asAddSent").value);
+        if (sent === undefined) { setNote("Date Sent must look like MM/DD/YYYY.", true); return; }
+        const asked = parseFloat(String($("asAddAsked").value).replace(/[$,\s]/g, ""));
+        const rec = {
+          customer_name: customer,
+          vehicle: $("asAddVehicle").value.trim(),
+          carrier: $("asAddCarrier").value.trim(),
+          claim_number: $("asAddClaim").value.trim(),
+          adjuster_email: $("asAddAdjEmail").value.trim(),
+          stage: $("asAddStage").value,
+          dollars_asked: isFinite(asked) && asked > 0 ? asked : 0,
+          status: sent ? "sent" : "open",
+        };
+        if (sent) rec.date_sent = sent;
+        ["asAddCustomer", "asAddAsked", "asAddVehicle", "asAddCarrier", "asAddClaim", "asAddAdjEmail", "asAddSent"].forEach((id) => { $(id).value = ""; });
+        toggleAdd(false);
+        board.filter = "active";
+        await createRecord(rec);
+      });
+
+      function cleanName(s) {
+        return String(s || "").replace(/\*+/g, " ").replace(/\s+/g, " ").trim();
+      }
+      function cleanAdjuster(s) {
+        let t = String(s || "").replace(/\*+/g, " ").trim();
+        t = t.replace(/\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}.*$/, "").replace(/cellular|phone/gi, "").replace(/[,\s]+$/, "").trim();
+        const m = /^([A-Za-z'\-]+),\s*([A-Za-z'\-]+)/.exec(t);
+        if (m) t = m[2] + " " + m[1];
+        return t.replace(/\b([A-Z])([A-Z]+)\b/g, (all, a, b) => a + b.toLowerCase()).trim();
+      }
+
+      // Auto-log after a PDF audit finishes on this page.
+      window.__necLogSupplement = async function (res, stageLabel) {
+        try {
+          if (!res) return;
+          const fs = res.fileSummary || {};
+          const customer = cleanName(fs.customerName);
+          const vehicle = [fs.vehicleYear, fs.vehicleMake, fs.vehicleModel, fs.vehicleTrim].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+          if (!customer && !fs.claimNumber && !vehicle) return;
+          // If the scan had no customer name, borrow it from a car already on the board with the same claim #
+          let customerFinal = customer;
+          if (!customerFinal && fs.claimNumber) {
+            const same = board.rows.find((r) => normKey(r.claim_number) && normKey(r.claim_number) === normKey(fs.claimNumber));
+            if (same) customerFinal = same.customer_name;
+          }
+          const gs = res.gapSummary || {};
+          const ops = res.missingOperations || [];
+          const sel = ops.filter((m) => m.selected);
+          const taxPct = (res.shopProfile && res.shopProfile.taxRatePct) || 0;
+          const selCents = sel.reduce((a, m) => a + (m.estImpactCents || 0), 0);
+          const selTaxCents = Math.round(sel.filter((m) => m.taxable !== false).reduce((a, m) => a + (m.estImpactCents || 0), 0) * (taxPct / 100));
+          const gapCents = (gs.directEstimateGapCents || 0) + selCents + selTaxCents;
+          const stageNow = res.supplementLabel || stageLabel || ($("supplementLabel") && $("supplementLabel").value);
+          const rec = {
+            customer_name: customerFinal || vehicle || "Unknown Customer",
+            vehicle,
+            carrier: cleanName(fs.carrier),
+            claim_number: String(fs.claimNumber || "").trim(),
+            adjuster_name: cleanAdjuster(fs.appraiserName),
+            adjuster_email: String(fs.appraiserEmail || "").trim(),
+            stage: normStage(stageNow),
+            dollars_asked: Math.max(0, Math.round(gapCents) / 100),
+            status: "open",
+          };
+          const okServer = await createRecord(rec);
+          setLogged("Logged to Active Supplements" + (okServer ? "" : " (this phone)"));
+        } catch (_) {
+          // Never break the packet flow.
+        }
+      };
+
+      refresh();
     })();
   </script>
 </body>
