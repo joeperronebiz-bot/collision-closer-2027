@@ -418,44 +418,68 @@ Built for Independent Shops · All 50 States
  Free on your first 3 cars. Then $197/month or $1,970/year for the whole shop. Plain 30-day money-back guarantee.
 
 ================================================================================
-PAGE: https://collisioncloser.com/resources/body-shop-counter-scripts-right-to-choose/
-TITLE: Body Shop Counter Scripts and 50-State Right to Choose | Collision Closer
+PAGE: https://collisioncloser.com/right-to-choose-repair-shop-by-state/
+TITLE: Right to Choose Your Repair Shop by State | The Collision Closer
 ================================================================================
 
-Word-for-word counter scripts for independent collision and auto body shops across all 50 states (operational shop communication, not legal advice):
+Question: What should I say when an insurer steers a customer toward a network shop?
+Direct answer: Stay calm and say it is fair, because a lot of people hear that. Tell the customer the shop is their choice, and offer to show where that is printed on the insurer's estimate. Do not argue. Ask where they would like the car repaired, and offer a drop-off day.
+Script (71-Play Sales Trainer, play T2-07): "That's fair, a lot of people hear that." / "Across all 50 states, the shop is your choice. Most states require that right to be printed on the estimate. Can I show you?" / "An insurer cannot steer you away from your chosen shop or claim a non-program shop means unfair delays." / "So where would you like your car repaired? I have Tuesday open."
+The page lists all 50 states in one reference table with the same counter line for each state. Not legal advice.
 
-1. Insurance Steering ("My insurance said to use their preferred shop"):
-Direct answer: Stay calm and tell the customer that in every U.S. state, the vehicle owner chooses where the car gets repaired, not the insurance carrier. Explain that a preferred shop is simply on the carrier's discount list, while your shop works for the owner and backs its own repair warranty.
-Operational 50-state Right-to-Choose reference covers carrier preferred-network claims, workmanship warranty ownership, out-of-network delay claims, and carrier discount rate schedules.
+================================================================================
+PAGE: https://collisioncloser.com/scripts/insurance-estimate-lower-response/
+TITLE: When the Insurance Estimate Is Lower | The Collision Closer
+================================================================================
 
-2. Lower Insurance Estimate ("Their estimate is $1,800 lower than yours"):
-Direct answer: Tell the customer the carrier wrote a preliminary desk or photo sheet from outside the car before disassembly. Your shop writes for safe, complete repairs including scans, calibrations, and hidden damage. Once the car is torn down, documented supplements go straight to the carrier in writing.
+Question: What should a collision estimator say when the insurance estimate is lower than the shop estimate?
+Direct answer: Do not argue the bottom number. Put both estimates side by side and find each line that was cut or left off. For each line, look up the P-page note or factory repair step, attach the photo, and ask what the adjuster would need to see to include it.
+Script (play T3-12): "Thank you for looking at it. I want to get this right with you." / "Here's the full repair plan with photos, factory steps and guide notes." / "What would you need to see to include this line?" / "If we can't agree, I'll keep the customer informed and ask for a supervisor."
 
-3. OEM Parts vs Aftermarket Parts:
-Direct answer: OEM parts are built by the vehicle maker to match original metal, seams, corrosion protection, and safety sensor mounting. Aftermarket parts are third-party copies. Walk the customer through what their policy covers so they decide with clear facts on Day 1.
+================================================================================
+PAGE: https://collisioncloser.com/scripts/oem-vs-aftermarket-parts-script/
+TITLE: OEM vs Aftermarket Parts Script | The Collision Closer
+================================================================================
 
-4. 24-Hour Unclosed Walk-In Estimate Follow-Up:
-Direct answer: Send a short, plain text or email within 24 hours using the customer's first name and vehicle, asking one easy question about whether their adjuster or rental schedule is holding them up, and offering a clear drop-off spot.
+Question: How do I explain OEM repair procedures and aftermarket parts in plain English?
+Direct answer: Start with the car, not the price. Say you look up the factory repair steps for this exact car before you start. If an adjuster asks for aftermarket or LKQ parts, say fit and safety matter, show the factory position statement, and ask how to meet it.
+Adjuster counter (play T3-03): "Understood. On this part, fit and safety matter. Here's the factory position statement. How do we make sure the repair meets it?"
+Customer counter (play T4-04): "Sometimes yes. Let me show you which parts are fine used and which ones affect safety, with the price for each."
+
+================================================================================
+PAGE: https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/
+TITLE: 24-Hour Follow-Up Script for Unclosed Walk-In Estimates
+================================================================================
+
+Question: How do I follow up on an unclosed walk-in estimate within 24 hours?
+Direct answer: Call the next morning before 10 AM with something new about their car, such as hidden damage behind a bumper. Name the worry before they do, remind them the shop is their choice, and offer two real drop-off times. Never open with just checking in.
+Script (play T1-01): "[Name], it's [Your Name] at the shop. You probably figured I was calling to chase you on price. I'm not." / "I'm calling because I looked at your photos again. On a hit like yours, the brackets behind the bumper often bend, and you can't see that from outside." / "I'd rather you know that now than find a loose bumper on the highway. The shop is your choice, and that's printed right on the insurer's estimate." / "I can hold a teardown bay Tuesday at 8 AM or Wednesday at 8 AM. Which one works better for you?"
+Then 72-hour text plus call (T1-02) and 7-day honest last check-in (T1-03). If they say no, stop.
+
+================================================================================
+PAGE: https://collisioncloser.com/collision-supplement-tool/
+TITLE: Collision Repair Supplement Tool | The Collision Closer
+================================================================================
+
+Question: What does a collision repair supplement tool do?
+Direct answer: It turns hidden damage and cut lines into a written supplement. The Estimate Gap and Supplement Engine reads your shop estimate and the carrier estimate, shows the gap line by line, flags missing OEM and ADAS operations, and builds an adjuster email, line notes, and a printable supplement packet.
+Features: per-page OCR for scanned PDFs, up to 40 scanned pages per file, 4 at a time; auto-split of combined packets into shop estimate, insurer estimate, vendor invoices, scan report, and equipment report; Copy Adjuster Email; Copy All CCC Line Notes; Print / Save Supplement Packet PDF.
+Open the tool: https://collisioncloser.com/short-pay-tool/
 
 ================================================================================
 PAGE: https://collisioncloser.com/compare/collision-shop-sales-training/
-TITLE: Collision Shop Sales Training Compared | The Collision Closer
+TITLE: Compare Collision Shop Sales Training | The Collision Closer
 ================================================================================
 
-Honest side-by-side comparison for independent body shop owners across all 50 states:
-- 2-Day Fly-Out Seminars: $1,500 to $5,000+ per seat plus travel, 2 to 3 days off the floor, usually owner-only binders, rarely a free live test drive.
-- Generic Auto / Service Trainers: $500 to $1,500+/month retainers with multi-month contracts, built for dealership sales or mechanical service rather than insurance steering, photo estimates, or total-loss storage.
-- Daily Counter Sales Trainer (The Collision Closer): Free on your first 3 cars (no card, no login), then $197/month or $1,970/year for the whole shop, zero travel, 2 minutes a morning for owner + estimators + CSRs, 71 narrated collision counter plays plus 60-second written notices, plain 30-day money-back guarantee.
+Question: What are the main ways collision shops train their counter to sell?
+Direct answer: Most independent collision shops pick from three paths: a 2-day fly-out seminar, a 20-Group or generic auto sales trainer, or a daily counter sales trainer with a live tool. The fit depends on travel, cost, practice frequency, and whether it is built for the collision counter.
+The Collision Closer: runs in a web browser on a phone or office PC, one short narrated play a day, 6 tracks and 71 narrated plays, free on your first 3 cars, then $197/month or $1,970/year for the whole shop, plain 30-day money-back guarantee. Seminars and groups vary by provider.
 
 ================================================================================
 PAGE: https://collisioncloser.com/resources/estimator-counter-card/
 TITLE: Free Printable Estimator Counter Card | The Collision Closer
 ================================================================================
 
-Free zero-gate 1-page printable estimator counter card (no email required, no login) built for independent body shops, paint jobbers, PBE distributors, and estimator teams across all 50 states.
-Prints cleanly onto 1 single letter-size sheet (8.5 x 11 in) with:
-- Play 1: Walk-In Estimate Close (before they say "I'll call you")
-- Play 2: Insurance Steering Reply (50-State Right-to-Choose in plain English)
-- Play 3: Lower Insurer Estimate Reply (preliminary photo sheet vs full teardown)
-- Play 4: 24-Hour Unclosed Walk-In Follow-Up Text
-- 5-Item Day-1 File Checklist: Signed Authorization and Direction to Pay, Full Photo Set, Line-by-Line Estimate Review, Pre-Repair Scan and ADAS Calibration Check, Carrier Contacts and Drop-Off Date Locked.
+Free 1-page printable estimator counter card. No email form, no login. Print it or save it as a PDF.
+Sections: 1. Every walk-in, in order. 2. "My insurer said to go to their shop." 3. "I'm still thinking." 4. The insurance estimate is lower. 5. Parts questions. 6. Follow up on open estimates.
+Quoted lines are word for word from the 71-Play Sales Trainer (plays T1-01, T1-02, T1-03, T1-04, T2-07, T3-02, T3-03, T3-12, T4-04).

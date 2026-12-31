@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/">
+<link rel="stylesheet" href="/short-pay-tool/fonts/closer-fonts.css">
+<title>24-Hour Follow-Up Script for Unclosed Walk-In Estimates</title>
+<meta name="description" content="24-hour follow-up script for an unclosed walk-in estimate: call with a real reason, name the worry first, offer two drop-off times, then follow up at 72 hours.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Collision Closer 2027">
+<meta property="og:title" content="24-Hour Follow-Up Script for Unclosed Walk-In Estimates">
+<meta property="og:description" content="24-hour follow-up script for an unclosed walk-in estimate: call with a real reason, name the worry first, offer two drop-off times, then follow up at 72 hours.">
+<meta property="og:url" content="https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/">
+<meta property="og:image" content="https://collisioncloser.com/assets/collision-closer-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="24-Hour Follow-Up Script for Unclosed Walk-In Estimates">
+<meta name="twitter:description" content="24-hour follow-up script for an unclosed walk-in estimate: call with a real reason, name the worry first, offer two drop-off times, then follow up at 72 hours.">
+<style>
+:root{
+  --ob:#0A0B0D;
+  --ob2:#111318;
+  --bone:#F6F2EA;
+  --plat:#C9CDD4;
+  --cr:#C81E2B;
+  --hair:rgba(201,205,212,.16);
+  --hair2:rgba(201,205,212,.30);
+  --crsoft:rgba(200,30,43,.14);
+  --crline:rgba(200,30,43,.58);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ob);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.topbar{border-bottom:1px solid var(--hair);background:rgba(10,11,13,.96)}
+.topbar-in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;font-size:14px;text-transform:uppercase}
+.logo img{width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid var(--crline)}
+.pill{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bone);background:var(--crsoft);border:1px solid var(--crline);border-radius:999px;padding:4px 10px;text-transform:uppercase}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.nav-check{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--plat);text-decoration:none;padding:7px 10px;border-radius:8px;border:1px solid var(--hair);white-space:nowrap}
+.nav-check:hover{color:var(--bone);border-color:var(--bone)}
+.nav-open{display:inline-flex;align-items:center;gap:6px;background:var(--cr);color:var(--bone);text-decoration:none;font-weight:800;font-size:13px;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.nav-open:hover{opacity:.92}
+@media (max-width:520px){.topbar .pill,.nav-check{display:none}}
+.hero{padding:36px 0 34px;text-align:center;border-bottom:1px solid var(--hair)}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--plat);text-transform:uppercase;margin-bottom:10px}
+.hero h1{margin:0 auto 12px;max-width:780px;font-size:clamp(28px,5.5vw,46px);line-height:1.1;font-weight:900;color:var(--bone)}
+.hero p.sub{margin:0 auto 18px;max-width:640px;font-size:clamp(16px,3.2vw,19px);line-height:1.45;color:var(--plat)}
+.btn-one{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cr);color:var(--bone);text-decoration:none;font-weight:900;font-size:17px;padding:15px 24px;border-radius:12px;border:2px solid var(--cr);box-shadow:0 12px 32px rgba(200,30,43,.32)}
+.btn-one:hover{opacity:.94}
+.fine{font-size:13px;color:var(--plat);margin:10px auto 0;max-width:540px}
+.sec{padding:36px 0;border-bottom:1px solid var(--hair)}
+.sec h2{margin:0 0 14px;font-size:clamp(23px,3.8vw,31px);line-height:1.16;font-weight:900;color:var(--bone)}
+.sec h3{margin:20px 0 6px;font-size:19px;font-weight:800;color:var(--bone)}
+.sec p{margin:0 0 15px;color:var(--plat)}
+.sec p strong,.sec li strong{color:var(--bone)}
+.sec a{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
+.sec a:hover{color:var(--cr)}
+.sec ul,.sec ol{margin:0 0 18px;padding-left:22px;color:var(--plat)}
+.sec li{margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--ob2);border:1px solid var(--hair2);border-radius:14px;padding:18px}
+.card-k{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cr);text-transform:uppercase;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;font-size:15px}
+.callout{background:var(--ob2);border-left:4px solid var(--cr);border-radius:10px;padding:18px 20px;margin:20px 0}
+.callout p{margin:0;color:var(--bone);font-weight:600}
+.cta-band{text-align:center;padding:38px 0;border-bottom:1px solid var(--hair)}
+.cta-band h2{margin:0 0 10px;font-size:clamp(24px,4vw,32px);font-weight:900}
+.cta-band p{margin:0 auto 18px;max-width:620px;color:var(--plat)}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.related a{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--ob2);border:1px solid var(--hair2);color:var(--bone);text-decoration:none;font-weight:700;font-size:14px}
+.related a:hover{border-color:var(--cr)}
+footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
+.flinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.flinks a{text-decoration:none;color:var(--plat)}
+.flinks a:hover{color:var(--bone)}
+.answer{background:var(--ob2);border-left:4px solid var(--cr);border-radius:10px;padding:16px 18px;margin:0 0 18px}
+.answer p{margin:0;color:var(--bone);font-weight:600}
+.script{background:var(--ob2);border:1px solid var(--hair2);border-radius:14px;padding:16px 18px;margin:14px 0 20px}
+.script .card-k{margin-bottom:8px}
+.script ol{margin:0;padding-left:22px}
+.script li{margin:0 0 8px;color:var(--bone)}
+.script .src{margin:10px 0 0;font-size:13px;color:var(--plat)}
+.script .src a{color:var(--bone)}
+.crumbs{font-family:var(--mono);font-size:12px;color:var(--plat);margin:0 0 12px}
+.crumbs a{color:var(--plat)}
+.tablewrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--hair2);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;padding:12px 14px;font-weight:800;color:var(--bone);background:var(--ob2)}
+th,td{padding:10px 12px;border-top:1px solid var(--hair);text-align:left;vertical-align:top;color:var(--plat)}
+thead th{color:var(--bone);background:var(--ob2);font-weight:800}
+tbody th{color:var(--bone);font-weight:700;white-space:nowrap}
+td.ours{color:var(--bone)}
+.note{font-size:14px;color:var(--plat)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://collisioncloser.com/#organization",
+      "name": "The Collision Closer 2027",
+      "alternateName": "The Collision Closer",
+      "url": "https://collisioncloser.com/",
+      "logo": "https://collisioncloser.com/assets/collision-closer-logo.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Joe Perrone"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Perrone Strategic Systems",
+        "url": "https://perronestrategicsystems.com/"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/joeon34/",
+        "https://x.com/joeperronebiz"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/#webpage",
+      "url": "https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/",
+      "name": "24-Hour Follow-Up Script for Unclosed Walk-In Estimates",
+      "description": "24-hour follow-up script for an unclosed walk-in estimate: call with a real reason, name the worry first, offer two drop-off times, then follow up at 72 hours.",
+      "isPartOf": {
+        "@id": "https://collisioncloser.com/#website"
+      },
+      "publisher": {
+        "@id": "https://collisioncloser.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://collisioncloser.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "24-Hour Follow-Up Script",
+          "item": "https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://collisioncloser.com/scripts/unclosed-walk-in-estimate-followup/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should I follow up on a walk-in estimate that did not book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within 24 hours. The trainer's first follow-up play is a call the next morning, before 10 AM, with something new about their car."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I avoid saying on a follow-up call?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avoid just checking in and let me know. Start with a real reason for the call and end on two real times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the customer says no?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop. The trainer's rules say: If they say no, stop. Thank them and close the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I print these follow-up scripts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 24-Hour Open-Estimate Recovery Script Vault has the word-for-word calls and texts and a print button. The free estimator counter card also lists the follow-up order."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/"><img src="/assets/collision-closer-logo.png" alt="The Collision Closer logo"><span>The Collision Closer 2027</span></a>
+    <div class="topbar-right">
+      <span class="pill">ALL 50 STATES</span>
+      <a class="nav-check" href="/check/">Shop Check</a>
+      <a class="nav-open" href="/app/#training">Stop Walk-Outs Free</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">24-Hour Follow-Up Script</span></nav>
+      <div class="eyebrow">Follow-Up Script · All 50 States</div>
+      <h1>24-Hour Follow-Up Script for an Unclosed Walk-In Estimate</h1>
+      <p class="sub">Call with a real reason, not &quot;just checking in.&quot; End on two real times.</p>
+      <a class="btn-one" href="/app/#training">Stop Walk-Out Estimates Free &rarr;</a>
+      <p class="fine">Free on your first 3 cars. No card. No login. Built for independent shops in all 50 states.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <h2>How do I follow up on an unclosed walk-in estimate within 24 hours?</h2>
+      <div class="answer"><p>Call the next morning before 10 AM with something new about their car, such as hidden damage behind a bumper. Name the worry before they do, remind them the shop is their choice, and offer two real drop-off times. Never open with just checking in.</p></div>
+      <p>&quot;I'll call you&quot; is how most open jobs die. The customer means it, then life happens. The follow-up wins by bringing something new, naming the worry, and ending on two real times.</p>
+      <div class="script">
+        <div class="card-k">24-hour call script</div>
+        <ol>
+          <li>&quot;[Name], it's [Your Name] at the shop. You probably figured I was calling to chase you on price. I'm not.&quot;</li>
+          <li>&quot;I'm calling because I looked at your photos again. On a hit like yours, the brackets behind the bumper often bend, and you can't see that from outside.&quot;</li>
+          <li>&quot;I'd rather you know that now than find a loose bumper on the highway. The shop is your choice, and that's printed right on the insurer's estimate.&quot;</li>
+          <li>&quot;I can hold a teardown bay Tuesday at 8 AM or Wednesday at 8 AM. Which one works better for you?&quot;</li>
+        </ol>
+        <p class="src">Source: 71-Play Sales Trainer, play T1-01, &quot;The 24-hour call on a warm estimate,&quot; and the <a href="/bonuses/recovery-vault.html">24-Hour Open-Estimate Recovery Script Vault</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What do I say before the customer leaves saying they are still thinking?</h2>
+      <div class="answer"><p>Before they reach the door, ask what one part they are not sure about and answer it straight. Then agree on what happens next: lock a drop-off time, or lock a short decision call on both calendars. Give them permission to say no.</p></div>
+      <div class="script">
+        <div class="card-k">Counter script: &quot;I'm still thinking&quot;</div>
+        <ol>
+          <li>&quot;Sure. What's the one part you're not sure about? I'll answer it straight. Then, before you go, can we agree on what happens next?&quot;</li>
+          <li>&quot;Most people leave here saying 'I'll call you,' then life gets busy. I don't want that for you.&quot;</li>
+          <li>&quot;Let's lock your drop-off for Tuesday at 8, or if you need to think, lock a 5-minute decision call Tuesday at 10:15 on both our calendars.&quot;</li>
+          <li>&quot;If you decide to go another way, just tell me straight. Fair?&quot;</li>
+        </ol>
+        <p class="src">Source: 71-Play Sales Trainer, play T1-04, &quot;Turning 'I'm still thinking' into a booked drop-off.&quot;</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What if they do not answer the 24-hour call?</h2>
+      <div class="answer"><p>At 72 hours, text to ask for two minutes at a set time, then call at that time. At 7 days, stop chasing and make no a safe answer: ask if the repair got done elsewhere or fell to the bottom of the list. If they say no, stop.</p></div>
+      <div class="script">
+        <div class="card-k">72-hour text plus call</div>
+        <ol>
+          <li>Text: &quot;Hi, it's your writer at the shop. Not a sales call. I found one thing on your estimate you should know about. Two minutes at 11? If text is easier, reply here.&quot;</li>
+          <li>Call at 11 sharp: &quot;Thanks for picking up. I promised two minutes. Here's the one thing, then you decide.&quot;</li>
+          <li>&quot;The number you have is from the outside. Bumpers on cars like yours often hide bent brackets. The real plan comes after teardown, and the shop is your choice.&quot;</li>
+          <li>&quot;If it makes sense, I'll lock Thursday at 9. If not, just tell me straight and I'll close your file. Fair?&quot;</li>
+        </ol>
+        <p class="src">Source: 71-Play Sales Trainer, play T1-02, &quot;The 72-hour text plus call combo.&quot;</p>
+      </div>
+      <div class="script">
+        <div class="card-k">7-day honest last check-in</div>
+        <ol>
+          <li>&quot;Hi, it's your writer at the shop. I'm guessing the repair either got done somewhere else or it fell to the bottom of the list. Which is it?&quot;</li>
+          <li>If it's handled: &quot;Glad you're taken care of. I'll close your file.&quot;</li>
+          <li>If not: &quot;Most people at this point tell me one thing is holding them up. What's yours?&quot;</li>
+          <li>Answer that one thing, then: &quot;I can hold Monday at 8. If you'd rather close the file, that's fine too. Which one?&quot;</li>
+        </ol>
+        <p class="src">Source: 71-Play Sales Trainer, play T1-03, &quot;The 7-day honest last check-in.&quot;</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>How should the counter work the open-estimate list?</h2>
+      <p>Every morning before 10 AM, open your list of estimates that are not booked and sort by age. Call 24-hour, 3-day, and 7-day estimates in that order. Every call has a reason. Every call ends one of three ways: a booked drop-off, a booked decision call, or a clean no. Log the result in the workfile before dialing the next number. For the counter steps before the customer leaves, read <a href="/how-to-close-walk-in-body-shop-estimates/">how to close walk-in body shop estimates</a> and the Dispatch on <a href="/blog/walk-out-estimates-ill-call-you-follow-up/">walk-out estimates and &quot;I'll call you&quot; follow-up</a>.</p>
+      <div class="related">
+        <a href="/how-to-close-walk-in-body-shop-estimates/">How to Close Walk-In Body Shop Estimates</a>
+        <a href="/bonuses/recovery-vault.html">24-Hour Recovery Script Vault</a>
+        <a href="/right-to-choose-repair-shop-by-state/">Right to Choose by State</a>
+        <a href="/resources/estimator-counter-card/">Free Estimator Counter Card</a>
+        <a href="/app/#training">Open the 71-Play Trainer Free</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec noprint" id="faq">
+    <div class="wrap">
+      <h2>Questions Shop Owners Ask</h2>
+<h3>When should I follow up on a walk-in estimate that did not book?</h3>
+<p>Within 24 hours. The trainer's first follow-up play is a call the next morning, before 10 AM, with something new about their car.</p>
+<h3>What should I avoid saying on a follow-up call?</h3>
+<p>Avoid just checking in and let me know. Start with a real reason for the call and end on two real times.</p>
+<h3>What if the customer says no?</h3>
+<p>Stop. The trainer's rules say: If they say no, stop. Thank them and close the file.</p>
+<h3>Where can I print these follow-up scripts?</h3>
+<p>The 24-Hour Open-Estimate Recovery Script Vault has the word-for-word calls and texts and a print button. The free estimator counter card also lists the follow-up order.</p>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>1 Job in 2027 Pays for This, and the Rest Is Yours to Keep. Just 1.</h2>
+      <p>Built from $35M in sales over 20 years. One written notice collected $7,553. Start with your first 3 cars free inside the <a href="/">sales trainer for collision shops</a>.</p>
+      <a class="btn-one" href="/app/#training">Stop Walk-Out Estimates Free &rarr;</a>
+      <p class="fine">Free on your first 3 cars. Then $197/month or $1,970/year for the whole shop. Plain 30-day money-back guarantee.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/">Sales Trainer Home</a>
+      <a href="/app/#training">Stop Walk-Out Estimates Free</a>
+      <a href="/auto-body-shop-sales-training/">Auto Body Shop Sales Training</a>
+      <a href="/collision-repair-estimator-sales-training/">Estimator Sales Training</a>
+      <a href="/how-to-close-walk-in-body-shop-estimates/">Close Walk-In Estimates</a>
+      <a href="/independent-body-shop-sales-tool/">Body Shop Sales Tool</a>
+      <a href="/right-to-choose-repair-shop-by-state/">Right to Choose by State</a>
+      <a href="/scripts/insurance-estimate-lower-response/">Lower Insurance Estimate Script</a>
+      <a href="/scripts/oem-vs-aftermarket-parts-script/">OEM vs Aftermarket Script</a>
+      <a href="/scripts/unclosed-walk-in-estimate-followup/">24-Hour Follow-Up Script</a>
+      <a href="/collision-supplement-tool/">Collision Supplement Tool</a>
+      <a href="/compare/collision-shop-sales-training/">Compare Sales Training</a>
+      <a href="/resources/estimator-counter-card/">Free Estimator Counter Card</a>
+      <a href="/blog/">Daily 2027 Blog</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <p>Operational shop workflows and documentation templates for independent collision shops nationwide. Not legal advice; verify state rules and policy language.</p>
+    <p>&copy; 2026 Joe Perrone / Perrone Strategic Systems. All Rights Reserved.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

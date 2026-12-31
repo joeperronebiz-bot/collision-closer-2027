@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://collisioncloser.com/collision-supplement-tool/">
+<link rel="stylesheet" href="/short-pay-tool/fonts/closer-fonts.css">
+<title>Collision Repair Supplement Tool | The Collision Closer</title>
+<meta name="description" content="Collision repair supplement tool for independent shops: drop estimate PDFs, read scanned copier pages, compare shop and carrier estimates, print the packet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Collision Closer 2027">
+<meta property="og:title" content="Collision Repair Supplement Tool | The Collision Closer">
+<meta property="og:description" content="Collision repair supplement tool for independent shops: drop estimate PDFs, read scanned copier pages, compare shop and carrier estimates, print the packet.">
+<meta property="og:url" content="https://collisioncloser.com/collision-supplement-tool/">
+<meta property="og:image" content="https://collisioncloser.com/assets/collision-closer-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collision Repair Supplement Tool | The Collision Closer">
+<meta name="twitter:description" content="Collision repair supplement tool for independent shops: drop estimate PDFs, read scanned copier pages, compare shop and carrier estimates, print the packet.">
+<style>
+:root{
+  --ob:#0A0B0D;
+  --ob2:#111318;
+  --bone:#F6F2EA;
+  --plat:#C9CDD4;
+  --cr:#C81E2B;
+  --hair:rgba(201,205,212,.16);
+  --hair2:rgba(201,205,212,.30);
+  --crsoft:rgba(200,30,43,.14);
+  --crline:rgba(200,30,43,.58);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ob);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.topbar{border-bottom:1px solid var(--hair);background:rgba(10,11,13,.96)}
+.topbar-in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;font-size:14px;text-transform:uppercase}
+.logo img{width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid var(--crline)}
+.pill{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bone);background:var(--crsoft);border:1px solid var(--crline);border-radius:999px;padding:4px 10px;text-transform:uppercase}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.nav-check{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--plat);text-decoration:none;padding:7px 10px;border-radius:8px;border:1px solid var(--hair);white-space:nowrap}
+.nav-check:hover{color:var(--bone);border-color:var(--bone)}
+.nav-open{display:inline-flex;align-items:center;gap:6px;background:var(--cr);color:var(--bone);text-decoration:none;font-weight:800;font-size:13px;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.nav-open:hover{opacity:.92}
+@media (max-width:520px){.topbar .pill,.nav-check{display:none}}
+.hero{padding:36px 0 34px;text-align:center;border-bottom:1px solid var(--hair)}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--plat);text-transform:uppercase;margin-bottom:10px}
+.hero h1{margin:0 auto 12px;max-width:780px;font-size:clamp(28px,5.5vw,46px);line-height:1.1;font-weight:900;color:var(--bone)}
+.hero p.sub{margin:0 auto 18px;max-width:640px;font-size:clamp(16px,3.2vw,19px);line-height:1.45;color:var(--plat)}
+.btn-one{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cr);color:var(--bone);text-decoration:none;font-weight:900;font-size:17px;padding:15px 24px;border-radius:12px;border:2px solid var(--cr);box-shadow:0 12px 32px rgba(200,30,43,.32)}
+.btn-one:hover{opacity:.94}
+.fine{font-size:13px;color:var(--plat);margin:10px auto 0;max-width:540px}
+.sec{padding:36px 0;border-bottom:1px solid var(--hair)}
+.sec h2{margin:0 0 14px;font-size:clamp(23px,3.8vw,31px);line-height:1.16;font-weight:900;color:var(--bone)}
+.sec h3{margin:20px 0 6px;font-size:19px;font-weight:800;color:var(--bone)}
+.sec p{margin:0 0 15px;color:var(--plat)}
+.sec p strong,.sec li strong{color:var(--bone)}
+.sec a{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
+.sec a:hover{color:var(--cr)}
+.sec ul,.sec ol{margin:0 0 18px;padding-left:22px;color:var(--plat)}
+.sec li{margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--ob2);border:1px solid var(--hair2);border-radius:14px;padding:18px}
+.card-k{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cr);text-transform:uppercase;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;font-size:15px}
+.callout{background:var(--ob2);border-left:4px solid var(--cr);border-radius:10px;padding:18px 20px;margin:20px 0}
+.callout p{margin:0;color:var(--bone);font-weight:600}
+.cta-band{text-align:center;padding:38px 0;border-bottom:1px solid var(--hair)}
+.cta-band h2{margin:0 0 10px;font-size:clamp(24px,4vw,32px);font-weight:900}
+.cta-band p{margin:0 auto 18px;max-width:620px;color:var(--plat)}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.related a{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--ob2);border:1px solid var(--hair2);color:var(--bone);text-decoration:none;font-weight:700;font-size:14px}
+.related a:hover{border-color:var(--cr)}
+footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--plat)}
+.flinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.flinks a{text-decoration:none;color:var(--plat)}
+.flinks a:hover{color:var(--bone)}
+.answer{background:var(--ob2);border-left:4px solid var(--cr);border-radius:10px;padding:16px 18px;margin:0 0 18px}
+.answer p{margin:0;color:var(--bone);font-weight:600}
+.script{background:var(--ob2);border:1px solid var(--hair2);border-radius:14px;padding:16px 18px;margin:14px 0 20px}
+.script .card-k{margin-bottom:8px}
+.script ol{margin:0;padding-left:22px}
+.script li{margin:0 0 8px;color:var(--bone)}
+.script .src{margin:10px 0 0;font-size:13px;color:var(--plat)}
+.script .src a{color:var(--bone)}
+.crumbs{font-family:var(--mono);font-size:12px;color:var(--plat);margin:0 0 12px}
+.crumbs a{color:var(--plat)}
+.tablewrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--hair2);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;padding:12px 14px;font-weight:800;color:var(--bone);background:var(--ob2)}
+th,td{padding:10px 12px;border-top:1px solid var(--hair);text-align:left;vertical-align:top;color:var(--plat)}
+thead th{color:var(--bone);background:var(--ob2);font-weight:800}
+tbody th{color:var(--bone);font-weight:700;white-space:nowrap}
+td.ours{color:var(--bone)}
+.note{font-size:14px;color:var(--plat)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://collisioncloser.com/#organization",
+      "name": "The Collision Closer 2027",
+      "alternateName": "The Collision Closer",
+      "url": "https://collisioncloser.com/",
+      "logo": "https://collisioncloser.com/assets/collision-closer-logo.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Joe Perrone"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Perrone Strategic Systems",
+        "url": "https://perronestrategicsystems.com/"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/joeon34/",
+        "https://x.com/joeperronebiz"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://collisioncloser.com/collision-supplement-tool/#webpage",
+      "url": "https://collisioncloser.com/collision-supplement-tool/",
+      "name": "Collision Repair Supplement Tool | The Collision Closer",
+      "description": "Collision repair supplement tool for independent shops: drop estimate PDFs, read scanned copier pages, compare shop and carrier estimates, print the packet.",
+      "isPartOf": {
+        "@id": "https://collisioncloser.com/#website"
+      },
+      "publisher": {
+        "@id": "https://collisioncloser.com/#organization"
+      },
+      "inLanguage": "en-US",
+      "about": {
+        "@id": "https://collisioncloser.com/collision-supplement-tool/#software"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://collisioncloser.com/collision-supplement-tool/#software",
+      "name": "Collision Closer Estimate Gap & Supplement Engine",
+      "url": "https://collisioncloser.com/collision-supplement-tool/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser on phone and office PC",
+      "description": "A collision repair supplement tool for independent shops. It reads shop and carrier estimate PDFs, including scanned copier pages, shows the estimate gap line by line, flags missing OEM and ADAS operations, and builds an adjuster email, CCC ONE line notes, and a printable supplement packet.",
+      "featureList": [
+        "Per-page OCR for scanned PDFs, up to 40 scanned pages per file",
+        "Auto-split of combined packets into shop estimate, insurer estimate, vendor invoices, scan report, and equipment report",
+        "Line-by-line short-pay gap between shop and carrier estimates",
+        "Missing OEM / ADAS operations scan",
+        "Carrier-ready adjuster email",
+        "CCC ONE line notes",
+        "Print or save supplement packet PDF"
+      ],
+      "publisher": {
+        "@id": "https://collisioncloser.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://collisioncloser.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Collision Repair Supplement Tool",
+          "item": "https://collisioncloser.com/collision-supplement-tool/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://collisioncloser.com/collision-supplement-tool/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What files can the collision supplement tool read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CCC ONE and carrier estimate PDFs, including multi-page digital PDFs and scanned insurer estimates. Scanned pages are read with OCR, up to 40 scanned pages per file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I drop one combined PDF with several documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If one PDF holds two or more of these, the tool can auto-split it into the shop estimate, insurer estimate, vendor invoices, scan report, and equipment report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I send to the adjuster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can copy a carrier-ready adjuster email, copy the CCC ONE line notes, or print or save the supplement packet as a PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it replace my estimating system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reads the estimate PDFs you drop in and builds the gap summary, adjuster email, line notes, and supplement packet. You still write and manage the estimate in your own estimating system."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/"><img src="/assets/collision-closer-logo.png" alt="The Collision Closer logo"><span>The Collision Closer 2027</span></a>
+    <div class="topbar-right">
+      <span class="pill">ALL 50 STATES</span>
+      <a class="nav-check" href="/check/">Shop Check</a>
+      <a class="nav-open" href="/app/#training">Stop Walk-Outs Free</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Collision Repair Supplement Tool</span></nav>
+      <div class="eyebrow">Estimate Gap &amp; Supplement Engine · All 50 States</div>
+      <h1>Collision Repair Supplement Tool</h1>
+      <p class="sub">Drop your estimate PDFs. See the gap line by line. Send the supplement in writing.</p>
+      <a class="btn-one" href="/short-pay-tool/">Open the Supplement Tool &rarr;</a>
+      <p class="fine">Runs in your web browser. Built for independent shops in all 50 states.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <h2>What does a collision repair supplement tool do?</h2>
+      <div class="answer"><p>It turns hidden damage and cut lines into a written supplement. The Estimate Gap and Supplement Engine reads your shop estimate and the carrier estimate, shows the gap line by line, flags missing OEM and ADAS operations, and builds an adjuster email, line notes, and a printable supplement packet.</p></div>
+      <p>A phone call is not a supplement. If the request is not written, nobody can approve it, forward it, or prove when you sent it. The Dispatch on <a href="/blog/supplement-delays-torn-down-cars-tying-up-stalls/">supplement delays and torn-down cars tying up stalls</a> walks through that habit: write it the day you tear it down, send it in writing, and put a date on it.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Can it read scanned copier PDFs?</h2>
+      <div class="answer"><p>Yes. Scanned PDFs are read page by page with OCR, up to 40 scanned pages per file, 4 pages at a time. If one PDF holds several documents, the tool can auto-split it into shop estimate, insurer estimate, vendor invoices, scan report, and equipment report.</p></div>
+      <div class="grid">
+        <div class="card"><div class="card-k">Scanned pages</div><h3>Per-page OCR</h3><p>Digital PDFs and scanned insurer estimates are both supported. Scanned pages are read one page at a time, up to 40 scanned pages per file.</p></div>
+        <div class="card"><div class="card-k">Combined packets</div><h3>Auto-split</h3><p>A single packet can be split into Shop Estimate, Insurer Estimate, Vendor Invoices, Scan Report, Equipment Report, and Supporting Docs.</p></div>
+        <div class="card"><div class="card-k">One or two estimates</div><h3>Two ways to start</h3><p>Drop your shop estimate alone for a missing OEM/ADAS scan, or drop the shop estimate plus the carrier estimate for short-pay gap math.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>What do I get back after the audit?</h2>
+      <div class="answer"><p>A verified estimate gap summary: shop total, insurer total, total verified gap, and supplement packet total. It splits the gap into rate gap, OEM vs. parts price gap, cut labor hours, omitted shop lines, and missing OEM and ADAS operations. Toggle operations on or off and totals recalculate.</p></div>
+      <ul>
+        <li><strong>Copy Adjuster Email:</strong> a carrier-ready adjuster email built from the findings.</li>
+        <li><strong>Copy All CCC Line Notes:</strong> line notes for your estimating system.</li>
+        <li><strong>Print / Save Supplement Packet PDF:</strong> the supplement packet, ready to print or save.</li>
+        <li><strong>Supplement Label:</strong> a text field that labels the supplement, so round 1 and round 3 do not get mixed up.</li>
+      </ul>
+      <p>Pair it with the <a href="/short-pay-calculator/short-pay-paperwork-checklist.html">1-Page Short-Pay Paperwork Checklist</a>, which covers the written supplement approval trail.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>How do I use it on one torn-down car today?</h2>
+      <ol>
+        <li><strong>Save your shop profile and posted labor rates.</strong> The tool says these are saved locally in your browser.</li>
+        <li><strong>Drop the PDFs.</strong> Shop estimate alone, or shop estimate plus carrier estimate.</li>
+        <li><strong>Label the supplement</strong> and run the verified estimate gap audit.</li>
+        <li><strong>Check the findings.</strong> Toggle missing operations on or off.</li>
+        <li><strong>Send it in writing.</strong> Copy the adjuster email or print the supplement packet, then put a follow-up date on the file.</li>
+      </ol>
+      <p>When the adjuster answers with a lower number, use the <a href="/scripts/insurance-estimate-lower-response/">script for when the insurance estimate is lower</a>. The supplement plays themselves are in Track 3 of the <a href="/">sales trainer for collision shops</a>.</p>
+      <div class="related">
+        <a href="/short-pay-tool/">Open the Estimate Gap and Supplement Engine</a>
+        <a href="/independent-body-shop-sales-tool/">Independent Body Shop Sales Tool</a>
+        <a href="/scripts/insurance-estimate-lower-response/">When the Insurance Estimate Is Lower</a>
+        <a href="/blog/supplement-delays-torn-down-cars-tying-up-stalls/">Supplement Delays Dispatch</a>
+        <a href="/resources/estimator-counter-card/">Free Estimator Counter Card</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec noprint" id="faq">
+    <div class="wrap">
+      <h2>Questions Shop Owners Ask</h2>
+<h3>What files can the collision supplement tool read?</h3>
+<p>CCC ONE and carrier estimate PDFs, including multi-page digital PDFs and scanned insurer estimates. Scanned pages are read with OCR, up to 40 scanned pages per file.</p>
+<h3>Can I drop one combined PDF with several documents?</h3>
+<p>Yes. If one PDF holds two or more of these, the tool can auto-split it into the shop estimate, insurer estimate, vendor invoices, scan report, and equipment report.</p>
+<h3>What can I send to the adjuster?</h3>
+<p>You can copy a carrier-ready adjuster email, copy the CCC ONE line notes, or print or save the supplement packet as a PDF.</p>
+<h3>Does it replace my estimating system?</h3>
+<p>No. It reads the estimate PDFs you drop in and builds the gap summary, adjuster email, line notes, and supplement packet. You still write and manage the estimate in your own estimating system.</p>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>1 Job in 2027 Pays for This, and the Rest Is Yours to Keep. Just 1.</h2>
+      <p>Built from $35M in sales over 20 years. One written notice collected $7,553. Start with your first 3 cars free inside the <a href="/">sales trainer for collision shops</a>.</p>
+      <a class="btn-one" href="/short-pay-tool/">Open the Supplement Tool &rarr;</a>
+      <p class="fine">Free on your first 3 cars. Then $197/month or $1,970/year for the whole shop. Plain 30-day money-back guarantee.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/">Sales Trainer Home</a>
+      <a href="/app/#training">Stop Walk-Out Estimates Free</a>
+      <a href="/auto-body-shop-sales-training/">Auto Body Shop Sales Training</a>
+      <a href="/collision-repair-estimator-sales-training/">Estimator Sales Training</a>
+      <a href="/how-to-close-walk-in-body-shop-estimates/">Close Walk-In Estimates</a>
+      <a href="/independent-body-shop-sales-tool/">Body Shop Sales Tool</a>
+      <a href="/right-to-choose-repair-shop-by-state/">Right to Choose by State</a>
+      <a href="/scripts/insurance-estimate-lower-response/">Lower Insurance Estimate Script</a>
+      <a href="/scripts/oem-vs-aftermarket-parts-script/">OEM vs Aftermarket Script</a>
+      <a href="/scripts/unclosed-walk-in-estimate-followup/">24-Hour Follow-Up Script</a>
+      <a href="/collision-supplement-tool/">Collision Supplement Tool</a>
+      <a href="/compare/collision-shop-sales-training/">Compare Sales Training</a>
+      <a href="/resources/estimator-counter-card/">Free Estimator Counter Card</a>
+      <a href="/blog/">Daily 2027 Blog</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <p>Operational shop workflows and documentation templates for independent collision shops nationwide. Not legal advice; verify state rules and policy language.</p>
+    <p>&copy; 2026 Joe Perrone / Perrone Strategic Systems. All Rights Reserved.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02fc31e81e454a62adb7acffbaec243f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
